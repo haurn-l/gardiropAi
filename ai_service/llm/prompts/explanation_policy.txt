@@ -1,0 +1,11 @@
+Future explanation adapter: consume only validated current_items, goal, weather, locks and
+actually applied observations. Do not claim every supplied card was followed. Cite card IDs
+only when its conditions were checked. Unknown properties must remain unknown. Return item
+IDs alongside text; harness must reject IDs outside the committed outfit. No generative
+explanation adapter is enabled in core-04; EXPLAIN_OUTFIT returns factual structured data.
+
+Graph contributions are editorial heuristic signals, not probabilities. Explanations must
+distinguish source guidance, editorial interpretation and unknown facts. Never claim an
+unseen card caused selection; applied evidence must refer to the committed assessment.
+
+CORE-04: use explanation_context; only its visible evidence and committed item IDs may support explanations.

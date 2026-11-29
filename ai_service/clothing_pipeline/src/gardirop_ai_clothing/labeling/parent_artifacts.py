@@ -11,10 +11,10 @@ import numpy as np
 from gardirop_ai_clothing.contracts import (
     EMBEDDING_DIMENSION,
     FUSION_METHOD,
-    MAIN_CATEGORIES,
     NUM_CLASSES,
     TAXONOMY,
     TAXONOMY_VERSION,
+    TRAINED_MAIN_CATEGORIES,
     VIEW_ORDER,
     class_ids_for_category,
 )
@@ -58,7 +58,8 @@ def load_parent_parameters(
         "fusion_method": FUSION_METHOD,
         "view_order": list(VIEW_ORDER),
         "parent_class_ids": {
-            parent: list(class_ids_for_category(parent)) for parent in sorted(MAIN_CATEGORIES)
+            parent: list(class_ids_for_category(parent))
+            for parent in sorted(TRAINED_MAIN_CATEGORIES)
         },
         "artifact_sha256": weights_sha256,
     }

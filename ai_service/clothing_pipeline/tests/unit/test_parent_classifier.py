@@ -3,7 +3,10 @@
 import numpy as np
 import pytest
 
-from gardirop_ai_clothing.contracts import MainCategory, class_ids_for_category
+from gardirop_ai_clothing.contracts import (
+    TRAINED_MAIN_CATEGORIES,
+    class_ids_for_category,
+)
 from gardirop_ai_clothing.embeddings.fusion import fuse_views
 from gardirop_ai_clothing.labeling.category import SCORE_KIND, CategoryClassifier
 
@@ -14,7 +17,7 @@ def pair_vector():
     return fuse_views(front=front, back=back)
 
 
-@pytest.mark.parametrize("parent", list(MainCategory))
+@pytest.mark.parametrize("parent", sorted(TRAINED_MAIN_CATEGORIES))
 def test_only_selected_parents_rows_are_ranked(parent):
     weights, bias = np.zeros((20, 1536)), np.full(20, 1e8)
     allowed = class_ids_for_category(parent)
@@ -51,7 +54,7 @@ def test_invalid_top_k_rejected(bad):
         classifier.classify(pair_vector(), "üst", top_k=bad)
 
 
-@pytest.mark.parametrize("bad", ["UST_GIYIM", "ÜST", "ayakkabı", "", None])
+@pytest.mark.parametrize("bad", ["UST_GIYIM", "ÜST", "tanımsız", "", None])
 def test_unknown_parent_is_not_guessed(bad):
     classifier = CategoryClassifier(np.zeros((20, 1536)), np.zeros(20))
     with pytest.raises(ValueError):

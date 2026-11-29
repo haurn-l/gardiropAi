@@ -1,0 +1,10 @@
+{
+  "clothing_project": "../clothing_pipeline",
+  "native_assets": ".runtime/native_assets",
+  "marqo_tokenizer": ".runtime/marqo_tokenizer",
+  "marqo_revision": "c56244cc94f92419e8369fa71efdaf403b124ce8",
+  "query_checkpoint_sha256": "REPLACE_WITH_VERIFIED_QUERY_CHECKPOINT_SHA256",
+  "data": ".runtime/local_wardrobe",
+  "output": "outputs/local_demo",
+  "_note": "Template only. Resolve all paths to absolute local paths and supply separately prepared, verified artifacts. Never put keys or model binaries in this file."
+}

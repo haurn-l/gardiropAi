@@ -11,9 +11,9 @@ import yaml
 from gardirop_ai_clothing import analysis as module
 from gardirop_ai_clothing.contracts import (
     FUSION_METHOD,
-    MAIN_CATEGORIES,
     TAXONOMY,
     TAXONOMY_VERSION,
+    TRAINED_MAIN_CATEGORIES,
     class_ids_for_category,
 )
 from gardirop_ai_clothing.embeddings.marqo import MARQO_MODEL_NAME, MarqoEncoder
@@ -42,7 +42,9 @@ def parent_bundle(tmp_path):
         "marqo_revision": MARQO_REVISION,
         "fusion_method": FUSION_METHOD,
         "view_order": ["FRONT", "BACK"],
-        "parent_class_ids": {p: list(class_ids_for_category(p)) for p in sorted(MAIN_CATEGORIES)},
+        "parent_class_ids": {
+            p: list(class_ids_for_category(p)) for p in sorted(TRAINED_MAIN_CATEGORIES)
+        },
         "artifact_sha256": file_sha256(weights),
     }
     info = tmp_path / "parent.json"

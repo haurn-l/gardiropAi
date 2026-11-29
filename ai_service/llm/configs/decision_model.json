@@ -1,0 +1,15 @@
+{
+  "provider": "text-conditioned-outfit",
+  "checkpoint_sha256": "9f1705b6d974fd877fea83885ffc66770cf61ebd405bd09623d9f1c545fbf815",
+  "candidate_pool": "all_valid_rag_candidates_not_four_comparison_options",
+  "styling_completion_enforced": true,
+  "laya_selected": false,
+  "fine_tuning_selected": false,
+  "native_feature_dimensions": {
+    "image": 512,
+    "item_text": 512,
+    "query": 512
+  },
+  "abstention": "No neural abstention; no-feasible-outfit handled by RAG before scoring",
+  "provenance_limit": "Original text-conditioned training encoder revisions unpublished; pinned local FashionCLIP/DistilUSE-family cache as in the approved comparison"
+}

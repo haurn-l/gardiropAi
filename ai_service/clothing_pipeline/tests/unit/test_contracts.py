@@ -45,7 +45,7 @@ def test_parent_rows_match_artifact_layout(parent, indices):
     )
 
 
-@pytest.mark.parametrize("parent", ["UST_GIYIM", "ayakkabı", "", "ÜST"])
+@pytest.mark.parametrize("parent", ["UST_GIYIM", "tanımsız", "", "ÜST"])
 def test_unsupported_internal_parent_is_rejected(parent):
     with pytest.raises(ValueError):
         contracts.class_ids_for_category(parent)

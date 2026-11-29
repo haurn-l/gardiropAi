@@ -220,7 +220,7 @@ def test_image_byte_limit_is_checked_before_queueing(api_factory):
     assert service.repository.ids() == []
 
 
-@pytest.mark.parametrize("category", ["AYAKKABI", "AKSESUAR", "üst"])
+@pytest.mark.parametrize("category", ["TANIMSIZ", "CANTA", "üst"])
 def test_invalid_main_category_is_422_and_never_creates_jobs(api_factory, category):
     client, service, _, _, _ = api_factory()
     assert create(client, category=category).status_code == 422
@@ -293,3 +293,24 @@ def test_service_connection_is_reported_without_a_neural_forward(api_factory):
 def test_contract_only_app_refuses_photo_work():
     with TestClient(create_app()) as client:
         assert create(client).status_code == 503
+
+
+@pytest.mark.parametrize("category", ["AYAKKABI", "AKSESUAR"])
+def test_new_parents_complete_cleaning_and_embedding_without_inventing_a_subtype(
+    api_factory, category
+):
+    client, service, counts, _, _ = api_factory()
+    first = create(client, category=category).json()
+    assert put(client, first["jobId"], first["revision"]).status_code == 202
+    service.wait_idle(10)
+    state = client.get(f"/v1/clothing/jobs/{first['jobId']}").json()
+    assert state["status"] == "READY" and state["category"] == category
+    result = service.get_result(first["jobId"])
+    assert result.tags.sub_category is None
+    assert len(result.embedding) == 1536
+    assert counts["segmentation"] == counts["marqo"] == 2
+    diagnostic = result.model_diagnostics["classification"]
+    assert diagnostic["class_id"] is None and diagnostic["score"] is None
+    assert diagnostic["score_kind"] == "user_supplied_parent_subtype_not_available"
+    metadata = client.get(state["resultUrl"]).json()
+    assert metadata["category"] == category and metadata["tags"]["subCategory"] is None

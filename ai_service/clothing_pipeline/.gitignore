@@ -64,3 +64,27 @@ venv/
 /.cache/
 /tmp/
 /temp/
+
+# Additional local runtimes, model exports and session/profiling artifacts.
+/.runtime/
+.venv*/
+*.gguf
+*.safetensors.index.json
+*.bin
+*.so
+*.dylib
+*.dll
+*.ses
+*.ses.*
+*.session
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+*.prof
+*.lprof
+*.ipynb
+.ipynb_checkpoints/
+.mypy_cache/
+*.egg-info/

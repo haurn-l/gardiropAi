@@ -1,0 +1,47 @@
+[
+  {
+    "id": "1",
+    "title": "Wear It Well",
+    "author": "Allison Bornstein",
+    "pages": 150,
+    "sha256": "0b8b331fa766bb8939c71773fcb1c4ef036035116109c2e256df95b4252f1461",
+    "document_type": "Bookey tarafından hazırlanmış ikincil derleme; özgün kitabın tam metni değil.",
+    "filename": "Wear It Well PDF.pdf"
+  },
+  {
+    "id": "2",
+    "title": "Color: The Essence of You",
+    "author": "Suzanne Caygill",
+    "pages": 228,
+    "sha256": "ae54ba8fd6d9d88411d6fe23073a7bb8a2a521b289ce394a686926ec71fa1642",
+    "document_type": "1980 tarihli özgün kitabın Cornell tarafından dijitalleştirilmiş taraması; 2017 tarihli ek önsöz içeriyor.",
+    "filename": "3470964(1).pdf"
+  },
+  {
+    "id": "3",
+    "title": "Dressing the Man: Mastering the Art of Permanent Fashion",
+    "author": "Alan Flusser",
+    "pages": 321,
+    "sha256": "2d78ab01d172e7a2a6d6bb0bf746463ed3ea603eb542a51d2d35b47cbd323e3a",
+    "document_type": "2002 tarihli özgün kitabın taraması; OCR yoğun biçimde bozuk.",
+    "filename": "215195198-Dressing-the-Man-Mastering-the-Art-of-Permanent-Fashion.pdf"
+  },
+  {
+    "id": "4",
+    "title": "The Ultimate Book of Outfit Formulas",
+    "author": "Alison Lumbatis",
+    "pages": 116,
+    "sha256": "93478f2a63024574fd84144f30c447de0c821db3a94ada5d79da8ae7380dcdf3",
+    "document_type": "Bookey özeti, ek yorumlar, atfedilmiş alıntılar, soru-cevap ve test sorularından oluşan ikincil derleme.",
+    "filename": "The Ultimate Book of Outfit Formulas PDF.pdf"
+  },
+  {
+    "id": "5",
+    "title": "The Curated Closet",
+    "author": "Anuschka Rees",
+    "pages": 272,
+    "sha256": "d889f32ce81dfd39bb6fc7436da3f76bf205b23960cde4c2a70a898fa4bee4f1",
+    "document_type": "Bookey tarafından oluşturulmuş özet ve ek derleme; özgün kitabın tamamı değil.",
+    "filename": "The Curated Closet PDF.pdf"
+  }
+]

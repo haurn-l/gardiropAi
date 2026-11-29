@@ -1,0 +1,598 @@
+{
+  "schema_version": 1,
+  "policy": "source-bound-editorial-heuristics-v1",
+  "rule_learning": false,
+  "rules": [
+    {
+      "card_id": "F01",
+      "approved_content_sha256": "c8603924802854995d89ccdc31ce78ed30bb513e9a47f1c10e9766b5d0f41281",
+      "scope": "advisory",
+      "dimension": "formality",
+      "evaluator": "guidance",
+      "required_metadata": [
+        "formality",
+        "personal_comfort"
+      ],
+      "classic_only": false,
+      "weight": 1.0,
+      "interpretation": "Şık ama rahat: isteği parçalar arasında paylaştır. Parçalara görev dağılımı kaynak yaklaşımının uygulama yorumudur; verilen iki kombin kitaplardan aynen alınmış reçeteler değildir. Bu sürümde tam metin rehberliğidir; otomatik estetik puan üretilmez.",
+      "scoring_boundary": "Şık ama rahat ifadesi black tie anlamına gelmez. Loafer, örgü veya düz ayakkabı tek başına rahatlık garantisi vermez. Sayısal değerler ölçülmüş beğeni olasılığı değildir. Eksik bilgi, uyumsuzluk olarak yorumlanmaz."
+    },
+    {
+      "card_id": "F02",
+      "approved_content_sha256": "dd7ae7c7ccbcb93519208bb0cfcb78d8c8ff301d4b153a0ca255477907a023b8",
+      "scope": "advisory",
+      "dimension": "formality",
+      "evaluator": "guidance",
+      "required_metadata": [
+        "subtype",
+        "formality"
+      ],
+      "classic_only": false,
+      "weight": 1.0,
+      "interpretation": "Jean ve tişört tabanını ayakkabı ve ceketle yönlendir. Jean ayrıntılarının görünüm yönüne etkisi ve verilen eşleştirmeler editoryal stil yorumudur; kaynakta denim için sayısal resmiyet puanı bulunmaz. Bu sürümde tam metin rehberliğidir; otomatik estetik puan üretilmez.",
+      "scoring_boundary": "Her takım ceketi jean ile kullanılmaya uygun değildir. Spor ayakkabının temiz veya yürümeye uygun olduğu ayrıca bilinmelidir. Sayısal değerler ölçülmüş beğeni olasılığı değildir. Eksik bilgi, uyumsuzluk olarak yorumlanmaz."
+    },
+    {
+      "card_id": "F03",
+      "approved_content_sha256": "37f19224e2237fbe7ece56e2e1924e953bdc1bc4b5bbfc5347cd0390462f0705",
+      "scope": "advisory",
+      "dimension": "formality",
+      "evaluator": "guidance",
+      "required_metadata": [
+        "subtype",
+        "formality"
+      ],
+      "classic_only": false,
+      "weight": 1.0,
+      "interpretation": "Gömlek ve pantolon tabanında tamamlayıcı parçaları seç. Taban ve tamamlayıcı fikri kaynaklardan; belirli renk ve ayakkabı seçimleri bu kartın uygulama örnekleridir. Bu sürümde tam metin rehberliğidir; otomatik estetik puan üretilmez.",
+      "scoring_boundary": "Açık yaka, paça biçimi veya kemer ihtiyacı kişisel kullanım ve ürün ayrıntısına bağlıdır; her gömlek-pantolon için aynı bitiriş gerekmez. Sayısal değerler ölçülmüş beğeni olasılığı değildir. Eksik bilgi, uyumsuzluk olarak yorumlanmaz."
+    },
+    {
+      "card_id": "F04",
+      "approved_content_sha256": "e98ab142a60d97fbdde04dc5d573ef5f5e8ad6c112504b919f4dc143cdc1b6ad",
+      "scope": "advisory",
+      "dimension": "formality",
+      "evaluator": "guidance",
+      "required_metadata": [
+        "garment_volume",
+        "length_category"
+      ],
+      "classic_only": false,
+      "weight": 1.0,
+      "interpretation": "Formülü ürün listesi olarak değil, siluet düzeni olarak kullan. Formüllerin kendisi verilen derlemede bulunur. Renkler, parça ikameleri ve karşılaştırma adımları editoryal uygulamadır. Bu sürümde tam metin rehberliğidir; otomatik estetik puan üretilmez.",
+      "scoring_boundary": "Sandalet veya askılı üst her ortam için uygun değildir. Formül bir beden tipi şartı ya da zorunlu alışveriş listesi değildir. Sayısal değerler ölçülmüş beğeni olasılığı değildir. Eksik bilgi, uyumsuzluk olarak yorumlanmaz."
+    },
+    {
+      "card_id": "F05",
+      "approved_content_sha256": "1ea50612cd154601c433c8e3a7a65a6d95a13c41709db96d79cd90e983e91c0a",
+      "scope": "advisory",
+      "dimension": "formality",
+      "evaluator": "guidance",
+      "required_metadata": [
+        "formality"
+      ],
+      "classic_only": false,
+      "weight": 1.0,
+      "interpretation": "Smart casual için iki yol: resmîyi yumuşat veya gündeliği toparla. İki yönlü dönüşüm kaynak bölümüne dayanır; belirli ürün bileşimleri bugünkü gardrop kullanımına yönelik editoryal örneklerdir. Bu sürümde tam metin rehberliğidir; otomatik estetik puan üretilmez.",
+      "scoring_boundary": "Her takım ceketi ayrı kullanılmaz. Açık dress code varsa smart casual yorumu onun yerine geçmez. Sayısal değerler ölçülmüş beğeni olasılığı değildir. Eksik bilgi, uyumsuzluk olarak yorumlanmaz."
+    },
+    {
+      "card_id": "F06",
+      "approved_content_sha256": "1bad74198e93aca2efcdd3d6bbff08e5c7f8133c4b97e3c748cab8a6b6f3498a",
+      "scope": "advisory",
+      "dimension": "formality",
+      "evaluator": "guidance",
+      "required_metadata": [
+        "style_tags"
+      ],
+      "classic_only": false,
+      "weight": 1.0,
+      "interpretation": "İstenen stil dilini birkaç belirgin ayrıntıyla kur. Parça çağrışımları verilen ikincil derlemeden; ayrıntı sayısı ve iki adayın nasıl karşılaştırılacağı editoryal öneridir. Bu sürümde tam metin rehberliğidir; otomatik estetik puan üretilmez.",
+      "scoring_boundary": "Stil adı kişilik, cinsiyet veya kimlik teşhisi değildir. Bu örnekler herkese zorunlu gardrop tanımı olarak uygulanmaz. Sayısal değerler ölçülmüş beğeni olasılığı değildir. Eksik bilgi, uyumsuzluk olarak yorumlanmaz."
+    },
+    {
+      "card_id": "F07",
+      "approved_content_sha256": "534daa7c67c38b20a600c2abadf574a2142a3ff223000c16de23f28739427616",
+      "scope": "advisory",
+      "dimension": "color",
+      "evaluator": "guidance",
+      "required_metadata": [
+        "colors"
+      ],
+      "classic_only": false,
+      "weight": 1.0,
+      "interpretation": "Ana renk, destekleyici nötr ve vurgu arasında görev dağıt. Renk görevleri kaynaklardan; verilen renk paletleri ve karar sırası editoryal örneklerdir, Wada palet numarasıyla doğrulanmış eşleşmeler değildir. Bu sürümde tam metin rehberliğidir; otomatik estetik puan üretilmez.",
+      "scoring_boundary": "Ana ve vurgu rolleri ürüne kalıcı olarak yapışmaz. Üç renk sınırı veya her görünümde tek vurgu şartı çıkarma. Sayısal değerler ölçülmüş beğeni olasılığı değildir. Eksik bilgi, uyumsuzluk olarak yorumlanmaz."
+    },
+    {
+      "card_id": "F08",
+      "approved_content_sha256": "dd04b701c56074d6d32be618a2fdf290f22b69f76ee98e23ad43e4e94bb82145",
+      "scope": "pair",
+      "dimension": "color",
+      "evaluator": "tonal_texture",
+      "required_metadata": [
+        "colors",
+        "surface_texture"
+      ],
+      "classic_only": false,
+      "weight": 1.0,
+      "interpretation": "Ton sür ton görünümü yüzey ve açıklık farkıyla derinleştir. Aynı renk ailesi ilkesi kaynakta açık; açıklık basamakları ve örnek paletler bütün görünümü okumaya yönelik editoryal uygulamadır. Yalnız belirtilen açık metadata ve bağlamla sınırlı editoryal sıralama sinyalidir.",
+      "scoring_boundary": "Yakın renkler otomatik olarak uyumlu veya uyumsuz değildir. Ekran ve ışık farkını küçük ton ayrımlarında aşırı yorumlama. Sayısal değerler ölçülmüş beğeni olasılığı değildir. Eksik bilgi, uyumsuzluk olarak yorumlanmaz."
+    },
+    {
+      "card_id": "F09",
+      "approved_content_sha256": "062f045071e8bc8ffee5c1a4d395a999003d6e2becdf2bf8fba8fac67f62e29c",
+      "scope": "advisory",
+      "dimension": "color",
+      "evaluator": "guidance",
+      "required_metadata": [
+        "colors"
+      ],
+      "classic_only": false,
+      "weight": 1.0,
+      "interpretation": "Kontrastı istenen görünümün ses yüksekliği gibi ayarla. Kaynaklardaki kontrast kavramının giysi-giysi ilişkisine aktarılması editoryal yorumdur; beden/ten üzerinde doğrulanmış kişisel renk analizi değildir. Bu sürümde tam metin rehberliğidir; otomatik estetik puan üretilmez.",
+      "scoring_boundary": "Kişisel renk tipi, etnik köken veya yüz uyumu çıkarılmaz. Kontrast tercihi kullanıcının isteğiyle değişebilir. Sayısal değerler ölçülmüş beğeni olasılığı değildir. Eksik bilgi, uyumsuzluk olarak yorumlanmaz."
+    },
+    {
+      "card_id": "F10",
+      "approved_content_sha256": "973f6ccb442c764e2d877d3e32e28c3fb799f44e91a492656ffc4caad7bfa89d",
+      "scope": "advisory",
+      "dimension": "color",
+      "evaluator": "guidance",
+      "required_metadata": [
+        "colors"
+      ],
+      "classic_only": false,
+      "weight": 1.0,
+      "interpretation": "Nötrlerle görünümü sakinleştir; bütün nötrleri aynı kabul etme. Nötrlerin bağ kurma fikri kaynakta; bu karttaki vurgu kombinleri ve göreli etkiler editoryal stil örnekleridir. Bu sürümde tam metin rehberliğidir; otomatik estetik puan üretilmez.",
+      "scoring_boundary": "Her yeşil veya kırmızı nötr sayılmaz. Renk adından tek başına sıcaklık, resmiyet veya kişiye uygunluk sonucu çıkarma. Sayısal değerler ölçülmüş beğeni olasılığı değildir. Eksik bilgi, uyumsuzluk olarak yorumlanmaz."
+    },
+    {
+      "card_id": "F11",
+      "approved_content_sha256": "0bd0118923fe94d4ce9d68e408cd80b607d5fa1723a7178d08cb4791b0463c4a",
+      "scope": "pair",
+      "dimension": "color",
+      "evaluator": "navy_blazer",
+      "required_metadata": [
+        "subtype",
+        "colors"
+      ],
+      "classic_only": true,
+      "weight": 1.0,
+      "interpretation": "Lacivert blazerı ayrı pantolonla eşleştirirken kontrastı bilinçli kur. Klasik blazer-alt ilişkisi kaynakta açık; çok yakın lacivertleri karşılaştırma ve güncel örnekler editoryal stil uygulamasıdır. Yalnız belirtilen açık metadata ve bağlamla sınırlı editoryal sıralama sinyalidir.",
+      "scoring_boundary": "Kaynağın klasik erkek giyimi bağlamı korunmalıdır. Her lacivert ceket blazer değildir; her koyu alt aynı resmiyeti vermez. Sayısal değerler ölçülmüş beğeni olasılığı değildir. Eksik bilgi, uyumsuzluk olarak yorumlanmaz."
+    },
+    {
+      "card_id": "F12",
+      "approved_content_sha256": "60ca6f00b493d12c9ae1587ff5e2d161236fd2d641ffe59ce518c302ce66a2c2",
+      "scope": "outfit",
+      "dimension": "color",
+      "evaluator": "cream_navy_cognac",
+      "required_metadata": [
+        "colors"
+      ],
+      "classic_only": false,
+      "weight": 1.0,
+      "interpretation": "Krem, lacivert ve konyakla renk kadar doku da kur. İlk formül kaynakta açıkça yer alır. Hacim kontrolü, aksesuar tekrarı ve hafif varyant bu kartın editoryal geliştirmesidir. Yalnız belirtilen açık metadata ve bağlamla sınırlı editoryal sıralama sinyalidir.",
+      "scoring_boundary": "Sonbahar başlığı belirli bir hava sıcaklığı garantisi değildir. Krem ile beyaz, konyak ile her kahverengi birebir aynı görünmez. Sayısal değerler ölçülmüş beğeni olasılığı değildir. Eksik bilgi, uyumsuzluk olarak yorumlanmaz."
+    },
+    {
+      "card_id": "F13",
+      "approved_content_sha256": "352a37590efec7f93ebe2c0279f05c7d4dff71a1efa8705d60429b6c802bcaac",
+      "scope": "advisory",
+      "dimension": "color",
+      "evaluator": "guidance",
+      "required_metadata": [
+        "colors"
+      ],
+      "classic_only": false,
+      "weight": 1.0,
+      "interpretation": "Beyaz ve kırık beyazı yakın tonlarıyla düşün. Beyaz çeşitliliği kaynak bilgisi; açık palet kombinleri ve ayakkabı karşılaştırmaları editoryal uygulamadır. Bu sürümde tam metin rehberliğidir; otomatik estetik puan üretilmez.",
+      "scoring_boundary": "Işık ve beyaz dengesi küçük ton farklarını değiştirebilir. Bu öneri kişinin tenine hangi beyazın yakıştığını teşhis etmez. Sayısal değerler ölçülmüş beğeni olasılığı değildir. Eksik bilgi, uyumsuzluk olarak yorumlanmaz."
+    },
+    {
+      "card_id": "F14",
+      "approved_content_sha256": "00bfc11ca982e775add7ee12f7cab231050eeb13f9a41cb4d52af79b2015a0ca",
+      "scope": "advisory",
+      "dimension": "color",
+      "evaluator": "guidance",
+      "required_metadata": [
+        "colors"
+      ],
+      "classic_only": false,
+      "weight": 1.0,
+      "interpretation": "Sönük yeşil ve koyu bordoyu arka plan rengi olarak dene. Arka plan rengi fikri kaynağa dayanır; gardrop örnekleri ve tek büyük yüzey denemesi editoryal yorumdur. Bu sürümde tam metin rehberliğidir; otomatik estetik puan üretilmez.",
+      "scoring_boundary": "Kitaptaki kişisel renk tipi gerekçeleri kullanıcıya atanmaz. Belirli boya pigmentleri gerçek giysinin ölçülmüş rengi sayılmaz. Sayısal değerler ölçülmüş beğeni olasılığı değildir. Eksik bilgi, uyumsuzluk olarak yorumlanmaz."
+    },
+    {
+      "card_id": "F15",
+      "approved_content_sha256": "897ef78ab8e8ff3239657af34c69eba0af795df69e9614080b95116b4ad0205d",
+      "scope": "pair",
+      "dimension": "pattern",
+      "evaluator": "stripe_scale",
+      "required_metadata": [
+        "pattern_family",
+        "pattern_scale"
+      ],
+      "classic_only": true,
+      "weight": 1.0,
+      "interpretation": "İki çizgili parçayı ölçek farkıyla ayır. Ölçek ayrımı kaynakta açık; renkler ve belirli ürün bileşimleri editoryal örneklerdir. Ölçülmüş estetik başarı oranı yoktur. Yalnız belirtilen açık metadata ve bağlamla sınırlı editoryal sıralama sinyalidir.",
+      "scoring_boundary": "Bu klasik kaynak yaklaşımıdır; bütün sokak stili ve yaratıcı desen denemeleri için zorunlu estetik yasa değildir. Sayısal değerler ölçülmüş beğeni olasılığı değildir. Eksik bilgi, uyumsuzluk olarak yorumlanmaz."
+    },
+    {
+      "card_id": "F16",
+      "approved_content_sha256": "89bd9bb2c245483034fdc11837ef3f4bf981e983b08f4b45c505a7c192f99ad3",
+      "scope": "pair",
+      "dimension": "pattern",
+      "evaluator": "check_scale",
+      "required_metadata": [
+        "pattern_family",
+        "pattern_scale"
+      ],
+      "classic_only": true,
+      "weight": 1.0,
+      "interpretation": "İki kareli veya ekose parçanın büyüklüğünü farklılaştır. Aynı tür iki desende ölçek ayrımı kaynak bilgisi; renk seçimi ve düz alternatif üretme yöntemi editoryal uygulamadır. Yalnız belirtilen açık metadata ve bağlamla sınırlı editoryal sıralama sinyalidir.",
+      "scoring_boundary": "Ekose tek bir kumaş türü değildir. Çok desenli yaratıcı hedeflerde kaynak önerisi katı ret sebebi yapılmaz. Sayısal değerler ölçülmüş beğeni olasılığı değildir. Eksik bilgi, uyumsuzluk olarak yorumlanmaz."
+    },
+    {
+      "card_id": "F17",
+      "approved_content_sha256": "4a26261a4b1c9e116c7155103ddc71b7e85db2b67ff64c696b44b0ad33619e37",
+      "scope": "pair",
+      "dimension": "pattern",
+      "evaluator": "dominant_scale",
+      "required_metadata": [
+        "pattern_family",
+        "pattern_scale",
+        "pattern_prominence"
+      ],
+      "classic_only": true,
+      "weight": 1.0,
+      "interpretation": "İki farklı baskın desende görsel ağırlığı ilişkilendir. Farklı baskın desen ayrımı kaynakta açık; örnek renkler ve modelin karşılaştırma sırası editoryal uygulamadır. Yalnız belirtilen açık metadata ve bağlamla sınırlı editoryal sıralama sinyalidir.",
+      "scoring_boundary": "İki çok küçük desen bu önerinin istisnasıdır; F18'i kullan. Yakın ölçek her türlü iki farklı baskıya verilen evrensel bir emir değildir. Sayısal değerler ölçülmüş beğeni olasılığı değildir. Eksik bilgi, uyumsuzluk olarak yorumlanmaz."
+    },
+    {
+      "card_id": "F18",
+      "approved_content_sha256": "88ddad1e31ac0c7e7a212fd3143c5ff22905ef51fd8074fcaa4ae1a467b6afc6",
+      "scope": "pair",
+      "dimension": "pattern",
+      "evaluator": "tiny_patterns",
+      "required_metadata": [
+        "pattern_family",
+        "pattern_scale"
+      ],
+      "classic_only": true,
+      "weight": 1.0,
+      "interpretation": "İki çok küçük desen yan yana geldiğinde birini büyüt veya sadeleştir. İstisna ve büyütme önerisi kaynaktan; düz/dokulu alternatif ve örnekler editoryal geliştirmedir. Yalnız belirtilen açık metadata ve bağlamla sınırlı editoryal sıralama sinyalidir.",
+      "scoring_boundary": "Kaynağın klasik görsel düzen önerisidir; yaratıcı mikrodesen karışımlarını otomatik yasaklamaz. Gerçek ölçek bilinmiyorsa kesin hüküm verme. Sayısal değerler ölçülmüş beğeni olasılığı değildir. Eksik bilgi, uyumsuzluk olarak yorumlanmaz."
+    },
+    {
+      "card_id": "F19",
+      "approved_content_sha256": "e8fdd2d313a63d3996957642e8eb1e77ed99ee7119f4d571a999284c71abd508",
+      "scope": "advisory",
+      "dimension": "pattern",
+      "evaluator": "guidance",
+      "required_metadata": [
+        "pattern_family",
+        "colors"
+      ],
+      "classic_only": false,
+      "weight": 1.0,
+      "interpretation": "Yoğun deseni sade alan ve renk bağıyla okunur bırak. Sade alan ve ortak renk kaynak yaklaşımı; dikkat dağılımını adım adım karşılaştırma ve örnekler editoryal yorumdur. Bu sürümde tam metin rehberliğidir; otomatik estetik puan üretilmez.",
+      "scoring_boundary": "Tek odak veya tek desen zorunluluğu yoktur. Bu kart yoğun çok desenli istekleri otomatik reddetmek için kullanılmaz. Sayısal değerler ölçülmüş beğeni olasılığı değildir. Eksik bilgi, uyumsuzluk olarak yorumlanmaz."
+    },
+    {
+      "card_id": "F20",
+      "approved_content_sha256": "aeacbce3d2587e6c3c3d3ae9ef34360beffd6357d80ef4436c6b917432ab3284",
+      "scope": "outfit",
+      "dimension": "pattern",
+      "evaluator": "three_patterns",
+      "required_metadata": [
+        "pattern_family",
+        "pattern_scale"
+      ],
+      "classic_only": true,
+      "weight": 1.0,
+      "interpretation": "Üç desenli klasik görünümde desenlerin akrabalığını ayır. Üç alt durum kaynakta açıkça ayrılır. Verilen kıyafet renkleri ve aday seçme yöntemi editoryal uygulamadır. Yalnız belirtilen açık metadata ve bağlamla sınırlı editoryal sıralama sinyalidir.",
+      "scoring_boundary": "İleri klasik stil bağlamına aittir. Kullanıcı sade istiyorsa bu karmaşıklık gereksizdir; dört ve daha fazla desene otomatik genellenmez. Sayısal değerler ölçülmüş beğeni olasılığı değildir. Eksik bilgi, uyumsuzluk olarak yorumlanmaz."
+    },
+    {
+      "card_id": "F21",
+      "approved_content_sha256": "b86063f94443e6601e924104133e91af0fe5b96535242fbb79a55c79b3c79f9c",
+      "scope": "advisory",
+      "dimension": "pattern",
+      "evaluator": "guidance",
+      "required_metadata": [
+        "pattern_family",
+        "pattern_scale"
+      ],
+      "classic_only": false,
+      "weight": 1.0,
+      "interpretation": "Küçük desenli gömleği sessiz ayrıntı, belirgin gömleği odak olarak kullan. Gömleğin iki farklı işlevi kaynakta bulunur; belirli renk ve parça seçimi editoryal örneklerdir. Bu sürümde tam metin rehberliğidir; otomatik estetik puan üretilmez.",
+      "scoring_boundary": "Küçük desenin uzaktan düz algılanması görüntü çözünürlüğüne ve gerçek desene bağlıdır. Bütün mikrodesenler her işyerine uygun sayılmaz. Sayısal değerler ölçülmüş beğeni olasılığı değildir. Eksik bilgi, uyumsuzluk olarak yorumlanmaz."
+    },
+    {
+      "card_id": "F22",
+      "approved_content_sha256": "2719f9a20ff418652509ebfb8999b6ae340ce52b1c35c4c50642a8a063a66e49",
+      "scope": "advisory",
+      "dimension": "silhouette",
+      "evaluator": "guidance",
+      "required_metadata": [
+        "garment_volume"
+      ],
+      "classic_only": false,
+      "weight": 1.0,
+      "interpretation": "Üst ve altın hacmini birlikte tasarla. Klasik ceket-pantolon ilişkisi kaynaktan; farklı günlük siluetlere aktarımı editoryal yorumdur. Bu sürümde tam metin rehberliğidir; otomatik estetik puan üretilmez.",
+      "scoring_boundary": "Geniş veya dar kesim otomatik iyi/kötü değildir. Vücut ölçüsü ve giyilmiş görüntü yoksa kişisel oturuş sonucu verilmez. Sayısal değerler ölçülmüş beğeni olasılığı değildir. Eksik bilgi, uyumsuzluk olarak yorumlanmaz."
+    },
+    {
+      "card_id": "F23",
+      "approved_content_sha256": "80e10c3ed32b2271e2c8de27d02d34b6c3c1df8c9277320a901edc8f221b8403",
+      "scope": "advisory",
+      "dimension": "silhouette",
+      "evaluator": "guidance",
+      "required_metadata": [
+        "length_category"
+      ],
+      "classic_only": false,
+      "weight": 1.0,
+      "interpretation": "Ceket boyunu bütün görünümün çerçevesi olarak seç. Oranın kişiye ve bütüne bağlı olması kaynaktan; kısa/uzun çağdaş varyantların karşılaştırılması editoryal geliştirmedir. Bu sürümde tam metin rehberliğidir; otomatik estetik puan üretilmez.",
+      "scoring_boundary": "Ürün fotoğrafından kullanıcının kol veya gövde oranı ölçülmez. Tarihsel ceket boyu kuralları bütün dış giyime uygulanmaz. Sayısal değerler ölçülmüş beğeni olasılığı değildir. Eksik bilgi, uyumsuzluk olarak yorumlanmaz."
+    },
+    {
+      "card_id": "F24",
+      "approved_content_sha256": "a0599972484ec12db232d44d9ececefbddedc35696f52958926b937d88e4447b",
+      "scope": "outfit",
+      "dimension": "silhouette",
+      "evaluator": "tie_lapel_collar",
+      "required_metadata": [
+        "accessory_type",
+        "collar_opening",
+        "lapel_width",
+        "tie_width"
+      ],
+      "classic_only": true,
+      "weight": 1.0,
+      "interpretation": "Yaka, kravat ve klapayı aynı ölçek dilinde düşün. Ölçek ilişkileri kaynakta açık; iki aday arasında adım adım karşılaştırma ve örnek düzenler editoryal uygulamadır. Yalnız belirtilen açık metadata ve bağlamla sınırlı editoryal sıralama sinyalidir.",
+      "scoring_boundary": "Kesin inç veya santimetre ölçüsü dayatılmaz. Yüz ve boyun tipi bilinmiyorsa kişiye özel yaka teşhisi verilmez. Sayısal değerler ölçülmüş beğeni olasılığı değildir. Eksik bilgi, uyumsuzluk olarak yorumlanmaz."
+    },
+    {
+      "card_id": "F25",
+      "approved_content_sha256": "4fedabe11c1d6813a7bd020a55859e58753821487f94f5e7559853dae1e267b2",
+      "scope": "pair",
+      "dimension": "silhouette",
+      "evaluator": "hem_shoe",
+      "required_metadata": [
+        "hem_width",
+        "shoe_visual_weight"
+      ],
+      "classic_only": true,
+      "weight": 1.0,
+      "interpretation": "Paça ile ayakkabının görünür ağırlığını birlikte oku. Oran ilişkisi kaynaklardan esinlenir; bot-paça uygulamaları ve göreli ağırlık karşılaştırması açıkça editoryal stil yorumudur. Yalnız belirtilen açık metadata ve bağlamla sınırlı editoryal sıralama sinyalidir.",
+      "scoring_boundary": "Fotoğraftan kişiye ait paça düşüşü veya gerçek ayakkabı rahatlığı ölçülmez. Bu kart bütün botları aynı formda kabul etmez. Sayısal değerler ölçülmüş beğeni olasılığı değildir. Eksik bilgi, uyumsuzluk olarak yorumlanmaz."
+    },
+    {
+      "card_id": "F26",
+      "approved_content_sha256": "b5f238f701b97f06f5e4ab34c584c15c9919b0e0f71f4169b9bfe3a8f3ba5659",
+      "scope": "action",
+      "dimension": "silhouette",
+      "evaluator": "guidance",
+      "required_metadata": [
+        "material",
+        "garment_volume"
+      ],
+      "classic_only": false,
+      "weight": 1.0,
+      "interpretation": "İçeri alma, kol ve paça kıvırmayı görünümün son düzenlemesi olarak kullan. Bitiriş türleri kaynaklarda açık; hangi görsel amaç için ne zaman kullanılacağı bu kartın editoryal stil yorumudur. Bu sürümde tam metin rehberliğidir; otomatik estetik puan üretilmez.",
+      "scoring_boundary": "Ürün yapısı bu işlemlere uygun olmalı. Önerilen işlem fotoğrafta yapılmış, giysiye uygulanmış veya garantiyle iyi duracak gibi anlatılmaz. Sayısal değerler ölçülmüş beğeni olasılığı değildir. Eksik bilgi, uyumsuzluk olarak yorumlanmaz."
+    },
+    {
+      "card_id": "F27",
+      "approved_content_sha256": "dc69a8dd677d8ae58771be711d3c267557a4be2d19ce0306f3202d3311206e93",
+      "scope": "advisory",
+      "dimension": "silhouette",
+      "evaluator": "guidance",
+      "required_metadata": [
+        "collar_type",
+        "length_category"
+      ],
+      "classic_only": false,
+      "weight": 1.0,
+      "interpretation": "Katmanlarda boyun çerçevesi ve görünen iç yüzeyi düzenle. Yaka çerçevesi konusu kaynaktan; örnek paletler ve iki farklı sadelik yönü editoryal uygulamadır. Bu sürümde tam metin rehberliğidir; otomatik estetik puan üretilmez.",
+      "scoring_boundary": "Kaynak klasik erkek giyimi bağlamındadır. Yakanın gerçek duruşu veya katmanların kalınlığı bilinmiyorsa kesin oturuş iddiası verilmez. Sayısal değerler ölçülmüş beğeni olasılığı değildir. Eksik bilgi, uyumsuzluk olarak yorumlanmaz."
+    },
+    {
+      "card_id": "F28",
+      "approved_content_sha256": "c236576ee814b0956f491d5240b5d434a020ec86af3e171fbd81c1c5c7136f0b",
+      "scope": "pair",
+      "dimension": "texture",
+      "evaluator": "classic_texture",
+      "required_metadata": [
+        "surface_texture"
+      ],
+      "classic_only": true,
+      "weight": 1.0,
+      "interpretation": "Dokulu klasik parçalara akraba yüzeylerle eşlik et. Klasik doku birliktelikleri kaynaktan; sade renkli karşılaştırma ve çağdaş karşıtlık seçeneği editoryal yorumdur. Yalnız belirtilen açık metadata ve bağlamla sınırlı editoryal sıralama sinyalidir.",
+      "scoring_boundary": "Matlık, doku ve kalınlık aynı özellik değildir. Tüvit ya da flanel adı bütün hava koşullarına uygunluk garantisi vermez. Sayısal değerler ölçülmüş beğeni olasılığı değildir. Eksik bilgi, uyumsuzluk olarak yorumlanmaz."
+    },
+    {
+      "card_id": "F29",
+      "approved_content_sha256": "813ef08ef36e1aabbbff1ac561cece877bb505b253156b4614c02fb8477f5ac6",
+      "scope": "advisory",
+      "dimension": "texture",
+      "evaluator": "guidance",
+      "required_metadata": [
+        "surface_finish"
+      ],
+      "classic_only": false,
+      "weight": 1.0,
+      "interpretation": "Mat ve parlak yüzeylerle vurgu düzeyini ayarla. Yüzey farkı kaynaklara dayanır; vurgu dağıtımı ve mat/parlak aday karşılaştırması editoryal stil uygulamasıdır. Bu sürümde tam metin rehberliğidir; otomatik estetik puan üretilmez.",
+      "scoring_boundary": "Parlak görünümden ipek, gerçek deri, kalite veya fiyat sonucu çıkarılmaz. Bütün akşam davetleri ışıltı gerektirmez. Sayısal değerler ölçülmüş beğeni olasılığı değildir. Eksik bilgi, uyumsuzluk olarak yorumlanmaz."
+    },
+    {
+      "card_id": "F30",
+      "approved_content_sha256": "be772bac77cd67624642aa04b551d98944e79e1782ddd2c400280b0638e86493",
+      "scope": "outfit",
+      "dimension": "texture",
+      "evaluator": "hot_heavy_layer",
+      "required_metadata": [
+        "thermal_weight"
+      ],
+      "classic_only": false,
+      "weight": 1.0,
+      "interpretation": "Sıcakta kombini ekstra kalın katman yerine renk ve tamamlayıcılarla bitir. Sıcak havada görsel ilgi yolları kaynakta açık; belirli aksesuar çiftleri ve karşılaştırma örnekleri editoryal geliştirmedir. Yalnız belirtilen açık metadata ve bağlamla sınırlı editoryal sıralama sinyalidir.",
+      "scoring_boundary": "Az katman otomatik termal güvenlik veya terletmeme garantisi değildir. Kullanıcının örtünme ve ortam tercihleri korunur. Sayısal değerler ölçülmüş beğeni olasılığı değildir. Eksik bilgi, uyumsuzluk olarak yorumlanmaz."
+    },
+    {
+      "card_id": "F31",
+      "approved_content_sha256": "8451647397f2c00480c1f6e6a7ab55ae9270781e7ce95610712e4d15ecd374f9",
+      "scope": "advisory",
+      "dimension": "texture",
+      "evaluator": "guidance",
+      "required_metadata": [
+        "subtype",
+        "accessory_type"
+      ],
+      "classic_only": false,
+      "weight": 1.0,
+      "interpretation": "Elbise veya tek parçalı tabanı ayakkabı ve aksesuarla farklı ortamlara taşı. Tek parçalı taban ve tamamlayıcıyla dönüşüm kaynaklarda; verilen iki görünüm editoryal uygulamadır, eksik kaynak çizelgesi tamamlanmış gibi sunulmaz. Bu sürümde tam metin rehberliğidir; otomatik estetik puan üretilmez.",
+      "scoring_boundary": "Her davet elbise veya topuklu ayakkabı gerektirmez. Elbisenin boyu, kesimi ve kullanıcının örtünme tercihi tamamlayıcı seçimini etkiler. Sayısal değerler ölçülmüş beğeni olasılığı değildir. Eksik bilgi, uyumsuzluk olarak yorumlanmaz."
+    },
+    {
+      "card_id": "F32",
+      "approved_content_sha256": "a31cb394e607776e40ea7810e3c02fa88aea07fac6e3be483aeb0590e6262f82",
+      "scope": "advisory",
+      "dimension": "texture",
+      "evaluator": "guidance",
+      "required_metadata": [
+        "collar_type",
+        "cuff_type",
+        "surface_finish"
+      ],
+      "classic_only": false,
+      "weight": 1.0,
+      "interpretation": "Gömleğin resmiyetini renk dışında yaka, manşet, desen ve yüzeyle değerlendir. Değerlendirilecek ayrıntılar kaynaktan; güncel ortam seçimi ve örnek kombinler editoryal yorumdur. Bu sürümde tam metin rehberliğidir; otomatik estetik puan üretilmez.",
+      "scoring_boundary": "Kaynak klasik erkek giyimidir. Sert yaka veya çift manşet her işyeri için zorunlu değildir; konfor sonucu ayrıca bilinmelidir. Sayısal değerler ölçülmüş beğeni olasılığı değildir. Eksik bilgi, uyumsuzluk olarak yorumlanmaz."
+    },
+    {
+      "card_id": "F33",
+      "approved_content_sha256": "4b339de70d2c1cc98eb63d86d0e4ccc8db64ba876453f67001c00dbd7bd46d2f",
+      "scope": "advisory",
+      "dimension": "texture",
+      "evaluator": "guidance",
+      "required_metadata": [
+        "subtype",
+        "surface_texture",
+        "formality"
+      ],
+      "classic_only": false,
+      "weight": 1.0,
+      "interpretation": "Takım ceketini ayrı kullanmadan önce parçanın dilini incele. Ayrı kullanımın koşullu olması kaynakta; jeanli ve farklı katmanlı örnekler editoryal stil uygulamasıdır. Bu sürümde tam metin rehberliğidir; otomatik estetik puan üretilmez.",
+      "scoring_boundary": "Her takım ceketi ayrı kullanılamaz ya da hepsi kullanılabilir şeklinde mutlak kural yoktur. Ayrıntılar bilinmiyorsa ihtiyatlı karşılaştırma yapılır. Sayısal değerler ölçülmüş beğeni olasılığı değildir. Eksik bilgi, uyumsuzluk olarak yorumlanmaz."
+    },
+    {
+      "card_id": "F34",
+      "approved_content_sha256": "dd90fd4fa85f06c940365958e3c3152b0b7456eb39bcde01409f43ea21f69923",
+      "scope": "advisory",
+      "dimension": "accessory",
+      "evaluator": "guidance",
+      "required_metadata": [
+        "formality",
+        "shoe_visual_weight"
+      ],
+      "classic_only": false,
+      "weight": 1.0,
+      "interpretation": "Ayakkabıyı görünümün yönünü değiştiren ana parça olarak seç. Ayakkabıyla yön değiştirme kaynaklara dayanır; kategori etkileri ve verilen görünümler editoryal, bağlama bağlı örneklerdir. Bu sürümde tam metin rehberliğidir; otomatik estetik puan üretilmez.",
+      "scoring_boundary": "Spor ayakkabı her ofise, loafer her davete uygun değildir. Temizlik, sağlamlık ve uzun yürüyüş konforu ayrıca bilinmelidir. Sayısal değerler ölçülmüş beğeni olasılığı değildir. Eksik bilgi, uyumsuzluk olarak yorumlanmaz."
+    },
+    {
+      "card_id": "F35",
+      "approved_content_sha256": "7dcf359d0770fcc462ae1e966a04201616045f4d9d706ce506d9da4b470b2056",
+      "scope": "pair",
+      "dimension": "accessory",
+      "evaluator": "brown_classic",
+      "required_metadata": [
+        "colors"
+      ],
+      "classic_only": true,
+      "weight": 1.0,
+      "interpretation": "Kahverengi ayakkabıyı lacivert ve kömür grisiyle klasik bir seçenek olarak değerlendir. Renk birleşiminin varlığı kaynakta açık; hangi tonda hangi adayı seçmeye ilişkin adımlar editoryal yorumdur. Yalnız belirtilen açık metadata ve bağlamla sınırlı editoryal sıralama sinyalidir.",
+      "scoring_boundary": "Black tie gibi açık protokollerde genel smart casual yorumu kullanılmaz. Kahverengi her siyah ayakkabının birebir yerine geçmez. Sayısal değerler ölçülmüş beğeni olasılığı değildir. Eksik bilgi, uyumsuzluk olarak yorumlanmaz."
+    },
+    {
+      "card_id": "F36",
+      "approved_content_sha256": "853ed700c459690c6d066b4d2f460270ba2d286ef1fbcae2a33f799b5a49e413",
+      "scope": "advisory",
+      "dimension": "accessory",
+      "evaluator": "guidance",
+      "required_metadata": [
+        "material"
+      ],
+      "classic_only": false,
+      "weight": 1.0,
+      "interpretation": "Süetin mat etkisini kullan; onu yalnız sonbahara hapsetme. Süetin tek mevsime kapatılmaması kaynağa dayanır; doku hedefi ve örnek kombinler editoryal uygulamadır. Bu sürümde tam metin rehberliğidir; otomatik estetik puan üretilmez.",
+      "scoring_boundary": "Süet stil kullanımı su geçirmezlik kanıtı değildir. Malzeme yalnız görüntüden kesin bilinmiyorsa bu kart koşullu kalır. Sayısal değerler ölçülmüş beğeni olasılığı değildir. Eksik bilgi, uyumsuzluk olarak yorumlanmaz."
+    },
+    {
+      "card_id": "F37",
+      "approved_content_sha256": "ff5e03a48b010e1efa42f7c045b6464e27fbb0537b8fd82d7c9f85fc99404c52",
+      "scope": "pair",
+      "dimension": "accessory",
+      "evaluator": "leather_belt",
+      "required_metadata": [
+        "accessory_type",
+        "material",
+        "colors"
+      ],
+      "classic_only": true,
+      "weight": 1.0,
+      "interpretation": "Kemer-ayakkabı ilişkisini çanta-ayakkabı eşlemesiyle karıştırma. İki farklı parça çiftine ait kaynak önerileri korunur; ton, kontrast ve vurgu karşılaştırmaları editoryal geliştirmedir. Yalnız belirtilen açık metadata ve bağlamla sınırlı editoryal sıralama sinyalidir.",
+      "scoring_boundary": "Kemersiz bel yapıları vardır. Bu klasik yaklaşım bütün tekstil kemerlere, sokak stiline veya tüm aksesuar çiftlerine genellenmez. Sayısal değerler ölçülmüş beğeni olasılığı değildir. Eksik bilgi, uyumsuzluk olarak yorumlanmaz."
+    },
+    {
+      "card_id": "F38",
+      "approved_content_sha256": "9fa14e10e15bd3aab9a16c221c8be27d66ad4be13c05cb5b06f852a730c6dc8f",
+      "scope": "outfit",
+      "dimension": "accessory",
+      "evaluator": "sock_echo",
+      "required_metadata": [
+        "accessory_type",
+        "colors"
+      ],
+      "classic_only": false,
+      "weight": 1.0,
+      "interpretation": "Çorabı alt çizgiyi sürdüren veya küçük renk bağı kuran parça olarak seç. Pantolonu sürdürme ve üstle renk bağı kaynaklarda bulunur; örnek renk kombinleri editoryal uygulamadır. Yalnız belirtilen açık metadata ve bağlamla sınırlı editoryal sıralama sinyalidir.",
+      "scoring_boundary": "Çorap görünümü ve uzunluğu gerçek paça durumuna bağlıdır. Görünmeyecek çorap üzerinden görünümün renk odağını kurduğunu söyleme. Sayısal değerler ölçülmüş beğeni olasılığı değildir. Eksik bilgi, uyumsuzluk olarak yorumlanmaz."
+    },
+    {
+      "card_id": "F39",
+      "approved_content_sha256": "32e74dba6aeb0e9a6f45ed11ac3332bdf7cea635001f5a2246a80e48e3116476",
+      "scope": "advisory",
+      "dimension": "accessory",
+      "evaluator": "guidance",
+      "required_metadata": [
+        "accessory_type"
+      ],
+      "classic_only": false,
+      "weight": 1.0,
+      "interpretation": "Birden fazla aksesuarı farklı görevlerle bir araya getir. Birden fazla aksesuar ve metal karışımı kaynaklarda vardır; bölgesel yoğunluk ve görev dağılımı bu kartın editoryal stil sentezidir. Bu sürümde tam metin rehberliğidir; otomatik estetik puan üretilmez.",
+      "scoring_boundary": "Takı sayısı için evrensel kota yoktur. Kol düğmesi gibi aksesuarların gerçek giysi ön koşulları ayrıca sağlanmalıdır. Sayısal değerler ölçülmüş beğeni olasılığı değildir. Eksik bilgi, uyumsuzluk olarak yorumlanmaz."
+    },
+    {
+      "card_id": "F40",
+      "approved_content_sha256": "50a47dfc401afe2a7f5a58df1bcc29552d4fb1e7b04e75d559a69f07316a8e53",
+      "scope": "advisory",
+      "dimension": "accessory",
+      "evaluator": "guidance",
+      "required_metadata": [
+        "accessory_type",
+        "pattern_family",
+        "colors"
+      ],
+      "classic_only": true,
+      "weight": 1.0,
+      "interpretation": "Cep mendilini kravatın kopyası yerine uyumlu bir ikinci ayrıntı olarak kullan. Kopyalamadan uyum kurma kaynakta açık; belirli kombinler, görünürlük tercihleri ve aday karşılaştırması editoryal stil uygulamasıdır. Bu sürümde tam metin rehberliğidir; otomatik estetik puan üretilmez.",
+      "scoring_boundary": "Cep mendili her ceketli görünümde zorunlu değildir. Kaynağın tarihsel sınıf ve cinsiyet yargıları bu önerinin gerekçesi yapılmaz. Sayısal değerler ölçülmüş beğeni olasılığı değildir. Eksik bilgi, uyumsuzluk olarak yorumlanmaz."
+    }
+  ]
+}

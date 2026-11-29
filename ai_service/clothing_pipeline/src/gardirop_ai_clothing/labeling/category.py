@@ -27,10 +27,10 @@ class ClassCandidate:
 
 @dataclass(frozen=True)
 class ClassificationResult:
-    class_id: int
+    class_id: int | None
     main_category: MainCategory
-    sub_category: str
-    score: float
+    sub_category: str | None
+    score: float | None
     alternatives: tuple[ClassCandidate, ...]
     score_kind: str = SCORE_KIND
 
@@ -65,6 +65,16 @@ class CategoryClassifier:
             raise ValueError("top_k must be a positive integer.")
         vector = validate_fused_embedding(embedding)
         allowed = class_ids_for_category(parent)
+        if not allowed:
+            # Cleaning and embeddings support these parents; no trained subtype head exists yet.
+            return ClassificationResult(
+                class_id=None,
+                main_category=parent,
+                sub_category=None,
+                score=None,
+                alternatives=(),
+                score_kind="user_supplied_parent_subtype_not_available",
+            )
         # The selected parent's independently trained rows only; no other head is evaluated.
         indices = np.asarray(allowed)
         scores = self.weights[indices] @ vector + self.bias[indices]

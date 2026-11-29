@@ -1,0 +1,125 @@
+TARİHSEL AŞAMA NOTU — Güncel profil, kurulum kapsamı ve başlık alanları için
+README.md ve HTTP_KULLANIM.txt dosyalarını esas alın.
+
+GARDROP AI — CORE-03: BİLGİ KARTI MERKEZLİ RAG / CONTEXT / HARNESS
+
+Kapsam
+Bu paket yalnız ai_service/llm altını günceller. Görüntü servisi, backend,
+veritabanı, deneyler, README ve uv.lock kurucu tarafından değiştirilmez.
+Kullanıcının daha sonra make lock çalıştırması llm/uv.lock dosyasını günceller.
+35 mevcut kaynak referans alınmıştır; değişen dosyalar hash kontrolünden geçer.
+
+Ne kuruldu?
+- Her kıyafet bir node; query_relevance açık cosine uygunluğudur.
+- Kırk onaylı kartın tamamı kaynak hashleriyle eşlenmiştir.
+- 10 ikili eşleme, 5 bütün-kombin eşlemesi, 24 rehberlik ve 1 bitiriş eylemi.
+  Bazı eşlemeler yalnız dikkat/unknown bildirir; hepsi sayısal oy üretmez.
+- Kaynaklı graph ilişkileri vektör top-k dışında tamamlayıcı aday ekleyebilir.
+- Küçük havuzlarda tam arama; büyüklerde sınırlı beam, bütçe ve eksiklik raporu.
+- Aksesuarlar bir rolün etkisini paylaşır; sayıları başarı göstergesi sayılmaz.
+- Kilit, dışlama, tek-parça değişimi ve güncel hedef korunur.
+- Aynı kural/binding iki kez oy kullanamaz. Bilinmeyen negatif uyum değildir.
+- Card limit graph'ın kural havuzunu sınırlamaz. Onaylı metinler aynıdır.
+- Sayısal kanıt üreten kartlara karar context'inde öncelik ayrılır.
+- Paket büyüdüğünde önce çok sayıdaki aday azaltılır; bütün kart metinleri ve
+  istisnaları kesilmez. Gerçek model tokenizer ölçümü hâlâ gereklidir.
+- Model/encoder işi global oturum kilidi dışında; kayıtta generation/revision
+  yeniden denetlenir. Değişen politika eski seçimleri geçersiz kılar.
+
+ÖNCE ÇALIŞTIR
+cd /home/enes/Projects/gardiropAi/ai_service/llm
+make lock && make setup && make check && make smoke-core && make rule-audit && make smoke-graph && make research-status
+
+make check: bilgi ve kuralların bütünlüğü, Ruff ve teknik testler.
+make smoke-core: mevcut kilitle/değiştir/açıkla/kapat yaşam döngüsü.
+make rule-audit: kırk kartın tam metni, iki örneği, kaynakları ve eşleme raporu.
+Varsayılan girdiler sentetiktir; gerçek dolabın etiket kapsamı iddia edilmez.
+İstersen make rule-audit CATALOG="/tam/yol/catalog.json" ile items alanı olan
+metadata JSON'u verilebilir. Görseller analiz edilmez, doğruluk iddia edilmez.
+make smoke-graph: yalnız mekanizmayı sınayan üç parçalı sentetik karşılaştırma.
+Eski cosine seçimi ile kart etkili seçimin farkını kaydeder. Estetik test değildir.
+Raporlar outputs altında report.html / report.json ve graph.json olarak oluşur.
+
+İSTEĞE BAĞLI GERÇEK KART ANLAM ARAMASI
+Temel çekirdek BM25 ile çalışır. Model kendiliğinden indirilmez/yüklenmez.
+Yerel CPU E5 adaptörü için:
+make semantic-setup
+make cards-prepare
+Son komut sabitlenmiş gerçek upstream revision klasörünü yazdırır. Sonra:
+make smoke-card-search CARD_ENCODER="/tam/yol/outputs/card_encoder/GERCEK_REVISION"
+
+Bu komutların ağ ve ek disk/RAM ihtiyacı vardır. Çekirdek testlerinde E5
+çalıştırılmaz. Gerçek model hazırlama/test sonucu ayrıca incelenmelidir.
+Hazırlama CPU kullanır; query:/passage: önekleri, 384D ve 512 token sınırı
+uygulanır. Uzun kartlar paragraf/token pencereleriyle TAM indekslenir; özgün
+kart metni değişmez. Her kartın chunk puanı max ile birleşir, toplamla değil.
+
+Uygulamada açık kullanım:
+from pathlib import Path
+from gardirop_ai_outfits.knowledge import KnowledgeBase
+from gardirop_ai_outfits.providers import LocalE5Provider
+from gardirop_ai_outfits.demo import build_harness
+root = Path("/home/enes/Projects/gardiropAi/ai_service/llm")
+knowledge = KnowledgeBase(root / "knowledge")
+provider = LocalE5Provider(root / "outputs/card_encoder/GERCEK_REVISION", knowledge.cards)
+harness = build_harness(root, semantic_provider=provider)
+
+Sürüm/vektör kontratı
+Kalıcı kıyafet embedding'i 1536: concat(unit ön, unit arka)/sqrt(2).
+Arama türevi unit(ön+arka), 768D, gerçek Marqo sürümü eşleşmek zorunda.
+Kart encoder'ı ayrı 384D uzaydır; kıyafet vektörleriyle karşılaştırılmaz.
+Çekirdek Marqo text inference yapmaz; sürümlü rol sorgu vektörleri ister.
+Doğal dil intent sağlayıcısı sözleşmesi vardır; gerçek parser henüz bağlı değildir.
+
+Skorlar
+configs/rag_policy.json ayarları ilk mühendislik profilidir.
+Başlangıç relevance/graph/whole ağırlıkları .60/.25/.15'tir; toplamları birdir.
+Ham cosine, graph ve bütün-kombin skorları ayrı raporlanır. Hiçbiri beğeni
+olasılığı veya doğrulanmış estetik doğruluk değildir. evidence_coverage yalnız
+potansiyel değerlendirmelerdeki bilinen bilgi oranıdır, kişisel stil güveni değildir.
+
+Kesin kısıtlar puanla telafi edilemez. Kaynaklı moda tavsiyeleri koşulludur;
+klasik erkek giyimi ilişkileri yaratıcı hedeflere otomatik dayatılmaz.
+F11 gibi bazı sayısal eşlemeler karttan daha dar bağlamda çalışır; bu karar
+rules.json içindeki interpretation/scoring_boundary alanlarında belirtilir.
+
+Sonuç durumları
+NO_OUTFIT yalnız eksik zorunlu rol veya tam incelenmiş arama alanında kanıtlanan
+uygunsuzluk için döner. Bütçe/eksik havuz nedeniyle sonuç çıkmaması
+SEARCH_LIMIT_REACHED'dir. Başarılı ama daraltılmış arama search_complete=false
+olarak görünür. Bu optimum kombin garantisi değildir.
+
+Sınırlar / sıradaki iş
+- Gerçek gardrop ve kör insan beğenisi değerlendirilmedi.
+- Laya, açıklama LLM'i, GNN, fine-tuning ve backend bağlantısı çalıştırılmadı.
+- Aday puanı kaynaklı editoryal heuristiktir; graph öğrenilmiş moda modeli değildir.
+- Doğal dil ve gerçek Marqo sorgu encoder bağlantısı sonraki sağlayıcı aşamasıdır.
+- Oturumlar RAM'de, tek süreçte ve 30 dakika TTL ile tutulur; yeniden başlatmada kaybolur.
+- Gerçek model kıyaslaması Enes'in istediği gardrop düzenlemelerinden önce açılmaz.
+
+Çalıştırma, güncelleme ve geri dönüş
+uygula.py mevcut farklı dosyada durur; sessizce üzerine yazmaz. Yedekler
+outputs/core_installations altındadır. Sunucu, model, indirme, eğitim veya Git
+komutu kendiliğinden başlatılmaz. Eski CORE-02 paketi ve kaynak kart incelemesi
+korunur. Paket uygulanması yerine çıktı klasöründeki kodları tek tek kopyalamayın.
+
+
+CORE-04 bağlam entegrasyonu
+- make smoke-context: sentetik sohbet ve kartlı/kartsız eş aday kontrolü.
+- Goal/GoalPatch: comfort_priority, preferred_palette, excluded_colors, activity_mode.
+- İlk istek denetimde saklanır; modele etkin hedef ve son değişiklik verilir.
+- Yerel Türkçe gramer desteklediği açık kalıpları çözer. Desteklenmeyen ayrıntılar
+  unresolved_requests içinde korunur; bu bir eğitilmiş Türkçe niyet modeli değildir.
+- ContextQueryProvider, verilen sabit Marqo metin kodlayıcısıyla etkin hedeften
+  rol sorgularını üretir ve bağlama bağlar. Kodlayıcı kendiliğinden yüklenmez.
+- Uygulama kısıtları bütün deney kollarında ortaktır. PreferenceProfile yalnız
+  ilgili kullanıcıya uygulanır; sohbet içi değişiklik profili kalıcı değiştirmez.
+- LayaBudgetMeter ve LayaDecisionAdapter aynı yerel Agent nesnesini kullanır.
+  Son SDK girdisi gerçek tokenizer ile ölçülmeden çıkarım/eğitim kabul edilmez.
+- training_row yalnız doğrulanmış insan hedeflerinden ve aynı SDK girdi
+  derleyicisinden veri üretmek içindir; eğitim başlatmaz.
+- paired_views dört deney kolu için aynı adayları ve sırayı korur. Kartsız
+  karar görünümünde kart metni, bulguları veya graph puanları bulunmaz.
+- Onaylı 40 kartın ayrıntılı içerikleri ve istisnaları değiştirilmedi.
+- Eksik kıyafet özellikleri bilinmeyen olarak kalır.
+- Model deney protokolü: configs/model_experiment.json. Fine-tuning yapılmadı.

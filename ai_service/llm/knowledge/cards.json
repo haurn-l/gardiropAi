@@ -1,0 +1,2732 @@
+{
+  "schema_version": "styling-core-v2",
+  "cards": [
+    {
+      "id": "F01",
+      "group": "01 · Kombin kurma ve stil yönü",
+      "applies_when": "Toplantı, sunum veya günlük iş için hem derli toplu hem rahat görünüm istendiğinde; açık bir üniforma ya da özel davet protokolü yoksa.",
+      "source_basis_paraphrase": "Wear It Well derlemesindeki üç kelime yaklaşımı, pratik yönü, arzulanan görünümü ve hissi birlikte düşünür. Taban ve formül bölümünde gömlek-pantolon, blazer ve loafer ilişkisi anlatılır. Curated Closet derlemesi işlev, kişisel stil ve işyeri koşullarını birlikte ele alır.",
+      "styling_instructions": [
+        "Önce görünümün derli toplu tarafını taşıyacak parçayı seç: düzgün hatlı bir pantolon, yapılı bir blazer veya sade bir gömlek olabilir. Her parçayı aynı anda en resmî seçenekten kurma; toplantı yeterli ciddiyeti istediğinde fazladan sertlik eklemek rahatlık hedefini zayıflatabilir.",
+        "Rahat tarafı görünümün kalanına dağıt. Yumuşak görünümlü sade bir üstü daha düzenli bir altla, açık yakalı bir gömleği daha sakin bir ayakkabıyla eşleştirmeyi dene. Burada görsel yumuşaklık ile kişinin gerçekten rahat etmesini ayrı değerlendir; açık kullanıcı bilgisi varsa onu esas al.",
+        "Renkleri birleştirici unsur olarak kullan. Lacivert-gri, krem-kahverengi gibi bir palet, farklı resmiyetteki parçaları daha tutarlı gösterebilir. Ceketin varlığını otomatik zorunluluk yapma; ceket çıkınca da tabanın toplantı hedefini taşıyıp taşımadığına bak.",
+        "Son görünümü tek tek ürünlerden sonra bir bütün olarak oku. İstenen şıklık nerede, rahatlık nerede karşılanıyor? Bunları iki ayrı parçayla açıkça açıklayabiliyorsan adayın mantığı güçlüdür; yalnız 'hepsi klasik' demek yeterli bir stil gerekçesi değildir."
+      ],
+      "candidate_comparison": "Düz gömlek, düzgün pantolon ve sade loafer; açıkça smart casual bir toplantıda, aynı tabana gereksiz yere kravat ve ağır ceket eklenen varyanttan daha dengeli olabilir. Sıkı kurumsal kıyafet kuralında ise blazerlı varyantı öne al.",
+      "editorial_outfit_examples": [
+        "Editoryal örnek: Açık mavi gömlek + kömür grisi pantolon + koyu kahverengi loafer + sade saat. Gömlek ve pantolon düzeni kurar; kravatsız kullanım görünümü yumuşatır.",
+        "Editoryal alternatif: Krem düz örgü üst + lacivert pantolon + sade düz ayakkabı. Hava ve ortam gerektiriyorsa lacivert blazer ekle; sırf kombin üç parçaya çıksın diye katman ekleme."
+      ],
+      "exceptions": "Şık ama rahat ifadesi black tie anlamına gelmez. Loafer, örgü veya düz ayakkabı tek başına rahatlık garantisi vermez.",
+      "editorial_interpretation_boundary": "Parçalara görev dağılımı kaynak yaklaşımının uygulama yorumudur; verilen iki kombin kitaplardan aynen alınmış reçeteler değildir.",
+      "retrieval_tags": [
+        "toplantı",
+        "smart casual",
+        "şık rahat",
+        "görev dağılımı"
+      ],
+      "statement": "Şık ama rahat: isteği parçalar arasında paylaştır",
+      "evidence": [
+        {
+          "source_id": "1",
+          "pdf_pages": [
+            24,
+            25,
+            37,
+            38
+          ]
+        },
+        {
+          "source_id": "5",
+          "pdf_pages": [
+            66,
+            67,
+            69
+          ]
+        }
+      ],
+      "condition": {
+        "roles_all": [
+          "upper",
+          "lower"
+        ],
+        "features_all": [],
+        "features_any": [],
+        "requires_goal": true,
+        "classic_only": false,
+        "thermal_context": null,
+        "style_any": []
+      },
+      "effect": "styling_guidance",
+      "priority": 110,
+      "keywords": [
+        "toplantı",
+        "smart casual",
+        "şık rahat",
+        "görev dağılımı",
+        "meeting",
+        "comfortable",
+        "smart"
+      ],
+      "status": "USER_APPROVED_CORE",
+      "approved_content_sha256": "c8603924802854995d89ccdc31ce78ed30bb513e9a47f1c10e9766b5d0f41281"
+    },
+    {
+      "id": "F02",
+      "group": "01 · Kombin kurma ve stil yönü",
+      "applies_when": "Günlük, hafta sonu veya jean kullanımına izin veren rahat iş ortamında sade bir taban istendiğinde.",
+      "source_basis_paraphrase": "Wear It Well, jean ve tişörtü taban örneği olarak kullanır; ayakkabı ve aksesuar değişimini yeni görünüm üretmenin yollarından biri sayar. Aynı derlemede denim, tişört ve blazerın farklı kullanımlara taşınabilmesi anlatılır.",
+      "styling_instructions": [
+        "Önce jean ve tişörtün birlikte verdiği çizgiyi seç. Düz renk tişört ile sakin yıkamalı bir jean daha esnek bir tabandır; büyük baskı ve belirgin yıpratmalar tabanı baştan daha gündelik ve dikkat çekici yapar. Bu ayrıntıları görünümün hedefiyle ilişkilendir.",
+        "Daha toparlanmış bir sonuç için tabanı hemen değiştirmek yerine önce ayakkabıyı ve varsa dış katmanı dene. Sade bir loafer veya temiz çizgili düz ayakkabı ile blazer, aynı jean-tişört ikilisine daha düzenli bir çerçeve verebilir. Ceket ve denim arasında doku ve kesim kopukluğu oluşmamasına dikkat et.",
+        "Daha gündelik yönde kot ceket, rahat bir hırka veya sade spor ayakkabı düşünülebilir. Tişört baskılıysa ayakkabı ve ceketi daha sakin seçmek, baskıyı görünümün ana detayı olarak okunur bırakır. Her üç parçanın aynı anda dikkat istemesi gerekmez.",
+        "Son dokunuşu görünür ihtiyaca göre yap. Bel çizgisi kayboluyorsa uygun bir içeri alma biçimini seçenek olarak sun; sade taban fazla boş kalıyorsa saat, kemer veya küçük bir takıyla kişilik ekle. Bunları görünümde gerçekten uygulanmış işlemler gibi anlatma."
+      ],
+      "candidate_comparison": "Toplantıya yakın bir istek için blazer-loafer varyantını; yürüyüş ağırlıklı gündelik istek için kişinin uygun bulduğu spor ayakkabılı varyantı karşılaştır. Seçimi yalnız jean kategorisine değil, bütün görünümün çizgisine dayandır.",
+      "editorial_outfit_examples": [
+        "Editoryal örnek: Beyaz düz tişört + koyu mavi düz kesim jean + lacivert spor blazer + kahverengi loafer. Aynı taban daha toparlanmış bir yöne gider.",
+        "Editoryal alternatif: Aynı tişört ve jean + açık kot ceket + sade spor ayakkabı + saat. Daha rahat bir hafta sonu görünümü verir; blazerlı örneğin düşük puanlı kopyası sayılmaz."
+      ],
+      "exceptions": "Her takım ceketi jean ile kullanılmaya uygun değildir. Spor ayakkabının temiz veya yürümeye uygun olduğu ayrıca bilinmelidir.",
+      "editorial_interpretation_boundary": "Jean ayrıntılarının görünüm yönüne etkisi ve verilen eşleştirmeler editoryal stil yorumudur; kaynakta denim için sayısal resmiyet puanı bulunmaz.",
+      "retrieval_tags": [
+        "jean",
+        "tişört",
+        "blazer",
+        "taban",
+        "ayakkabıyla değiştirme"
+      ],
+      "statement": "Jean ve tişört tabanını ayakkabı ve ceketle yönlendir",
+      "evidence": [
+        {
+          "source_id": "1",
+          "pdf_pages": [
+            32,
+            37,
+            38,
+            39
+          ]
+        },
+        {
+          "source_id": "5",
+          "pdf_pages": [
+            82,
+            83,
+            84
+          ]
+        }
+      ],
+      "condition": {
+        "roles_all": [],
+        "features_all": [
+          "jean",
+          "tee"
+        ],
+        "features_any": [],
+        "requires_goal": false,
+        "classic_only": false,
+        "thermal_context": null,
+        "style_any": []
+      },
+      "effect": "styling_guidance",
+      "priority": 98,
+      "keywords": [
+        "jean",
+        "tişört",
+        "blazer",
+        "taban",
+        "ayakkabıyla değiştirme",
+        "jeans",
+        "t-shirt",
+        "tee"
+      ],
+      "status": "USER_APPROVED_CORE",
+      "approved_content_sha256": "dd7ae7c7ccbcb93519208bb0cfcb78d8c8ff301d4b153a0ca255477907a023b8"
+    },
+    {
+      "id": "F03",
+      "group": "01 · Kombin kurma ve stil yönü",
+      "applies_when": "İş, sunum, akşam yemeği veya sade şehir giyimi için gömlek-pantolon ekseni kullanılacaksa.",
+      "source_basis_paraphrase": "Wear It Well derlemesinin formül örneğinde gömlek ve pantolon tabanı blazer ve loaferla çeşitlendirilir. Curated Closet ise çekirdek görünümü kurduktan sonra tamamlayıcıları eklemeyi ve aynı tabanı farklı ortamlara taşımayı önerir.",
+      "styling_instructions": [
+        "Gömlek ile pantolonu tek başına tamamlanmış bir görünüm gibi değerlendir. Renkleri, gömleğin desen yoğunluğunu ve pantolonun çizgisini birlikte seç; ceketin bu tabandaki uyumsuzluğu sonradan gizlemesine güvenme. Dış katman çıkarıldığında da görünümün amacı anlaşılır kalmalı.",
+        "Gömlek desenliyse ilk denemede altı daha sakin tut. Pantolon dikkat çekici renkte veya desenliyse gömleği sadeleştir. İkisini de hareketlendirmek istiyorsan ortak renk ve desen ölçeği ilişkisini ayrıca kur; yalnız her iki ürünün 'klasik' olması yeterli değildir.",
+        "Daha iş odaklı görünümde ayakkabının çizgisini ve varsa blazerı tabana yaklaştır. Daha rahat yönde gömleğin açık yakalı kullanımını, daha yumuşak bir dış katmanı veya uygun düz ayakkabıyı dene. Her değişiklik görünümün hedefini bir miktar kaydırır; hepsini aynı anda yapmak zorunda değilsin.",
+        "Bel ve boyun çevresindeki son dokunuşları tamamlayıcı olarak düşün. Kemer, saat veya ince bir takı tabana ölçülü ayrıntı katabilir. Gömleği içeri almak ya da kol kıvırmak uygulanabiliyorsa öneri olarak yaz; ürün seçimini bu işlemlerin zaten yapılmış olmasına bağlama."
+      ],
+      "candidate_comparison": "Aynı gömlek-pantolonda ayakkabıyı ve ceketi değiştirerek iki yön üret. Kullanım bağlamına daha uygun tamamlayıcılara sahip olanı seç; yalnız daha fazla aksesuar eklenen varyantı daha tamamlanmış sayma.",
+      "editorial_outfit_examples": [
+        "Editoryal örnek: Açık mavi düz gömlek + orta gri pantolon + lacivert blazer + koyu kahverengi ayakkabı; iş odaklı, sakin bir palet.",
+        "Editoryal alternatif: Beyaz gömlek + bej pantolon + kahverengi loafer + sade saat; ortam uygunsa ceketsiz, daha rahat bir şehir görünümü."
+      ],
+      "exceptions": "Açık yaka, paça biçimi veya kemer ihtiyacı kişisel kullanım ve ürün ayrıntısına bağlıdır; her gömlek-pantolon için aynı bitiriş gerekmez.",
+      "editorial_interpretation_boundary": "Taban ve tamamlayıcı fikri kaynaklardan; belirli renk ve ayakkabı seçimleri bu kartın uygulama örnekleridir.",
+      "retrieval_tags": [
+        "gömlek pantolon",
+        "iş",
+        "tamamlayıcı",
+        "blazer",
+        "loafer"
+      ],
+      "statement": "Gömlek ve pantolon tabanında tamamlayıcı parçaları seç",
+      "evidence": [
+        {
+          "source_id": "1",
+          "pdf_pages": [
+            37,
+            38,
+            39
+          ]
+        },
+        {
+          "source_id": "5",
+          "pdf_pages": [
+            64,
+            65,
+            82,
+            83
+          ]
+        }
+      ],
+      "condition": {
+        "roles_all": [],
+        "features_all": [
+          "shirt",
+          "trouser"
+        ],
+        "features_any": [],
+        "requires_goal": false,
+        "classic_only": false,
+        "thermal_context": null,
+        "style_any": []
+      },
+      "effect": "styling_guidance",
+      "priority": 97,
+      "keywords": [
+        "gömlek pantolon",
+        "iş",
+        "tamamlayıcı",
+        "blazer",
+        "loafer",
+        "shirt trousers"
+      ],
+      "status": "USER_APPROVED_CORE",
+      "approved_content_sha256": "37f19224e2237fbe7ece56e2e1924e953bdc1bc4b5bbfc5347cd0390462f0705"
+    },
+    {
+      "id": "F04",
+      "group": "01 · Kombin kurma ve stil yönü",
+      "applies_when": "Etekli veya paçası genişleyen jeanli bir görünüm istendiğinde; eldeki parçaların biçimi biliniyorsa.",
+      "source_basis_paraphrase": "Curated Closet derlemesinde paçası genişleyen jean + askılı üst + hırka + sandalet ve A kesim etek + düğmeli gömlek + mule örnekleri yer alır. Bunlar parça rollerinin tekrar kullanılmasına ilişkin formül örnekleridir.",
+      "styling_instructions": [
+        "Önce hangi formülün istenen silueti kurduğunu seç. Paçası genişleyen jean, üst ve hafif katman formülü ile A kesim etek, gömlek ve açık arkalı ayakkabı formülü aynı görüntüyü vermez. Kullanıcının istediği hava ve mevcut parçaların çizgisi hangi formüle yakınsa oradan başla.",
+        "Formüldeki parçayı değiştirirken yalnız kategorisini değil, görevini koru. Sade askılı üst yerine benzer sakinlikte bir üst kullanılabilir; ancak çok hacimli veya çok baskılı bir üst görünümün dengesini de değiştirir. Böyle bir değişimi otomatik eşdeğer sayma; tüm silueti tekrar değerlendir.",
+        "Renk ve dokuyu formülün üzerine kur. Alt parça zaten kuvvetli bir biçim taşıyorsa ilk adayda üst ve ayakkabıyı daha sakin seçmek karşılaştırmayı kolaylaştırır. Daha iddialı bir kullanıcı için aynı iskeleti baskı, parlaklık veya belirgin aksesuarla kişiselleştir.",
+        "Ayakkabıyı sona bırakılan bir ayrıntı olarak görme. Altın bitişi ile ayakkabının açıklığı ve görünür ağırlığı formülün hissini değiştirir. Sandaletli, mule'lı ve kapalı ayakkabılı varyantları hava ve ortamla birlikte ayrı stil seçenekleri olarak değerlendir."
+      ],
+      "candidate_comparison": "Kaynak formülüne ürün adları bakımından en yakın adayı otomatik seçme. Benzer siluet görevlerini koruyan ve kullanım bağlamını daha iyi karşılayan bir alternatif daha uygun olabilir.",
+      "editorial_outfit_examples": [
+        "Kaynak formülünün editoryal uygulanışı: Lacivert paçası genişleyen jean + krem askılı üst + açık bej hırka + sade sandalet. Renkler bu kartın örneğidir.",
+        "Kaynak formülünün editoryal uygulanışı: Düz A kesim etek + açık renk düğmeli gömlek + sade mule; gömlek deseni artırıldığında ayakkabıyı sakin tutan bir ikinci aday üret."
+      ],
+      "exceptions": "Sandalet veya askılı üst her ortam için uygun değildir. Formül bir beden tipi şartı ya da zorunlu alışveriş listesi değildir.",
+      "editorial_interpretation_boundary": "Formüllerin kendisi verilen derlemede bulunur. Renkler, parça ikameleri ve karşılaştırma adımları editoryal uygulamadır.",
+      "retrieval_tags": [
+        "kombin formülü",
+        "A kesim etek",
+        "genişleyen jean",
+        "hırka",
+        "siluet"
+      ],
+      "statement": "Formülü ürün listesi olarak değil, siluet düzeni olarak kullan",
+      "evidence": [
+        {
+          "source_id": "5",
+          "pdf_pages": [
+            62,
+            64,
+            65,
+            67,
+            68
+          ]
+        }
+      ],
+      "condition": {
+        "roles_all": [
+          "upper",
+          "lower",
+          "shoes"
+        ],
+        "features_all": [],
+        "features_any": [
+          "jean",
+          "skirt"
+        ],
+        "requires_goal": false,
+        "classic_only": false,
+        "thermal_context": null,
+        "style_any": []
+      },
+      "effect": "styling_guidance",
+      "priority": 96,
+      "keywords": [
+        "kombin formülü",
+        "A kesim etek",
+        "genişleyen jean",
+        "hırka",
+        "siluet",
+        "skirt",
+        "flared"
+      ],
+      "status": "USER_APPROVED_CORE",
+      "approved_content_sha256": "e98ab142a60d97fbdde04dc5d573ef5f5e8ad6c112504b919f4dc143cdc1b6ad"
+    },
+    {
+      "id": "F05",
+      "group": "01 · Kombin kurma ve stil yönü",
+      "applies_when": "Kullanıcı smart casual, iş çıkışı buluşma veya resmî olmayan toplantı istediğinde.",
+      "source_basis_paraphrase": "Dressing the Man'in business casual bölümünde, resmî tabanı sadeleştirmek ile rahat tabanı toparlamak ayrı yollar olarak ele alınır. Kravatsız takım, farklı üstler ve kurum kültürü bu ayrımın parçalarıdır.",
+      "styling_instructions": [
+        "Önce mevcut tabanın hangi yönde olduğunu belirle. Takım veya belirgin terzilik çizgisi varsa görünümü yumuşatmak için üst, ayakkabı ve boyun çevresindeki resmî ayrıntıları azaltmayı dene. Jean ve tişört gibi rahat taban varsa daha düzenli ceket, daha sakin renkler veya daha toparlanmış ayakkabıyla yükselt.",
+        "Resmîden inerken bütün düzeni bir anda bozma. Kravatı çıkarmak, daha yumuşak bir üst seçmek veya parlaklık düzeyini azaltmak farklı sonuçlar verir. Ceketin yapısıyla seçilen üstün yakasının birbirini ezmemesine, görünümün 'eksik resmî takım' gibi durmamasına dikkat et.",
+        "Gündelikten yükseltirken tek bir güçlü düzenleyici unsurla başla. Uygun bir blazer veya düzgün hatlı pantolon çoğu zaman daha anlamlı bir müdahaledir; saat, kemer, takı ve ceket ekleyerek parçaları yığmak kendi başına smart casual üretmez.",
+        "Son kıyafet kuralını gerçek ortama göre oku. Aynı görüntü yaratıcı ofiste yeterince düzenli, daha tutucu bir toplantıda fazla gündelik olabilir. Seçim gerekçeni 'biraz klasik biraz spor' demek yerine hangi parçanın hangi yönü değiştirdiğiyle açıkla."
+      ],
+      "candidate_comparison": "Takım tabanından gelen iki aday arasında daha yumuşak üstlü olanı; gündelik tabandan gelenlerde daha iyi çerçeve kuran ceketli olanı düşün. Bunlar bağlama göre çalışan iki farklı yol; tek bir evrensel puan sırası değildir.",
+      "editorial_outfit_examples": [
+        "Editoryal örnek: Lacivert takımın alt-üst düzeni + sade ince örgü üst + bağlama uygun deri ayakkabı; sert boyun aksesuarları olmadan daha yumuşak bir yön.",
+        "Editoryal alternatif: Koyu jean + düz tişört + ayrı kullanılmaya uygun spor blazer + sade loafer; gündelik tabanı toparlayan yön."
+      ],
+      "exceptions": "Her takım ceketi ayrı kullanılmaz. Açık dress code varsa smart casual yorumu onun yerine geçmez.",
+      "editorial_interpretation_boundary": "İki yönlü dönüşüm kaynak bölümüne dayanır; belirli ürün bileşimleri bugünkü gardrop kullanımına yönelik editoryal örneklerdir.",
+      "retrieval_tags": [
+        "smart casual",
+        "business casual",
+        "resmiyeti azaltma",
+        "gündeliği toparlama"
+      ],
+      "statement": "Smart casual için iki yol: resmîyi yumuşat veya gündeliği toparla",
+      "evidence": [
+        {
+          "source_id": "3",
+          "pdf_pages": [
+            267,
+            272,
+            279,
+            282,
+            283,
+            288
+          ]
+        },
+        {
+          "source_id": "5",
+          "pdf_pages": [
+            69,
+            70,
+            71
+          ]
+        }
+      ],
+      "condition": {
+        "roles_all": [
+          "upper",
+          "lower"
+        ],
+        "features_all": [],
+        "features_any": [],
+        "requires_goal": true,
+        "classic_only": false,
+        "thermal_context": null,
+        "style_any": []
+      },
+      "effect": "styling_guidance",
+      "priority": 95,
+      "keywords": [
+        "smart casual",
+        "business casual",
+        "resmiyeti azaltma",
+        "gündeliği toparlama",
+        "meeting"
+      ],
+      "status": "USER_APPROVED_CORE",
+      "approved_content_sha256": "1ea50612cd154601c433c8e3a7a65a6d95a13c41709db96d79cd90e983e91c0a"
+    },
+    {
+      "id": "F06",
+      "group": "01 · Kombin kurma ve stil yönü",
+      "applies_when": "Kullanıcı minimal, preppy, bohem, vintage veya eklektik gibi bir yönü açıkça istediğinde.",
+      "source_basis_paraphrase": "Outfit Formulas derlemesi preppy için bluz, blazer, inci ve A kesim etek; bohem için püskül, uzun etek, doğal görünümlü malzeme ve geometrik baskı; minimal için sade temel parçalar ve nötrleri örnekler. Bunlar tarihsel ve editoryal stil aileleridir.",
+      "styling_instructions": [
+        "İstenen stilin bütün klişelerini aynı anda toplama. Önce sade bir taban kur; sonra o dile özgü iki belirgin ayrıntının görünümü taşıyıp taşımadığına bak. Preppy isteğinde blazer ve uygun bir ayakkabı çoğu zaman yönü kurabilir; inci, ekose, fiyonk ve her okul çağrışımını aynı anda eklemek gerekmez.",
+        "Minimal görünümde ilginin yalnız renkten gelmesini bekleme. Sade paletin içinde kesim, yüzey ve parçaların birbirine oturan çizgisini öne çıkar. Nötr renkli ama biçim ve doku açısından rastgele seçilmiş parçaları sırf sade oldukları için başarılı sayma.",
+        "Bohem veya eklektik istekte desen, hareket ve alışılmadık aksesuar için alan aç. Yine de parçaların renk, hacim veya tekrarlanan bir ayrıntı üzerinden konuşmasını sağla. Eklektik görünüm, parçaların birbirinden bağımsız seçilmesi anlamına gelmez.",
+        "Stil ailelerini birleştirirken görünümün ana yönünü okunur bırak. Klasik tabana vintage broş ya da sade tabana desenli bir parça eklemek gibi küçük bir karşıtlık, kullanıcının kendine özgü isteğini daha iyi karşılayabilir. Her parçaya aynı stil etiketi vermeye çalışma."
+      ],
+      "candidate_comparison": "Hedef stili daha çok simgeyle dolduran adayı değil, o yönü daha okunur ve kullanım açısından daha uygun biçimde kuranı seç. Kullanıcının karışım istediği durumda saf stil kalıbını dayatma.",
+      "editorial_outfit_examples": [
+        "Editoryal örnek: Preppy yönünde düz gömlek + A kesim etek + blazer + sade loafer; tek bir inci ayrıntısı seçenek olabilir.",
+        "Editoryal alternatif: Minimal yönde krem üst + koyu pantolon + yalın ayakkabı; ilgi, belirgin ama sade siluet ve yüzey farkından gelir."
+      ],
+      "exceptions": "Stil adı kişilik, cinsiyet veya kimlik teşhisi değildir. Bu örnekler herkese zorunlu gardrop tanımı olarak uygulanmaz.",
+      "editorial_interpretation_boundary": "Parça çağrışımları verilen ikincil derlemeden; ayrıntı sayısı ve iki adayın nasıl karşılaştırılacağı editoryal öneridir.",
+      "retrieval_tags": [
+        "minimal",
+        "preppy",
+        "bohem",
+        "vintage",
+        "eklektik",
+        "stil dili"
+      ],
+      "statement": "İstenen stil dilini birkaç belirgin ayrıntıyla kur",
+      "evidence": [
+        {
+          "source_id": "4",
+          "pdf_pages": [
+            36,
+            37,
+            38
+          ]
+        },
+        {
+          "source_id": "1",
+          "pdf_pages": [
+            24,
+            25
+          ]
+        }
+      ],
+      "condition": {
+        "roles_all": [],
+        "features_all": [],
+        "features_any": [],
+        "requires_goal": true,
+        "classic_only": false,
+        "thermal_context": null,
+        "style_any": [
+          "minimal",
+          "preppy",
+          "bohem",
+          "bohemian",
+          "vintage",
+          "eklektik",
+          "eclectic"
+        ]
+      },
+      "effect": "styling_guidance",
+      "priority": 94,
+      "keywords": [
+        "minimal",
+        "preppy",
+        "bohem",
+        "vintage",
+        "eklektik",
+        "stil dili",
+        "bohemian"
+      ],
+      "status": "USER_APPROVED_CORE",
+      "approved_content_sha256": "1bad74198e93aca2efcdd3d6bbff08e5c7f8133c4b97e3c748cab8a6b6f3498a"
+    },
+    {
+      "id": "F07",
+      "group": "02 · Renk ve palet",
+      "applies_when": "Renkli veya nötr parçalardan bütünlüğü olan bir kombin kurulurken; ürün renkleri biliniyorsa.",
+      "source_basis_paraphrase": "Curated Closet derlemesi ana, vurgu ve nötr renkleri ayrı işlevlerle ele alır. Color kitabındaki nötrler bölümü, nötrlerin renkler arasında bağ kurabileceğini anlatır. Bu kaynaklar tek kombin için sabit renk kotası vermez.",
+      "styling_instructions": [
+        "Önce görünümün renk açısından nerede ağırlık taşıyacağını seç. Bu ağırlık cekette, pantolonda veya büyük yüzey kaplayan bir üstte olabilir. Ana renk belirginse diğer büyük yüzeyleri onunla konuşan daha sakin renklerle dene; bütün parçaların aynı anda ana renk gibi davranmasına gerek yok.",
+        "Nötr parçayı yalnız risksiz ürün olarak değil, bağlantı kuran yüzey olarak kullan. Gri, krem, lacivert veya kahverengi; çevresindeki renkleri daha okunur hâle getirebilir. Hangi nötrün uygun olduğu, rengin koyuluğuna ve görünümün genel sıcak-soğuk hissine göre değişir.",
+        "Vurgu ekleyeceksen önce küçük bir alanda dene: ayakkabı, atkı, çanta, takı ya da üstte görünen bir ayrıntı olabilir. Vurgunun küçük olması zorunlu değildir; ancak büyük renkli parça zaten odaksa yeni bir vurgu onunla rekabet etmeden ilişki kurmalıdır.",
+        "Son kontrolü renk sayarak değil, görevleri okuyarak yap. Hangi renk görünümü taşıyor, hangisi bağ kuruyor, hangisi hareket katıyor? Kullanıcı çok renkli bir görünüm istiyorsa daha fazla rengi ortak ton, tekrar veya dengeli dağılımla birlikte kullanabilirsin."
+      ],
+      "candidate_comparison": "Aynı renkli üstle iki adayda, alt ve aksesuarların birbirinden kopuk yeni odaklar yarattığı varyant yerine ana rengin etkisini daha okunur kılan varyantı düşün. Çok renk talebinde bu sadeleştirmeyi zorunlu yapma.",
+      "editorial_outfit_examples": [
+        "Editoryal örnek: Lacivert pantolon + krem üst + bordo çanta veya ayakkabı. Lacivert ve krem taban kurar, bordo belirgin bir vurgu olur.",
+        "Editoryal alternatif: Canlı renkli ceket + sade beyaz üst + koyu alt + küçük nötr aksesuar. Ceket zaten odak olduğu için ikinci güçlü renk şart değildir."
+      ],
+      "exceptions": "Ana ve vurgu rolleri ürüne kalıcı olarak yapışmaz. Üç renk sınırı veya her görünümde tek vurgu şartı çıkarma.",
+      "editorial_interpretation_boundary": "Renk görevleri kaynaklardan; verilen renk paletleri ve karar sırası editoryal örneklerdir, Wada palet numarasıyla doğrulanmış eşleşmeler değildir.",
+      "retrieval_tags": [
+        "ana renk",
+        "vurgu",
+        "nötr",
+        "palet",
+        "renk dengesi"
+      ],
+      "statement": "Ana renk, destekleyici nötr ve vurgu arasında görev dağıt",
+      "evidence": [
+        {
+          "source_id": "5",
+          "pdf_pages": [
+            61,
+            62
+          ]
+        },
+        {
+          "source_id": "2",
+          "pdf_pages": [
+            156,
+            157,
+            165
+          ]
+        }
+      ],
+      "condition": {
+        "roles_all": [],
+        "features_all": [
+          "colors2"
+        ],
+        "features_any": [],
+        "requires_goal": false,
+        "classic_only": false,
+        "thermal_context": null,
+        "style_any": []
+      },
+      "effect": "color_guidance",
+      "priority": 93,
+      "keywords": [
+        "ana renk",
+        "vurgu",
+        "nötr",
+        "palet",
+        "renk dengesi",
+        "accent color",
+        "renkli"
+      ],
+      "status": "USER_APPROVED_CORE",
+      "approved_content_sha256": "534daa7c67c38b20a600c2abadf574a2142a3ff223000c16de23f28739427616"
+    },
+    {
+      "id": "F08",
+      "group": "02 · Renk ve palet",
+      "applies_when": "Sade, çağdaş veya tek renk ailesi etrafında bütünleşen bir görünüm istendiğinde.",
+      "source_basis_paraphrase": "Dressing the Man, ayrı parçaları birleştirmede iki parçayı aynı renk ailesinde tutmayı ve üç parçalı tonal görünümü tartışır. Color, rengin yüzey ve biçimle birlikte algılandığını; aynı renk adının aynı görsel etkiyi vermediğini ele alır.",
+      "styling_instructions": [
+        "Önce ortak renk ailesini seç: lacivertler, griler, kahverengiler veya kremler gibi. Bütün parçaları birebir aynı tonda bulmaya çalışma. Daha açık üst, orta koyulukta alt ve daha koyu dış katman gibi farklar, renk bütünlüğünü korurken parçaları birbirinden ayırabilir.",
+        "Renkler birbirine çok yaklaştığında yüzeyleri karşılaştır. Örgü, daha düz dokulu kumaş, denim veya mat deri görsel olarak farklı derinlikler yaratabilir. Aynı rengin düz ve dokulu yüzeylerdeki farkı görünümü zenginleştirebilir; bunu bilinmeyen lif özellikleriyle açıklama.",
+        "Görünümde tek parça gibi akış mı, ayrı parçaların daha belirgin okunması mı istendiğine karar ver. Akış için yakın açıklık değerlerini; ayrışma için tonal ailenin içindeki daha belirgin koyu-açık farklarını dene. Tonal görünümün amacı her durumda silikleşmek değildir.",
+        "Ayakkabı ve aksesuarı da bu karara göre bitir. Aynı ailede kalan ayakkabı çizgiyi sürdürür; kontrollü farklı bir ayakkabı görünümü zemine oturtan vurgu olabilir. Her iki yönü de geçerli seçenek olarak değerlendir; sırf ton farkı var diye tonal ilişkiyi başarısız sayma."
+      ],
+      "candidate_comparison": "Üç yakın lacivert parçanın birbirine karıştığı bir varyantla, açıklık ve doku farkı daha okunur olan varyantı karşılaştır. Hedef sakin bütünlükse ikinci aday çoğu kez daha açıklanabilir bir tercih sunar.",
+      "editorial_outfit_examples": [
+        "Editoryal örnek: Koyu lacivert blazer + bir ton açık lacivert örgü üst + koyu mavi pantolon; yüzey farkı sade paletin içinde derinlik sağlar.",
+        "Editoryal alternatif: Açık gri üst + orta gri pantolon + antrasit dış katman. Tonal aile korunur, koyuluk basamakları parçaları ayırır."
+      ],
+      "exceptions": "Yakın renkler otomatik olarak uyumlu veya uyumsuz değildir. Ekran ve ışık farkını küçük ton ayrımlarında aşırı yorumlama.",
+      "editorial_interpretation_boundary": "Aynı renk ailesi ilkesi kaynakta açık; açıklık basamakları ve örnek paletler bütün görünümü okumaya yönelik editoryal uygulamadır.",
+      "retrieval_tags": [
+        "ton sür ton",
+        "tonal",
+        "monokrom",
+        "doku",
+        "açıklık koyuluk"
+      ],
+      "statement": "Ton sür ton görünümü yüzey ve açıklık farkıyla derinleştir",
+      "evidence": [
+        {
+          "source_id": "3",
+          "pdf_pages": [
+            272
+          ]
+        },
+        {
+          "source_id": "2",
+          "pdf_pages": [
+            30,
+            32,
+            33,
+            34,
+            35,
+            36
+          ]
+        }
+      ],
+      "condition": {
+        "roles_all": [],
+        "features_all": [
+          "colors2"
+        ],
+        "features_any": [],
+        "requires_goal": false,
+        "classic_only": false,
+        "thermal_context": null,
+        "style_any": []
+      },
+      "effect": "color_guidance",
+      "priority": 92,
+      "keywords": [
+        "ton sür ton",
+        "tonal",
+        "monokrom",
+        "doku",
+        "açıklık koyuluk",
+        "monochrome"
+      ],
+      "status": "USER_APPROVED_CORE",
+      "approved_content_sha256": "dd04b701c56074d6d32be618a2fdf290f22b69f76ee98e23ad43e4e94bb82145"
+    },
+    {
+      "id": "F09",
+      "group": "02 · Renk ve palet",
+      "applies_when": "Kullanıcı sakin, yumuşak, keskin, grafik veya belirgin bir renk etkisi tarif ettiğinde.",
+      "source_basis_paraphrase": "Color kitabı berrak, yumuşatılmış, tonlu ve kontrastlı renk ilişkilerini kendi tarihsel kişisel renk sistemi içinde ayırır. Dressing the Man renk bölümünde açık-koyu ilişkilerini tartışır. Bu kart bu gözlemleri kişi sınıflandırmasına çevirmeden giysiler arasındaki karşıtlığı okumak için kullanır.",
+      "styling_instructions": [
+        "Önce kullanıcıya ait bir ten veya mevsim tipi aramak yerine istenen görsel etkiyi belirle. Sakin ve yumuşak isteğinde renkler arasındaki açık-koyu sıçramasını azaltan varyantları; keskin ve grafik isteğinde daha belirgin karşıtlıklar kuran varyantları karşılaştır.",
+        "Kontrastın yerini de seç. Çok açık üst ile çok koyu alt, gövdeyi belirgin iki alana ayırır; koyu taban üzerine açık dış katman farklı bir çerçeve kurar. Aynı renk sayısı, yerleşim değişince farklı etki verebilir; yalnız palet isimlerine bakma.",
+        "Doygunluk ile koyuluğu ayrı düşün. Canlı kırmızı ile canlı mavi renk açısından kuvvetli olabilir; krem ile lacivert ise doygun renk kullanmadan güçlü açık-koyu karşıtlığı kurabilir. Kullanıcı sade ama belirgin istiyorsa ikinci yolu da seçenek olarak gör.",
+        "Desen ve parlaklık zaten kuvvetliyse kontrastın toplam etkisini tekrar oku. Güçlü baskı, yüksek renk karşıtlığı ve parlak aksesuar bir araya geldiğinde görünüm daha hareketli olur. Kullanıcı bunu istiyorsa koru; daha sakin hedefte bu eksenlerden birini yumuşat."
+      ],
+      "candidate_comparison": "Aynı siluette, yakın gri-bej tonlarıyla kurulan aday yumuşak hedefe; siyah-beyaz gibi belirgin karşıtlık taşıyan aday grafik hedefe daha iyi hizmet edebilir. Hangisinin 'herkese daha yakıştığını' iddia etme.",
+      "editorial_outfit_examples": [
+        "Editoryal örnek: Açık gri üst + orta gri alt + mat koyu gri ayakkabı; daha sakin bir değer geçişi.",
+        "Editoryal alternatif: Beyaz üst + siyah alt + sade siyah ayakkabı; daha net iki büyük alan. Renk vurgusu eklemek zorunlu değildir."
+      ],
+      "exceptions": "Kişisel renk tipi, etnik köken veya yüz uyumu çıkarılmaz. Kontrast tercihi kullanıcının isteğiyle değişebilir.",
+      "editorial_interpretation_boundary": "Kaynaklardaki kontrast kavramının giysi-giysi ilişkisine aktarılması editoryal yorumdur; beden/ten üzerinde doğrulanmış kişisel renk analizi değildir.",
+      "retrieval_tags": [
+        "kontrast",
+        "sakin",
+        "grafik",
+        "koyu açık",
+        "doygunluk"
+      ],
+      "statement": "Kontrastı istenen görünümün ses yüksekliği gibi ayarla",
+      "evidence": [
+        {
+          "source_id": "2",
+          "pdf_pages": [
+            50,
+            51,
+            52,
+            53
+          ]
+        },
+        {
+          "source_id": "3",
+          "pdf_pages": [
+            21,
+            22,
+            23,
+            24
+          ]
+        }
+      ],
+      "condition": {
+        "roles_all": [],
+        "features_all": [
+          "colors2"
+        ],
+        "features_any": [],
+        "requires_goal": false,
+        "classic_only": false,
+        "thermal_context": null,
+        "style_any": []
+      },
+      "effect": "color_guidance",
+      "priority": 91,
+      "keywords": [
+        "kontrast",
+        "sakin",
+        "grafik",
+        "koyu açık",
+        "doygunluk",
+        "contrast",
+        "soft",
+        "graphic"
+      ],
+      "status": "USER_APPROVED_CORE",
+      "approved_content_sha256": "062f045071e8bc8ffee5c1a4d395a999003d6e2becdf2bf8fba8fac67f62e29c"
+    },
+    {
+      "id": "F10",
+      "group": "02 · Renk ve palet",
+      "applies_when": "Renkli bir parçayı dengelemek, sade bir görünüm oluşturmak veya farklı renkler arasında bağ kurmak gerektiğinde.",
+      "source_basis_paraphrase": "Color'ın nötrler bölümünde bej, kahverengi, gri, lacivert, siyah ve beyazın yanı sıra bağlama bağlı bazı yeşil ve kırmızı tonları ele alınır. Açık ve koyu nötrlerin diğer renkler arasında köprü oluşturabileceği söylenir.",
+      "styling_instructions": [
+        "Nötr seçerken yalnız renk adını değil, görünümde ne kadar öne çıktığını değerlendir. Simsiyah bir ayakkabı çok açık bir kombinde güçlü bir kesinti yaratabilir; orta gri veya krem aynı görevde daha yumuşak bir geçiş sağlayabilir. 'Nötr' görünmez demek değildir.",
+        "Renkli odak parçasının yanına önce bir açık ve bir koyu nötrle iki farklı varyant dene. Açık nötr, görünümü daha aydınlık bir yöne; koyu nötr daha keskin ve ağır bir yöne taşıyabilir. Hangi etkinin uygun olduğunu kullanıcının amacı ve parçaların yüzeyiyle birlikte seç.",
+        "Birden fazla nötrü birlikte kullanmaktan çekinme. Lacivert ve kahverengi, krem ve gri, farklı bejler gibi ilişkiler; ton, doku ve dağılımı düşünülerek kurulabilir. Bütün nötrlerin kendiliğinden uyumlu olduğu varsayımı yerine iki büyük yüzeyin nasıl göründüğünü karşılaştır.",
+        "Nötr palet fazla tekdüze kaldığında çözümü hemen canlı renk eklemekte arama. Doku, desenin küçük bir izi, farklı bir ayakkabı formu veya sade bir metal ayrıntı da yeterli olabilir. Böylece kullanıcının sade renk isteğini bozmadan görünümü tamamlayabilirsin."
+      ],
+      "candidate_comparison": "Aynı vurgu parçasıyla beyaz, gri ve siyah destekleri karşılaştır. Daha az dikkat çeken nötrü değil, görünümün hedeflediği açıklık, kontrast ve ağırlık dağılımını en iyi kuranı seç.",
+      "editorial_outfit_examples": [
+        "Editoryal örnek: Bordo üst + orta gri pantolon + koyu kahverengi ayakkabı. Nötr destekler üstü ana renk olarak bırakır.",
+        "Editoryal alternatif: Aynı bordo üst + krem alt + açık tonlu sade ayakkabı; daha aydınlık bir yön. İki adayın kullanım hissi eşdeğer sayılmaz."
+      ],
+      "exceptions": "Her yeşil veya kırmızı nötr sayılmaz. Renk adından tek başına sıcaklık, resmiyet veya kişiye uygunluk sonucu çıkarma.",
+      "editorial_interpretation_boundary": "Nötrlerin bağ kurma fikri kaynakta; bu karttaki vurgu kombinleri ve göreli etkiler editoryal stil örnekleridir.",
+      "retrieval_tags": [
+        "nötr",
+        "gri",
+        "krem",
+        "lacivert",
+        "renk geçişi"
+      ],
+      "statement": "Nötrlerle görünümü sakinleştir; bütün nötrleri aynı kabul etme",
+      "evidence": [
+        {
+          "source_id": "2",
+          "pdf_pages": [
+            156,
+            157,
+            159,
+            160,
+            163,
+            165
+          ]
+        },
+        {
+          "source_id": "5",
+          "pdf_pages": [
+            61,
+            62
+          ]
+        }
+      ],
+      "condition": {
+        "roles_all": [],
+        "features_all": [
+          "colors2"
+        ],
+        "features_any": [],
+        "requires_goal": false,
+        "classic_only": false,
+        "thermal_context": null,
+        "style_any": []
+      },
+      "effect": "color_guidance",
+      "priority": 90,
+      "keywords": [
+        "nötr",
+        "gri",
+        "krem",
+        "lacivert",
+        "renk geçişi",
+        "neutral"
+      ],
+      "status": "USER_APPROVED_CORE",
+      "approved_content_sha256": "973f6ccb442c764e2d877d3e32e28c3fb799f44e91a492656ffc4caad7bfa89d"
+    },
+    {
+      "id": "F11",
+      "group": "02 · Renk ve palet",
+      "applies_when": "Klasik şehir giyimi veya smart casual için lacivert blazer ve ayrı bir pantolon kullanılacaksa.",
+      "source_basis_paraphrase": "Dressing the Man, gri pantolonu blazer ve farklı spor ceketlerle kullanılabilen klasik bir eşlikçi olarak anlatır. Gri, ten rengi/bej, kordonlu pamuklu, chino ve jean alternatiflerini farklı doku ve kullanım bağlamlarında ele alır.",
+      "styling_instructions": [
+        "Daha düzenli bir başlangıç için lacivert blazerı orta gri veya kömür grisi bir pantolonla dene. İki parçanın aynı takımın ayrılmış üyeleri gibi görünmesini gerektirmeden, açıkça ayrı ama ilişkili yüzeyler oluştur. Altın koyuluğu arttığında bütünün daha ağır görünüp görünmediğini kontrol et.",
+        "Daha rahat bir yöne gitmek istediğinde bej veya daha açık bir pantolonu karşılaştır. Burada fark yalnız renk değildir: chino, denim ve daha düz görünümlü pantolonlar ceketin resmiyetini farklı biçimde karşılar. Üst, ayakkabı ve ceket ayrıntıları bu tercihi desteklemeli.",
+        "Ceket ile pantolon birbirine çok yakın lacivertlerdeyse özellikle dikkatli ol. Bilinçli tonal görünüm amaçlanıyorsa yüzey ve biçim farkının bunu okunur kılmasına bak; farklı takım parçalarını yanlışlıkla birleştirmiş hissi oluşuyorsa daha belirgin bir renk ya da doku ayrımı dene.",
+        "Gömlek ve ayakkabıyı büyük iki yüzeyin kurduğu dengeye göre seç. Gri pantolonlu daha klasik düzeni sakin bir gömlekle; açık altlı daha rahat düzeni yumuşak bir üstle tamamlamak seçeneklerdir. Blazer var diye kravatı otomatik ekleme."
+      ],
+      "candidate_comparison": "Lacivert blazer altında orta gri ve açık bej iki adayı aynı üstle karşılaştır. Toplantıya yakın hedefte griyi, daha rahat ve açık palet hedefinde beji düşün; bu tercih her işyeri için değişmez bir resmiyet cetveli değildir.",
+      "editorial_outfit_examples": [
+        "Editoryal örnek: Lacivert blazer + orta gri pantolon + açık mavi gömlek + koyu kahverengi ayakkabı; klasik ayrı parça düzeni.",
+        "Editoryal alternatif: Aynı blazer + bej chino + krem düz üst + sade loafer; doku ve renk karşıtlığıyla daha rahat bir yön."
+      ],
+      "exceptions": "Kaynağın klasik erkek giyimi bağlamı korunmalıdır. Her lacivert ceket blazer değildir; her koyu alt aynı resmiyeti vermez.",
+      "editorial_interpretation_boundary": "Klasik blazer-alt ilişkisi kaynakta açık; çok yakın lacivertleri karşılaştırma ve güncel örnekler editoryal stil uygulamasıdır.",
+      "retrieval_tags": [
+        "lacivert blazer",
+        "gri pantolon",
+        "ayrı parçalar",
+        "bej",
+        "kontrast"
+      ],
+      "statement": "Lacivert blazerı ayrı pantolonla eşleştirirken kontrastı bilinçli kur",
+      "evidence": [
+        {
+          "source_id": "3",
+          "pdf_pages": [
+            119,
+            122,
+            123,
+            124
+          ]
+        }
+      ],
+      "condition": {
+        "roles_all": [
+          "outer",
+          "lower"
+        ],
+        "features_all": [
+          "navy_outer",
+          "blazer"
+        ],
+        "features_any": [],
+        "requires_goal": false,
+        "classic_only": false,
+        "thermal_context": null,
+        "style_any": []
+      },
+      "effect": "color_guidance",
+      "priority": 89,
+      "keywords": [
+        "lacivert blazer",
+        "gri pantolon",
+        "ayrı parçalar",
+        "bej",
+        "kontrast",
+        "navy blazer"
+      ],
+      "status": "USER_APPROVED_CORE",
+      "approved_content_sha256": "0bd0118923fe94d4ce9d68e408cd80b607d5fa1723a7178d08cb4791b0463c4a"
+    },
+    {
+      "id": "F12",
+      "group": "02 · Renk ve palet",
+      "applies_when": "Yumuşak ama belirgin bir şehir veya mevsim geçişi görünümü istendiğinde; örgü ve ayakkabı yüzeyi biliniyorsa.",
+      "source_basis_paraphrase": "Outfit Formulas derlemesi kalın dokulu fildişi kazak, lacivert pantolon ve konyak loafer birleşimini sonbahar örneği olarak verir. Bu, dosyada gerçekten bulunan somut kombin örneklerinden biridir.",
+      "styling_instructions": [
+        "Bu formülü kullanırken üç renk adını ezberlemekle yetinme. Açık örgünün yüzeyi, koyu pantolonun sakin geniş alanı ve ayakkabının sıcak kahverengi tonu birlikte çalışır. Hedefin rahat şehir şıklığıysa bu görev dağılımını koruyan eldeki parçaları karşılaştır.",
+        "Örgü belirgin ve hacimliyse pantolonun çizgisini ona göre seç. Altın gereksiz yere sıkışık ya da ayakkabının aşırı hafif görünmediği bir siluet kurmaya çalış. Daha ince örgülü üst varsa aynı paletin daha hafif ve derli toplu bir varyantını oluşturabilirsin.",
+        "Ayakkabı tonunu kemer veya çanta gibi küçük bir ayrıntıda tekrarlamak görünümü bağlayabilir; bütün aksesuarları konyak yapmak zorunda değilsin. Üst zaten dokuluysa ek desen ihtiyacını düşük tutan bir ilk aday, paletin etkisini daha açık gösterir.",
+        "Hava veya ortam değiştiğinde formülü aynı giysilerle zorlamaktansa görevleri yeniden dağıt. Daha hafif açık üst ve benzer koyu altla renk fikrini sürdürebilirsin; ancak bu artık kitabın kalın örgülü örneğinin birebir sıcaklık karşılığı değildir."
+      ],
+      "candidate_comparison": "Aynı paletin kalın örgülü ve ince üstlü iki varyantını karşılaştır. Daha zengin doku isteyen hedefte kalın örgüyü, daha hafif bir kullanımda ince üstü düşün. Renkler aynı diye iki görünümü termal veya biçimsel olarak eşdeğer sayma.",
+      "editorial_outfit_examples": [
+        "Kaynakta bulunan formül: Fildişi kalın örgü kazak + lacivert pantolon + konyak loafer. Kullanılabilecek ürünler eldeki gardroba göre seçilir.",
+        "Editoryal alternatif: Krem ince üst + lacivert düzgün pantolon + sıcak kahverengi düz ayakkabı. Benzer renk fikrini daha hafif bir siluetle yorumlar."
+      ],
+      "exceptions": "Sonbahar başlığı belirli bir hava sıcaklığı garantisi değildir. Krem ile beyaz, konyak ile her kahverengi birebir aynı görünmez.",
+      "editorial_interpretation_boundary": "İlk formül kaynakta açıkça yer alır. Hacim kontrolü, aksesuar tekrarı ve hafif varyant bu kartın editoryal geliştirmesidir.",
+      "retrieval_tags": [
+        "krem lacivert konyak",
+        "fildişi örgü",
+        "loafer",
+        "mevsim geçişi"
+      ],
+      "statement": "Krem, lacivert ve konyakla renk kadar doku da kur",
+      "evidence": [
+        {
+          "source_id": "4",
+          "pdf_pages": [
+            26,
+            27
+          ]
+        }
+      ],
+      "condition": {
+        "roles_all": [],
+        "features_all": [
+          "cream_navy"
+        ],
+        "features_any": [],
+        "requires_goal": false,
+        "classic_only": false,
+        "thermal_context": null,
+        "style_any": []
+      },
+      "effect": "color_guidance",
+      "priority": 88,
+      "keywords": [
+        "krem lacivert konyak",
+        "fildişi örgü",
+        "loafer",
+        "mevsim geçişi",
+        "cream navy cognac"
+      ],
+      "status": "USER_APPROVED_CORE",
+      "approved_content_sha256": "60ca6f00b493d12c9ae1587ff5e2d161236fd2d641ffe59ce518c302ce66a2c2"
+    },
+    {
+      "id": "F13",
+      "group": "02 · Renk ve palet",
+      "applies_when": "Açık, aydınlık veya krem-beyaz ağırlıklı bir kombin kurulurken; ürün tonları yeterince ayırt edilebiliyorsa.",
+      "source_basis_paraphrase": "Color kitabı beyazın tek bir görünüm olmadığını; farklı renk etkileri taşıyan beyazları ve yüzey bitişlerini anlatır. Nötrlerin geçiş kurma işlevi de bu bölümün parçasıdır. Kitaptaki kişisel tip atamaları bu karta alınmamıştır.",
+      "styling_instructions": [
+        "Açık parçalarda önce beyazların karakterini karşılaştır. Keskin beyaz bir gömlek ile krem bir örgü, aynı rengin kopyası gibi okunmaz. Bilinçli bir açık ton katmanlaması mı istendiğini, yoksa bütünlüğü bozan rastlantısal bir ton farkı mı oluştuğunu bütün görünümde değerlendir.",
+        "Açık tonları bir araya getirirken doku farkını kullan. Düz yüzeyli üst, daha belirgin dokulu bir dış katman ve sakin bir alt; tonlar yakın olsa da parçaların görevlerini ayırabilir. Her parçayı aynı açıklıkta ve aynı yüzeyde toplamak zorunlu değildir.",
+        "Ayakkabının açık görünümü sürdürmesini veya belirgin bir taban oluşturmasını seç. Açık tonlu ayakkabı daha kesintisiz akış sağlayabilir; koyu kahverengi ya da siyah ayakkabı daha grafik bir bitiş getirir. Bu iki sonucu aynı amaç için otomatik eşdeğer sayma.",
+        "Açık paleti süslemek için mutlaka parlak takı veya canlı renk ekleme. Kullanıcı sade ve hafif bir görünüm istiyorsa açıklık farkları, küçük bir metal ayrıntı veya yüzey karşıtlığı yeterli olabilir. Daha belirgin hedefte tek bir koyu alanı bilinçli şekilde yerleştir."
+      ],
+      "candidate_comparison": "İki yakın beyazın yan yana geldiği adayı daha ayrışan dokuya sahip bir varyantla karşılaştır. Hangisinin hedeflenen sade bütünlüğü daha okunur kurduğunu seç; küçük ton farkını kesin hata olarak etiketleme.",
+      "editorial_outfit_examples": [
+        "Editoryal örnek: Krem örgü üst + açık bej pantolon + sıcak açık kahverengi ayakkabı; yakın açık tonlar ve yüzey farkıyla yumuşak bir görünüm.",
+        "Editoryal alternatif: Keskin beyaz gömlek + krem alt + koyu kahverengi ayakkabı. Ayakkabı daha belirgin bir son nokta oluşturur."
+      ],
+      "exceptions": "Işık ve beyaz dengesi küçük ton farklarını değiştirebilir. Bu öneri kişinin tenine hangi beyazın yakıştığını teşhis etmez.",
+      "editorial_interpretation_boundary": "Beyaz çeşitliliği kaynak bilgisi; açık palet kombinleri ve ayakkabı karşılaştırmaları editoryal uygulamadır.",
+      "retrieval_tags": [
+        "beyaz",
+        "kırık beyaz",
+        "krem",
+        "açık ton",
+        "yakın palet"
+      ],
+      "statement": "Beyaz ve kırık beyazı yakın tonlarıyla düşün",
+      "evidence": [
+        {
+          "source_id": "2",
+          "pdf_pages": [
+            163,
+            164,
+            165
+          ]
+        },
+        {
+          "source_id": "5",
+          "pdf_pages": [
+            61,
+            62
+          ]
+        }
+      ],
+      "condition": {
+        "roles_all": [],
+        "features_all": [
+          "colors2",
+          "white_item"
+        ],
+        "features_any": [],
+        "requires_goal": false,
+        "classic_only": false,
+        "thermal_context": null,
+        "style_any": []
+      },
+      "effect": "color_guidance",
+      "priority": 87,
+      "keywords": [
+        "beyaz",
+        "kırık beyaz",
+        "krem",
+        "açık ton",
+        "yakın palet",
+        "white",
+        "cream"
+      ],
+      "status": "USER_APPROVED_CORE",
+      "approved_content_sha256": "352a37590efec7f93ebe2c0279f05c7d4dff71a1efa8705d60429b6c802bcaac"
+    },
+    {
+      "id": "F14",
+      "group": "02 · Renk ve palet",
+      "applies_when": "Kullanıcı yalnız siyah-gri-bej tabanlardan çıkmak istiyor ama çok yüksek renk hareketi istemiyorsa.",
+      "source_basis_paraphrase": "Color'ın nötrler bölümü, bazı yeşil ve koyu kırmızı tonlarının belirli paletlerde arka plan görevi üstlenebileceğini söyler. Curated Closet'teki renk rolleri, bu düşünceyi parça düzeyinde yorumlamaya imkân verir.",
+      "styling_instructions": [
+        "Önce rengin yalnız adını değil, ne kadar canlı ve koyu göründüğünü incele. Sönük zeytin yeşili ile parlak çimen yeşili aynı görevde değildir. Koyu bordo ile canlı kırmızının görünümde yarattığı ağırlık da farklıdır; bütün renk ailesini otomatik nötr sayma.",
+        "Daha renkli ama sakin bir taban için yeşil veya bordoyu tek büyük yüzeyde dene. Alt parça bu renkteyse üst ve ayakkabıyı daha sade tonlarla karşılaştır. Böylece yeni rengin görünümü taşıma kapasitesini, ikinci bir kuvvetli renk eklemeden okuyabilirsin.",
+        "Bu rengi aksesuarla bağlamak istiyorsan birebir kopya aramak yerine yakın bir derinlik veya ortak küçük ayrıntı kullan. Aynı zeytin tonunu gömlek, pantolon ve ayakkabıda zorunlu tekrarlamak görünümü ağırlaştırabilir; tekrarın miktarını hedef stile göre ayarla.",
+        "Kullanıcı daha cesur bir palet istiyorsa bu sakin rengi canlı bir parçanın desteği olarak da kullanabilirsin. Burada karar 'yeşil nötrdür' cümlesine değil, o yeşilin seçilen bütün içinde geri planda kalıp kalmadığına dayanmalı."
+      ],
+      "candidate_comparison": "Aynı açık üstle sönük zeytin ve canlı yeşil iki altı karşılaştır. Sakin şehir görünümünde ilk aday, daha dikkat çekici görünümde ikinci aday anlamlı olabilir; tek bir renk ailesini tek bir role kilitleme.",
+      "editorial_outfit_examples": [
+        "Editoryal örnek: Sönük zeytin pantolon + krem üst + koyu kahverengi ayakkabı; yeşil büyük alanı taşırken palet nispeten sakin kalır.",
+        "Editoryal alternatif: Koyu bordo alt + açık gri üst + sade koyu ayakkabı. Bordo, siyahın yerine farklı bir derinlik sunar; aynı etkiyi birebir kopyalamaz."
+      ],
+      "exceptions": "Kitaptaki kişisel renk tipi gerekçeleri kullanıcıya atanmaz. Belirli boya pigmentleri gerçek giysinin ölçülmüş rengi sayılmaz.",
+      "editorial_interpretation_boundary": "Arka plan rengi fikri kaynağa dayanır; gardrop örnekleri ve tek büyük yüzey denemesi editoryal yorumdur.",
+      "retrieval_tags": [
+        "zeytin",
+        "bordo",
+        "sönük renk",
+        "renkli nötr",
+        "arka plan"
+      ],
+      "statement": "Sönük yeşil ve koyu bordoyu arka plan rengi olarak dene",
+      "evidence": [
+        {
+          "source_id": "2",
+          "pdf_pages": [
+            157,
+            161,
+            162,
+            163
+          ]
+        },
+        {
+          "source_id": "5",
+          "pdf_pages": [
+            61,
+            62
+          ]
+        }
+      ],
+      "condition": {
+        "roles_all": [],
+        "features_all": [
+          "muted_color",
+          "colors2"
+        ],
+        "features_any": [],
+        "requires_goal": false,
+        "classic_only": false,
+        "thermal_context": null,
+        "style_any": []
+      },
+      "effect": "color_guidance",
+      "priority": 86,
+      "keywords": [
+        "zeytin",
+        "bordo",
+        "sönük renk",
+        "renkli nötr",
+        "arka plan",
+        "olive",
+        "burgundy"
+      ],
+      "status": "USER_APPROVED_CORE",
+      "approved_content_sha256": "00bfc11ca982e775add7ee12f7cab231050eeb13f9a41cb4d52af79b2015a0ca"
+    },
+    {
+      "id": "F15",
+      "group": "03 · Desen ve görsel odak",
+      "applies_when": "Klasik veya klasik etkili görünümde çizgili gömlek, kravat ya da ceket birlikte kullanılacaksa.",
+      "source_basis_paraphrase": "Dressing the Man aynı tür iki deseni, özellikle iki çizgili parçayı, çizgi aralığı ve ölçek bakımından ayırmayı önerir. Birbirine yakın çizgilerin rekabet etmesini gösteren karşılaştırmalı örnekler vardır.",
+      "styling_instructions": [
+        "İki çizgili parçayı bir araya getirmeden önce çizgilerin aralığını ve görünür kuvvetini karşılaştır. İnce ve sık çizgili gömleğin yanına daha geniş aralıklı bir çizgi seçmek, iki parçanın aynı görsel işi yapmasını önleyebilir. Sadece çizgilerin renklerinin farklı olmasına güvenme.",
+        "Çizgili parçaların hangisinin öne çıkacağını belirle. Daha belirgin çizgili kravat ya da ceket ana deseni taşıyabilir; daha ince çizgili gömlek destek olur. Her ikisi de aynı büyüklükte ve benzer kontrastta çizgiler taşıyorsa daha sakin bir üçüncü parçayla veya bir çizgiyi değiştirerek varyant üret.",
+        "Renk ilişkisini ölçek farkının üzerine kur. Desenlerden birindeki rengi diğerinde küçük bir bağ olarak görmek bütünlüğü destekleyebilir; fakat bütün çizgi renklerinin birebir aynı olması gerekmez. Ortak renk, birbirine çok benzeyen ölçeklerin yarattığı karışıklığı tek başına çözmez.",
+        "Son değerlendirmeyi parçaları yakın komşuluklarında düşünerek yap. Gömlek-kravat gibi yan yana duran desenlerde fark daha önemlidir. Klasik bir hedefte daha kolay ayrışan çifti öne al; kullanıcının özellikle yoğun çizgi karışımı istediği durumda öneriyi esnek tut."
+      ],
+      "candidate_comparison": "İnce çizgili gömlekle neredeyse aynı aralıklı çizgili kravat yerine, daha geniş çizgili kravatlı varyantı karşılaştır. Aynı renk bağını koruyarak değişiklik yaptığında ölçeğin etkisi daha açık görülür.",
+      "editorial_outfit_examples": [
+        "Editoryal örnek: İnce mavi-beyaz çizgili gömlek + daha geniş aralıklı lacivert çizgili kravat + düz ceket. İki çizgi birbirinden ayrışır.",
+        "Editoryal alternatif: Çizgili ceket + daha ince çizgili gömlek + düz kravat. Düz üçüncü parça gözün dinleneceği alan bırakır."
+      ],
+      "exceptions": "Bu klasik kaynak yaklaşımıdır; bütün sokak stili ve yaratıcı desen denemeleri için zorunlu estetik yasa değildir.",
+      "editorial_interpretation_boundary": "Ölçek ayrımı kaynakta açık; renkler ve belirli ürün bileşimleri editoryal örneklerdir. Ölçülmüş estetik başarı oranı yoktur.",
+      "retrieval_tags": [
+        "çizgi",
+        "iki aynı desen",
+        "desen ölçeği",
+        "kravat",
+        "klasik"
+      ],
+      "statement": "İki çizgili parçayı ölçek farkıyla ayır",
+      "evidence": [
+        {
+          "source_id": "3",
+          "pdf_pages": [
+            72,
+            73
+          ]
+        }
+      ],
+      "condition": {
+        "roles_all": [],
+        "features_all": [
+          "stripe2"
+        ],
+        "features_any": [],
+        "requires_goal": false,
+        "classic_only": true,
+        "thermal_context": null,
+        "style_any": []
+      },
+      "effect": "pattern_observation",
+      "priority": 85,
+      "keywords": [
+        "çizgi",
+        "iki aynı desen",
+        "desen ölçeği",
+        "kravat",
+        "klasik",
+        "stripes",
+        "striped"
+      ],
+      "status": "USER_APPROVED_CORE",
+      "approved_content_sha256": "897ef78ab8e8ff3239657af34c69eba0af795df69e9614080b95116b4ad0205d"
+    },
+    {
+      "id": "F16",
+      "group": "03 · Desen ve görsel odak",
+      "applies_when": "Klasik etkili görünümde iki kareli, ekose veya benzer ızgara düzenli desen birleştirilecekse.",
+      "source_basis_paraphrase": "Dressing the Man iki kareli parçanın benzer ölçekte olmasının görsel karışıklık yaratabileceğini; daha belirgin ölçek farkıyla ayrıştırılmasını örnekler. Çizgi kuralına benzer olsa da kareli desenler için ayrı görsel karşılaştırma sunar.",
+      "styling_instructions": [
+        "Önce karelerin yalnız boyutunu değil, çizgi kalınlığını ve kontrastını da karşılaştır. Küçük ve ince kareli gömlek ile daha büyük, daha açık aralıklı kareli ceket farklı görevler üstlenebilir. İki desenin uzaktan aynı yoğunlukta görünmesi hâlinde birini değiştirerek ayrım yarat.",
+        "Daha güvenli bir ilk adayda bir kareli parçayı belirgin, diğerini daha geri planda tut. Bu geri plan etkisi daha küçük ölçekten, daha düşük kontrasttan veya daha sakin renkten gelebilir. Üçüncü büyük yüzeyde düz bir parça kullanmak iki desenin konuşmasını kolaylaştırabilir.",
+        "Renk bağlantısını incele. Karelerden birindeki küçük bir rengin diğer parçada veya sade eşlikçide tekrarlanması, iki ayrı kumaşı aynı görünümün parçası yapabilir. Bunun için bütün ekose renklerini aksesuarlarla eşlemeye çalışma; çok fazla tekrar odağı dağıtabilir.",
+        "Karelerin büyüklüğü bilinmiyorsa yalnız ürün adlarıyla 'uyumludur' deme. Bunun yerine biri düz olan daha açıklanabilir bir varyantı da üret. Ölçek görülebiliyorsa klasik hedefte daha net büyüklük farkı kuran çifti öncelikli karşılaştır."
+      ],
+      "candidate_comparison": "Benzer boyda iki belirgin kareli parçayla, küçük kareli gömlek-büyük kareli ceket varyantını karşılaştır. İkinci adayın avantajı yalnız iki desen içermesi değil, her birinin daha ayrı okunabilmesidir.",
+      "editorial_outfit_examples": [
+        "Editoryal örnek: Küçük mavi kareli gömlek + daha büyük ve sakin kahverengi kareli spor ceket + düz gri pantolon.",
+        "Editoryal alternatif: Belirgin ekose pantolon + çok küçük kareli gömlek yerine düz gömlek. Ölçek bilgisi yetersiz olduğunda daha sade bir karşılaştırma sağlar."
+      ],
+      "exceptions": "Ekose tek bir kumaş türü değildir. Çok desenli yaratıcı hedeflerde kaynak önerisi katı ret sebebi yapılmaz.",
+      "editorial_interpretation_boundary": "Aynı tür iki desende ölçek ayrımı kaynak bilgisi; renk seçimi ve düz alternatif üretme yöntemi editoryal uygulamadır.",
+      "retrieval_tags": [
+        "ekose",
+        "kareli",
+        "iki aynı desen",
+        "ölçek farkı",
+        "spor ceket"
+      ],
+      "statement": "İki kareli veya ekose parçanın büyüklüğünü farklılaştır",
+      "evidence": [
+        {
+          "source_id": "3",
+          "pdf_pages": [
+            74
+          ]
+        },
+        {
+          "source_id": "4",
+          "pdf_pages": [
+            38
+          ]
+        }
+      ],
+      "condition": {
+        "roles_all": [],
+        "features_all": [
+          "check2"
+        ],
+        "features_any": [],
+        "requires_goal": false,
+        "classic_only": true,
+        "thermal_context": null,
+        "style_any": []
+      },
+      "effect": "pattern_observation",
+      "priority": 84,
+      "keywords": [
+        "ekose",
+        "kareli",
+        "iki aynı desen",
+        "ölçek farkı",
+        "spor ceket",
+        "checks",
+        "plaid"
+      ],
+      "status": "USER_APPROVED_CORE",
+      "approved_content_sha256": "89bd9bb2c245483034fdc11837ef3f4bf981e983b08f4b45c505a7c192f99ad3"
+    },
+    {
+      "id": "F17",
+      "group": "03 · Desen ve görsel odak",
+      "applies_when": "Klasik bağlamda çizgi ile kare, kare ile iri motif gibi farklı iki belirgin desen birleştirilecekse.",
+      "source_basis_paraphrase": "Dressing the Man, iki farklı baskın desende birbirine yakın ölçek ve görsel kuvveti tartışır. Örneğin belirgin desenli gömleğin çok ufak desenli kravatı gölgede bırakabileceğini anlatır. Aynı sayfada iki çok küçük desen için ayrı istisna vardır.",
+      "styling_instructions": [
+        "Önce iki desenin gerçekten farklı ailelerde olup olmadığını belirle. Çizgi ile ekose veya iri motif ile çizgi gibi farklı desenlerde, aynı tür desenler için kullanılan 'birini mutlaka çok küçült' yaklaşımını otomatik uygulama. Büyük ve belirgin bir desen, yanındaki çok zayıf deseni görünmez veya kararsız gösterebilir.",
+        "İki baskın desenin görünür kuvvetlerini karşılaştır. Klasik bir düzen içinde, belirgin gömlek deseniyle anlaşılır büyüklükte bir kravat motifini dene. İkisini aynı yapmak değil, her birinin diğerine karşı okunabilir kalması amaçlanır; desenin kontrastı ve boşlukları da büyüklük kadar önemlidir.",
+        "Renklerden birini bağlantı olarak kullan. Ekosedeki bordo ayrıntının çizgili kravatta küçük bir karşılığı olması gibi bir ilişki, iki farklı deseni birbirine yaklaştırabilir. Bu renk bağı ek bir araçtır; çok küçük desenlerin sıkışıklığını veya aşırı kuvvet farkını otomatik çözmez.",
+        "İlk iki desen yeterince hareketliyse alt, dış katman veya diğer aksesuarları daha sakin tutan varyantı dene. Kullanıcı özellikle yoğun bir görünüm istemedikçe üçüncü büyük deseni eklemek zorunda değilsin. Küçük desen istisnasını ayrıca kontrol et."
+      ],
+      "candidate_comparison": "Belirgin çizgili gömlek yanında zor seçilen minicik motifli kravatla, daha okunur motifli kravatı karşılaştır. Klasik hedefte ikinci seçenek iki desen arasında daha anlaşılır bir denge kurabilir.",
+      "editorial_outfit_examples": [
+        "Editoryal örnek: Belirgin çizgili gömlek + daha geniş boşluklu büyük motifli kravat + düz ceket; desenler farklı ailede ve ikisi de okunur.",
+        "Editoryal alternatif: Büyük kareli ceket + benzer görsel kuvvette çizgili kravat + düz gömlek; kare ile çizgi arasında ortak küçük renk bağı kurulabilir."
+      ],
+      "exceptions": "İki çok küçük desen bu önerinin istisnasıdır; F18'i kullan. Yakın ölçek her türlü iki farklı baskıya verilen evrensel bir emir değildir.",
+      "editorial_interpretation_boundary": "Farklı baskın desen ayrımı kaynakta açık; örnek renkler ve modelin karşılaştırma sırası editoryal uygulamadır.",
+      "retrieval_tags": [
+        "farklı desen",
+        "çizgi ekose",
+        "baskın desen",
+        "görsel ağırlık",
+        "klasik"
+      ],
+      "statement": "İki farklı baskın desende görsel ağırlığı ilişkilendir",
+      "evidence": [
+        {
+          "source_id": "3",
+          "pdf_pages": [
+            75
+          ]
+        }
+      ],
+      "condition": {
+        "roles_all": [],
+        "features_all": [
+          "different_dominant2"
+        ],
+        "features_any": [],
+        "requires_goal": false,
+        "classic_only": true,
+        "thermal_context": null,
+        "style_any": []
+      },
+      "effect": "pattern_observation",
+      "priority": 83,
+      "keywords": [
+        "farklı desen",
+        "çizgi ekose",
+        "baskın desen",
+        "görsel ağırlık",
+        "klasik",
+        "different patterns"
+      ],
+      "status": "USER_APPROVED_CORE",
+      "approved_content_sha256": "4a26261a4b1c9e116c7155103ddc71b7e85db2b67ff64c696b44b0ad33619e37"
+    },
+    {
+      "id": "F18",
+      "group": "03 · Desen ve görsel odak",
+      "applies_when": "Yan yana kullanılacak iki parçada da küçük, sık ve yakın ölçekte desen varsa; özellikle gömlek-kravat çevresinde.",
+      "source_basis_paraphrase": "Dressing the Man'in farklı desenler bölümündeki açık istisna, iki küçük desenin benzer veya farklı türde olmasına rağmen beraber görsel titreşim yaratabilmesidir. Çözüm olarak desenlerden birini belirgin biçimde büyütmek gösterilir.",
+      "styling_instructions": [
+        "Küçük desenleri yalnız yakından görülen ayrıntı olarak değerlendirme. İki sık desenin yan yana gelmesi uzaktan karışık bir yüzey etkisi yaratabilir. Önce desenlerin ayrı ayrı seçilebildiği bir bütün görünüm hayal et; seçilemiyorsa daha anlaşılır bir eşleşme dene.",
+        "İlk alternatifte desenlerden birini belirgin biçimde daha iri seç. Küçük kareli gömlekle daha geniş boşluklu motifli kravat gibi bir değişim, iki yüzeyi birbirinden ayırabilir. Desen aileleri farklı olsa bile bu küçük ölçek istisnasını göz ardı etme.",
+        "Büyütülmüş desen istenen sadeliği bozuyorsa ikinci alternatifte bir parçayı düz seç. Bu, başarısızlık veya yaratıcılık eksikliği değildir; küçük desenli parçaya görünümde daha temiz bir alan açmanın başka yoludur. Düz parçanın dokusuyla ilgiyi sürdürebilirsin.",
+        "Renkleri değiştirerek sorunu çözmeye çalışmadan önce ölçek değişikliğini değerlendir. Ortak renk iki deseni bağlayabilir, ancak benzer sık desenlerin karmaşasını her zaman gidermez. Aynı palet içinde ölçeği değiştiren karşılaştırma bu yüzden daha açıklanabilirdir."
+      ],
+      "candidate_comparison": "Küçük kareli gömlek + minik noktalı kravat yerine aynı gömlek + daha geniş aralıklı iri motif veya düz kravat varyantını düşün. Seçimi hedeflenen sakinlik derecesine göre yap.",
+      "editorial_outfit_examples": [
+        "Editoryal örnek: Çok küçük kareli açık gömlek + daha iri, seyrek motifli koyu kravat + düz ceket; yakın boyutlu iki desenden kaçınır.",
+        "Editoryal alternatif: Aynı gömlek + düz fakat görünür dokulu kravat. Desen sayısını azaltarak küçük gömlek desenini daha okunur bırakır."
+      ],
+      "exceptions": "Kaynağın klasik görsel düzen önerisidir; yaratıcı mikrodesen karışımlarını otomatik yasaklamaz. Gerçek ölçek bilinmiyorsa kesin hüküm verme.",
+      "editorial_interpretation_boundary": "İstisna ve büyütme önerisi kaynaktan; düz/dokulu alternatif ve örnekler editoryal geliştirmedir.",
+      "retrieval_tags": [
+        "mikro desen",
+        "küçük desen",
+        "desen istisnası",
+        "gömlek kravat",
+        "sadeleştirme"
+      ],
+      "statement": "İki çok küçük desen yan yana geldiğinde birini büyüt veya sadeleştir",
+      "evidence": [
+        {
+          "source_id": "3",
+          "pdf_pages": [
+            75,
+            76
+          ]
+        }
+      ],
+      "condition": {
+        "roles_all": [],
+        "features_all": [
+          "small_pattern2"
+        ],
+        "features_any": [],
+        "requires_goal": false,
+        "classic_only": true,
+        "thermal_context": null,
+        "style_any": []
+      },
+      "effect": "pattern_observation",
+      "priority": 82,
+      "keywords": [
+        "mikro desen",
+        "küçük desen",
+        "desen istisnası",
+        "gömlek kravat",
+        "sadeleştirme",
+        "small patterns"
+      ],
+      "status": "USER_APPROVED_CORE",
+      "approved_content_sha256": "88ddad1e31ac0c7e7a212fd3143c5ff22905ef51fd8074fcaa4ae1a467b6afc6"
+    },
+    {
+      "id": "F19",
+      "group": "03 · Desen ve görsel odak",
+      "applies_when": "Desenli bir parça odak olacaksa veya iki baskıyı daha sakin bir görünüm içinde birleştirmek isteniyorsa.",
+      "source_basis_paraphrase": "Outfit Formulas derlemesi ortak renk, desen boyutu ve karmaşık-sade dengesi önerir. Dressing the Man düz kravatın yoğun desenleri sakinleştiren işlevini; belirgin gömleğin de görünümün odak parçası olabileceğini anlatır.",
+      "styling_instructions": [
+        "Görünümde hangi desenin anlatıyı taşıyacağını seç. Büyük baskılı üst veya desenli pantolon zaten güçlü bir odaksa, komşu büyük yüzeylerden birini düz tutarak o parçaya alan aç. Bütün parçaları eşit ilgi isteyen baskılardan kurmak zorunda değilsin.",
+        "İkinci bir desen ekliyorsan renklerden en az birinin veya genel renk derinliğinin bağlantı kurup kurmadığına bak. Ortak renk işe yarayan bir başlangıçtır; aynı desen ailesinde ölçek farkı, farklı baskın desenlerdeki ilişki ve küçük desen istisnası yine ayrıca değerlendirilmelidir.",
+        "Sade parçada yalnız düz renk etiketi arama. Düz ama çok parlak bir yüzey veya çok büyük hacim de dikkat çekebilir. Amaç, ana desenin yanında gerçekten daha sakin bir eşlikçi bulmaktır; renk, yüzey ve biçimi birlikte oku.",
+        "Görünüm fazla hareketliyse bir aksesuarı veya küçük bir deseni kaldıran varyantı dene. Kullanıcı iddialı bir görünüm istiyorsa deseni hemen azaltmak yerine odağın nasıl dağıldığını açıkla ve ortak bağları koru. Sadeleştirme her durumda üstün değildir."
+      ],
+      "candidate_comparison": "Desenli gömlek yanında desenli kravat ve desenli ceketli bir adayla, düz kravat ve sakin ceketli adayı karşılaştır. Gömleğin öne çıkması hedefleniyorsa ikinci adayın neden daha uygun olduğunu anlat.",
+      "editorial_outfit_examples": [
+        "Editoryal örnek: Belirgin desenli gömlek + düz lacivert pantolon + sade koyu ayakkabı; desen ana yüzey olarak okunur.",
+        "Editoryal alternatif: Desenli pantolon + düz krem üst + pantolondaki küçük bir renge gönderme yapan aksesuar. Odağı alta taşıyan bir düzen."
+      ],
+      "exceptions": "Tek odak veya tek desen zorunluluğu yoktur. Bu kart yoğun çok desenli istekleri otomatik reddetmek için kullanılmaz.",
+      "editorial_interpretation_boundary": "Sade alan ve ortak renk kaynak yaklaşımı; dikkat dağılımını adım adım karşılaştırma ve örnekler editoryal yorumdur.",
+      "retrieval_tags": [
+        "desen dengesi",
+        "odak",
+        "ortak renk",
+        "desenli gömlek",
+        "desenli pantolon"
+      ],
+      "statement": "Yoğun deseni sade alan ve renk bağıyla okunur bırak",
+      "evidence": [
+        {
+          "source_id": "4",
+          "pdf_pages": [
+            38
+          ]
+        },
+        {
+          "source_id": "3",
+          "pdf_pages": [
+            149,
+            167
+          ]
+        }
+      ],
+      "condition": {
+        "roles_all": [],
+        "features_all": [
+          "pattern1"
+        ],
+        "features_any": [],
+        "requires_goal": false,
+        "classic_only": false,
+        "thermal_context": null,
+        "style_any": []
+      },
+      "effect": "styling_guidance",
+      "priority": 81,
+      "keywords": [
+        "desen dengesi",
+        "odak",
+        "ortak renk",
+        "desenli gömlek",
+        "desenli pantolon",
+        "statement",
+        "pattern"
+      ],
+      "status": "USER_APPROVED_CORE",
+      "approved_content_sha256": "e8fdd2d313a63d3996957642e8eb1e77ed99ee7119f4d571a999284c71abd508"
+    },
+    {
+      "id": "F20",
+      "group": "03 · Desen ve görsel odak",
+      "applies_when": "Kullanıcı özellikle desenli ve klasik bir görünüm istiyorsa; üç parçanın desen türü ve ölçeği biliniyorsa.",
+      "source_basis_paraphrase": "Dressing the Man üç farklı desen, ikisi aynı olan üç desen ve aynı tür üç desen için ayrı örnekler verir. Üç farklı desende ilişkili görsel ölçek; ikisi aynıysa benzerleri boyutça ayırma; üç aynı türde ise kademeli ölçekleme anlatılır.",
+      "styling_instructions": [
+        "Önce üç desenin dağılımını tanımla: üçü farklı mı, ikisi aynı mı, hepsi aynı aileden mi? Bu ayrımı yapmadan bütün desene tek bir büyüklük kuralı uygulama. Kaynaktaki örnekler aynı sorunun farklı alt durumlarını ele alır.",
+        "Üçü farklıysa desenlerin görsel kuvvetlerini birbiriyle ilişkilendirmeyi dene. Biri çok küçük, biri aşırı baskın, diğeri belirsiz olduğunda bütünlük yerine parçalanma oluşabilir. Ortak renk veya benzer derinlik ek bağlar olabilir; küçük desen istisnasını yine kontrol et.",
+        "İkisi aynı türdeyse önce bu ikisini ölçek farkıyla ayır, sonra üçüncü farklı deseni daha belirgin olanla ilişkilendir. Örneğin büyük çizgi-küçük çizgi-iri motif düzeni, üç rastgele desen seçmekten daha açıklanabilir bir karşılaştırma sunar.",
+        "Üçü de aynı ailedeyse küçükten büyüğe kademelenen bir düzeni yalnız hedef bunu gerektiriyorsa dene. Bu ileri bir stil seçeneğidir. Daha sakin bir istek için desenlerden birini düzleştiren adayı da tut; desen sayısının yüksekliği kendi başına başarı değildir."
+      ],
+      "candidate_comparison": "Üç desenli iki adayı karşılaştırırken yalnız renk uyumuna değil, benzer desenlerin nasıl ayrıldığına bak. Büyüklükleri rastlantısal seçilmiş bir varyant yerine açık bir ilişki kuran varyantı tartış.",
+      "editorial_outfit_examples": [
+        "Kaynak örneğinin editoryal sadeleştirmesi: Küçük kareli gömlek + daha büyük kareli ceket + iri çizgili kravat; iki karenin ölçekleri ayrılır.",
+        "Kaynak yaklaşımının editoryal uygulanışı: İnce çizgili gömlek + daha geniş çizgili ceket + daha iri aralıklı çizgili aksesuar. Yoğun klasik desen isteğiyle sınırlı bir seçenek."
+      ],
+      "exceptions": "İleri klasik stil bağlamına aittir. Kullanıcı sade istiyorsa bu karmaşıklık gereksizdir; dört ve daha fazla desene otomatik genellenmez.",
+      "editorial_interpretation_boundary": "Üç alt durum kaynakta açıkça ayrılır. Verilen kıyafet renkleri ve aday seçme yöntemi editoryal uygulamadır.",
+      "retrieval_tags": [
+        "üç desen",
+        "desen aileleri",
+        "kademeli ölçek",
+        "ileri klasik stil"
+      ],
+      "statement": "Üç desenli klasik görünümde desenlerin akrabalığını ayır",
+      "evidence": [
+        {
+          "source_id": "3",
+          "pdf_pages": [
+            78,
+            79,
+            80
+          ]
+        }
+      ],
+      "condition": {
+        "roles_all": [],
+        "features_all": [
+          "pattern3"
+        ],
+        "features_any": [],
+        "requires_goal": false,
+        "classic_only": true,
+        "thermal_context": null,
+        "style_any": []
+      },
+      "effect": "pattern_observation",
+      "priority": 80,
+      "keywords": [
+        "üç desen",
+        "desen aileleri",
+        "kademeli ölçek",
+        "ileri klasik stil",
+        "three patterns"
+      ],
+      "status": "USER_APPROVED_CORE",
+      "approved_content_sha256": "aeacbce3d2587e6c3c3d3ae9ef34360beffd6357d80ef4436c6b917432ab3284"
+    },
+    {
+      "id": "F21",
+      "group": "03 · Desen ve görsel odak",
+      "applies_when": "Klasik veya smart casual bir görünümde düz gömlek ile desenli gömlek arasında karar verilecekse.",
+      "source_basis_paraphrase": "Dressing the Man, çok küçük mavi kareli gömleğin uzaktan düz mavi gibi algılanabileceğini; belirgin gömleğin ise düz takım ve kravatın yanında ana odak olabileceğini anlatır. Böylece desenli gömlekler tek bir yoğunluk kategorisine indirgenmez.",
+      "styling_instructions": [
+        "Gömleğin desenli olup olmadığına ek olarak desenin ne kadar uzaktan fark edildiğini düşün. Çok ince kare veya çizgi, görünümü uzaktan sakin bırakıp yakında ayrıntı katabilir. Böyle bir gömleği büyük ve yüksek kontrastlı baskıyla aynı kuvvette değerlendirme.",
+        "Sade ama tamamen düz olmayan bir iş görünümü istendiğinde küçük desenli gömleği sakin alt ve ceketle dene. Buradaki kazanç desen sayısını artırmak değil, genel düzeni bozmadan yüzeyde incelik oluşturmaktır. Yanına ikinci bir mikrodesen eklerken F18'deki istisnayı kontrol et.",
+        "Belirgin gömlek seçildiğinde diğer parçaların ona ne kadar alan bıraktığını incele. Düz ceket ve sade pantolon, gömleğin odağa geçmesine izin verebilir. Boyun aksesuarı kullanılacaksa sırf klasik olsun diye bir desen daha ekleme; düz bir seçenek de anlamlıdır.",
+        "Kullanıcı dikkat çekmek istemiyorsa küçük desenli varyantı; daha canlı bir üst odağı istiyorsa belirgin gömlekli varyantı karşılaştır. Her ikisinin de hangi ortamda ve hangi tamamlayıcılarla kullanılacağını ayrıca değerlendir."
+      ],
+      "candidate_comparison": "Küçük mavi kareli gömleği düz maviye yakın sakin bir seçenek olarak; iri çizgili gömleği ise odak kuran bir seçenek olarak düşün. Sadece 'desenli gömlek daha gündelik' gibi tek bir etikete dayanma.",
+      "editorial_outfit_examples": [
+        "Editoryal örnek: Çok küçük mavi kareli gömlek + düz gri pantolon + lacivert blazer; genel düzen sakin kalırken gömlek yakında ayrıntı verir.",
+        "Editoryal alternatif: Belirgin çizgili gömlek + düz koyu alt + sade ceket ve varsa düz kravat; odak üstte toplanır."
+      ],
+      "exceptions": "Küçük desenin uzaktan düz algılanması görüntü çözünürlüğüne ve gerçek desene bağlıdır. Bütün mikrodesenler her işyerine uygun sayılmaz.",
+      "editorial_interpretation_boundary": "Gömleğin iki farklı işlevi kaynakta bulunur; belirli renk ve parça seçimi editoryal örneklerdir.",
+      "retrieval_tags": [
+        "mikro kare",
+        "gömlek odağı",
+        "sessiz desen",
+        "ince ayrıntı"
+      ],
+      "statement": "Küçük desenli gömleği sessiz ayrıntı, belirgin gömleği odak olarak kullan",
+      "evidence": [
+        {
+          "source_id": "3",
+          "pdf_pages": [
+            149,
+            150,
+            152
+          ]
+        }
+      ],
+      "condition": {
+        "roles_all": [],
+        "features_all": [
+          "patterned_shirt"
+        ],
+        "features_any": [],
+        "requires_goal": false,
+        "classic_only": false,
+        "thermal_context": null,
+        "style_any": []
+      },
+      "effect": "styling_guidance",
+      "priority": 79,
+      "keywords": [
+        "mikro kare",
+        "gömlek odağı",
+        "sessiz desen",
+        "ince ayrıntı",
+        "patterned shirt"
+      ],
+      "status": "USER_APPROVED_CORE",
+      "approved_content_sha256": "b86063f94443e6601e924104133e91af0fe5b96535242fbb79a55c79b3c79f9c"
+    },
+    {
+      "id": "F22",
+      "group": "04 · Siluet, oran ve bitiriş",
+      "applies_when": "Parçaların genişlik ve yapısına ilişkin bilgi varsa; özellikle yapılı ceket, bol üst veya geniş pantolon kullanılırken.",
+      "source_basis_paraphrase": "Dressing the Man, takım ceketinin dolgunluğu ile pantolonun genişliğini ilişkilendirir. Outfit Formulas doku ve siluet karışımını; Curated Closet kişisel stil profilinde biçimi ve gerçek oturuşu ayrı ele alır.",
+      "styling_instructions": [
+        "Kombine yalnız renk eşleşmesi olarak bakma; omuzdan paçaya kadar hacmin nerede toplandığını oku. Yapılı ve dolgun bir üst ile çok dar bir alt, ya da çok hacimli iki parça farklı bir görünüm üretir. Önce hedefin akışkan, yapılı, dar veya bol bir siluet olup olmadığını belirle.",
+        "Klasik ve bütünlüklü bir düzen isteniyorsa üst ile altın görsel ağırlığını birbirine yaklaştıran varyantı dene. Daha dolgun ceketin altında onu taşıyabilen bir pantolon çizgisi, üst-alt geçişini daha tutarlı yapabilir. Bu, bütün bol üstlerin dar altla yasak olduğu anlamına gelmez.",
+        "Bilerek karşıt hacim kurulan bir görünümde karşıtlığın okunur olmasına dikkat et. Bol üst ile daha sakin alt veya geniş pantolon ile daha düzenli üst, seçilen ürünlere göre işe yarayabilir. İki taraf da çok hareketliyse bel çizgisi, üst boyu veya katmanın açık kullanımı gibi ayrıntıları alternatif olarak değerlendir.",
+        "Son kararı bir bedeni düzeltmek üzerinden açıklama. 'Üst ve altın ağırlığı daha dengeli' veya 'geniş siluet isteğini daha iyi sürdürüyor' gibi giysi odaklı gerekçeler kullan. Kişinin üzerindeki oturuş bilinmiyorsa görsel siluet önerisini gerçek beden uyumu garantisine çevirmeden sun."
+      ],
+      "candidate_comparison": "Aynı yapılı ceketle dar ve daha dolgun iki pantolonu karşılaştır. Klasik akış hedefinde ceketin çizgisini daha iyi sürdüreni; bilinçli karşıt hacim hedefinde istenen karşıtlığı daha açık kuranı tartış.",
+      "editorial_outfit_examples": [
+        "Editoryal örnek: Belirgin yapılı blazer + düz ve yeterli genişlikte pantolon + o siluete eşlik eden sade ayakkabı; parçalar aynı ağırlık dilinde.",
+        "Editoryal alternatif: Geniş pantolon + daha sade ve düzenli üst + hafif dış katman. Hacim altta odaklanır; bu düzen zorunlu beden kuralı değildir."
+      ],
+      "exceptions": "Geniş veya dar kesim otomatik iyi/kötü değildir. Vücut ölçüsü ve giyilmiş görüntü yoksa kişisel oturuş sonucu verilmez.",
+      "editorial_interpretation_boundary": "Klasik ceket-pantolon ilişkisi kaynaktan; farklı günlük siluetlere aktarımı editoryal yorumdur.",
+      "retrieval_tags": [
+        "hacim",
+        "siluet",
+        "geniş pantolon",
+        "yapılı ceket",
+        "oran"
+      ],
+      "statement": "Üst ve altın hacmini birlikte tasarla",
+      "evidence": [
+        {
+          "source_id": "3",
+          "pdf_pages": [
+            49,
+            50
+          ]
+        },
+        {
+          "source_id": "4",
+          "pdf_pages": [
+            38
+          ]
+        },
+        {
+          "source_id": "5",
+          "pdf_pages": [
+            44,
+            45,
+            102,
+            103
+          ]
+        }
+      ],
+      "condition": {
+        "roles_all": [
+          "upper",
+          "lower"
+        ],
+        "features_all": [
+          "volume2"
+        ],
+        "features_any": [],
+        "requires_goal": false,
+        "classic_only": false,
+        "thermal_context": null,
+        "style_any": []
+      },
+      "effect": "styling_guidance",
+      "priority": 78,
+      "keywords": [
+        "hacim",
+        "siluet",
+        "geniş pantolon",
+        "yapılı ceket",
+        "oran",
+        "wide",
+        "relaxed",
+        "volume"
+      ],
+      "status": "USER_APPROVED_CORE",
+      "approved_content_sha256": "2719f9a20ff418652509ebfb8999b6ae340ce52b1c35c4c50642a8a063a66e49"
+    },
+    {
+      "id": "F23",
+      "group": "04 · Siluet, oran ve bitiriş",
+      "applies_when": "Klasik ceketli görünümde boy bilgisi veya güvenilir giyilmiş görüntü varsa; kısa ve uzun dış katmanlar arasında karşılaştırma yapılacaksa.",
+      "source_basis_paraphrase": "Dressing the Man ceket boyunu bütünün oranıyla ilişkilendirir; el ve gövdeye dayanan farklı ölçme yöntemlerinin kişisel oranlara göre değişebileceğini belirtir. Bu kart tarihsel ölçüleri yeni bir sabit santimetre kuralına dönüştürmez.",
+      "styling_instructions": [
+        "Önce ceketin görünümü nasıl çerçevelediğini değerlendir. Daha uzun ceket, altın daha büyük bölümünü örter; daha kısa ceket bel ve üst-alt geçişini daha görünür bırakabilir. Hangi çerçevenin hedeflenen klasik, rahat veya bilinçli kısa siluete hizmet ettiğini açıkça seç.",
+        "İç üstün boyunu ceketle birlikte düşün. Ceket altından görünen katmanın uzunluğu yeni bir yatay çizgi ekleyebilir. Bu çizgi bilinçli katmanlama oluşturuyorsa koru; sade klasik hedefte dikkat dağıtıyorsa daha farklı boydaki bir iç üstü veya dış katmanı karşılaştır.",
+        "Pantolonun bel yüksekliği ve hacmi biliniyorsa ceketle geçişini kontrol et. Aynı ceket, farklı bel ve genişlikte altlarla farklı bir oran verir. Yalnız ceketin ürün adına bakarak bütün kıyafetin kişiyi daha uzun veya kısa göstereceğini kesinleştirme.",
+        "Klasik bağlamdaki örneklerden yararlanırken modern kısa, kutu biçimli veya uzun kesimleri otomatik hata sayma. Kullanıcı bu silueti istiyorsa değerlendirme ölçütü o yönün tutarlı kurulmasıdır. Daha alışılmış klasik oran isteniyorsa o çerçeveye daha yakın varyantı öne al."
+      ],
+      "candidate_comparison": "Aynı alt ve üstle iki ceket boyunu karşılaştır. Daha uzun olan sırf uzun, kısa olan sırf çağdaş olduğu için üstün değildir; hedeflenen çerçeveyi ve iç katmanın görünürlüğünü daha iyi kuran aday daha anlamlıdır.",
+      "editorial_outfit_examples": [
+        "Editoryal örnek: Klasik boy blazer + sakin gömlek + düz pantolon; üst-alt geçişi ceket çerçevesinin içinde kalır.",
+        "Editoryal alternatif: Bilinçli kısa dış katman + daha görünür bel çizgili alt + sade iç üst; farklı bir siluet isteğini karşılar, klasik blazer ölçüsünün kusurlu kopyası değildir."
+      ],
+      "exceptions": "Ürün fotoğrafından kullanıcının kol veya gövde oranı ölçülmez. Tarihsel ceket boyu kuralları bütün dış giyime uygulanmaz.",
+      "editorial_interpretation_boundary": "Oranın kişiye ve bütüne bağlı olması kaynaktan; kısa/uzun çağdaş varyantların karşılaştırılması editoryal geliştirmedir.",
+      "retrieval_tags": [
+        "ceket boyu",
+        "katman boyu",
+        "üst alt geçişi",
+        "çerçeve",
+        "klasik oran"
+      ],
+      "statement": "Ceket boyunu bütün görünümün çerçevesi olarak seç",
+      "evidence": [
+        {
+          "source_id": "3",
+          "pdf_pages": [
+            45,
+            46
+          ]
+        },
+        {
+          "source_id": "5",
+          "pdf_pages": [
+            102,
+            103,
+            104
+          ]
+        }
+      ],
+      "condition": {
+        "roles_all": [
+          "outer"
+        ],
+        "features_all": [
+          "outer_length"
+        ],
+        "features_any": [],
+        "requires_goal": false,
+        "classic_only": false,
+        "thermal_context": null,
+        "style_any": []
+      },
+      "effect": "styling_guidance",
+      "priority": 77,
+      "keywords": [
+        "ceket boyu",
+        "katman boyu",
+        "üst alt geçişi",
+        "çerçeve",
+        "klasik oran",
+        "jacket length"
+      ],
+      "status": "USER_APPROVED_CORE",
+      "approved_content_sha256": "80e10c3ed32b2271e2c8de27d02d34b6c3c1df8c9277320a901edc8f221b8403"
+    },
+    {
+      "id": "F24",
+      "group": "04 · Siluet, oran ve bitiriş",
+      "applies_when": "Kravatlı ve ceketli klasik görünüm istendiğinde; yaka, kravat ve klapa genişliği biliniyorsa.",
+      "source_basis_paraphrase": "Dressing the Man, kravat genişliğini ceket klapasıyla ve kravat düğümünü gömlek yakasının açıklığıyla ilişkilendirir. Kaynak bu bölümü tarihsel klasik giyim ve kişisel oranlar bağlamında anlatır.",
+      "styling_instructions": [
+        "Kravatı yalnız rengi uygun bir aksesuar olarak seçme. Çok ince kravatın geniş klapayla veya çok geniş kravatın dar klapayla yan yana gelmesi belirgin bir ölçek karşıtlığı kurar. Geleneksel bütünlük istendiğinde birbirine yakın görsel ağırlıktaki seçenekleri önce karşılaştır.",
+        "Gömlek yakasının açıklığını da ekle. Dar açıklıkta çok büyük düğüm yığılmış görünebilir; daha açık yakada çok küçük düğüm boşluğu farklı bırakabilir. Düğümün nasıl bağlandığı bilinmiyorsa bunun uygulanabilir bir bitiriş önerisi olduğunu belirt; görüntüde olmayan bir düğümü mevcut sanma.",
+        "Boyun çevresinde desen ve renk de kuvvetliyse oranların etkisini bütün olarak oku. İri desenli geniş kravat, geniş klapalı ceketle daha tutarlı bir ağırlık kurabilir; daha ince ve sakin takımda daha ölçülü bir seçenek gerekebilir. Sadece iki ölçüyü eşitlemek yeterli stil gerekçesi değildir.",
+        "Kullanıcı yaratıcı veya dönemsel karşıtlık istemiyorsa aşırı uçları bir araya getiren varyanta karşı daha yakın ölçekli bir alternatif sun. Böylece öneri katı ölçü dayatmadan hangi görüntüyü hedeflediğini açıklar. Kravat gerekmeyen isteğe bu ayrıntıları ekleme."
+      ],
+      "candidate_comparison": "Aynı gömlek-ceketle iki kravatı karşılaştır. Klasik hedefte klapanın ağırlığıyla daha uyumlu görüneni ve yaka boşluğunda daha düzenli yerleşebilen biçimi tercih etmeyi düşün.",
+      "editorial_outfit_examples": [
+        "Editoryal örnek: Daha geniş klapalı klasik ceket + ona göre daha dolgun kravat + yeterli açıklıkta gömlek yakası.",
+        "Editoryal alternatif: Daha dar ve sakin ceket çizgisi + daha ölçülü kravat. Renkler aynı tutulduğunda ölçek farkının etkisi daha açık karşılaştırılır."
+      ],
+      "exceptions": "Kesin inç veya santimetre ölçüsü dayatılmaz. Yüz ve boyun tipi bilinmiyorsa kişiye özel yaka teşhisi verilmez.",
+      "editorial_interpretation_boundary": "Ölçek ilişkileri kaynakta açık; iki aday arasında adım adım karşılaştırma ve örnek düzenler editoryal uygulamadır.",
+      "retrieval_tags": [
+        "kravat genişliği",
+        "klapa",
+        "yaka açıklığı",
+        "düğüm",
+        "klasik"
+      ],
+      "statement": "Yaka, kravat ve klapayı aynı ölçek dilinde düşün",
+      "evidence": [
+        {
+          "source_id": "3",
+          "pdf_pages": [
+            47,
+            48,
+            51
+          ]
+        },
+        {
+          "source_id": "3",
+          "pdf_pages": [
+            174,
+            175,
+            179
+          ]
+        }
+      ],
+      "condition": {
+        "roles_all": [],
+        "features_all": [
+          "tie_lapel_collar"
+        ],
+        "features_any": [],
+        "requires_goal": false,
+        "classic_only": true,
+        "thermal_context": null,
+        "style_any": []
+      },
+      "effect": "styling_guidance",
+      "priority": 76,
+      "keywords": [
+        "kravat genişliği",
+        "klapa",
+        "yaka açıklığı",
+        "düğüm",
+        "klasik",
+        "tie",
+        "lapel"
+      ],
+      "status": "USER_APPROVED_CORE",
+      "approved_content_sha256": "a0599972484ec12db232d44d9ececefbddedc35696f52958926b937d88e4447b"
+    },
+    {
+      "id": "F25",
+      "group": "04 · Siluet, oran ve bitiriş",
+      "applies_when": "Pantolonun paça genişliği, boyu ve ayakkabı formu biliniyorsa; düz ayakkabı, bot veya daha hacimli ayakkabı karşılaştırılırken.",
+      "source_basis_paraphrase": "Dressing the Man pantolon-caket oranlarını ve dönemler içinde pantolon genişliğiyle ayakkabı biçiminin beraber değişmesini anlatır. Curated Closet gerçek oturuşu ve küçük stil bitirişlerini; Outfit Formulas paça kıvırmayı ele alır. Bot örnekleri aşağıda editoryal uygulamadır.",
+      "styling_instructions": [
+        "Ayakkabıyı pantolonun altında ayrı bir ürün gibi değil, siluetin bitişi gibi değerlendir. Dar ve kısa biten paça ayakkabının daha büyük bölümünü gösterir; daha geniş ve uzun paça ayakkabıyı daha fazla örter. Aynı ayakkabı bu iki durumda farklı ağırlıkta algılanabilir.",
+        "Pantolon çok dolgun ve ayakkabı görsel olarak çok hafifse, ya da çok dar paçanın altında aşırı hacimli bir ayakkabı varsa, hedeflenen karşıtlığın bilinçli olup olmadığını sorgula. Daha klasik bir akış için benzer ağırlıkta bir eşleşmeyi; daha iddialı hedef için belirgin karşıtlığı ayrı adaylar olarak dene.",
+        "Bot kullanırken paçanın botun üstünde nasıl duracağı gerçekten biliniyorsa bunu değerlendirmeye kat. Paçayı içeri sokmak, üstüne bırakmak veya kıvırmak farklı sonuçlar verir; her bot ve paça bu işlemlere aynı biçimde uygun değildir. Bilgi yetersizse iki stil yönünü olasılık olarak sun.",
+        "Bitiriş önerisini gereksiz terzi talebine çevirmeden ifade et. Elde uygun başka boy veya genişlikte alt varsa onu karşılaştır; kıvırma uygulanabiliyorsa seçenek olarak ekle. Görsel bütünlük hedefini kullanıcının hareket ve kullanım isteğiyle birlikte düşün."
+      ],
+      "candidate_comparison": "Aynı geniş paçalı pantolonu çok ince ayakkabıyla ve daha belirgin formdaki bir ayakkabıyla karşılaştır. Hangi adayın hedeflenen akışı daha iyi sürdürdüğünü açıkla; her geniş pantolona kalın taban gerektiği sonucunu çıkarma.",
+      "editorial_outfit_examples": [
+        "Editoryal örnek: Düz ve biraz geniş pantolon + görünür ağırlığı olan sade loafer; alt siluet daha dengeli okunabilir.",
+        "Editoryal alternatif: Daha kısa bitişli dar paça + sade bilek botu. Paçanın botla gerçek birleşimi bilinmeden kesin katlama biçimi verilmez."
+      ],
+      "exceptions": "Fotoğraftan kişiye ait paça düşüşü veya gerçek ayakkabı rahatlığı ölçülmez. Bu kart bütün botları aynı formda kabul etmez.",
+      "editorial_interpretation_boundary": "Oran ilişkisi kaynaklardan esinlenir; bot-paça uygulamaları ve göreli ağırlık karşılaştırması açıkça editoryal stil yorumudur.",
+      "retrieval_tags": [
+        "paça",
+        "bot",
+        "ayakkabı hacmi",
+        "pantolon boyu",
+        "siluet bitişi"
+      ],
+      "statement": "Paça ile ayakkabının görünür ağırlığını birlikte oku",
+      "evidence": [
+        {
+          "source_id": "3",
+          "pdf_pages": [
+            49,
+            50,
+            203
+          ]
+        },
+        {
+          "source_id": "4",
+          "pdf_pages": [
+            38
+          ]
+        },
+        {
+          "source_id": "5",
+          "pdf_pages": [
+            84,
+            102,
+            104
+          ]
+        }
+      ],
+      "condition": {
+        "roles_all": [],
+        "features_all": [
+          "hem_shoe"
+        ],
+        "features_any": [],
+        "requires_goal": false,
+        "classic_only": false,
+        "thermal_context": null,
+        "style_any": []
+      },
+      "effect": "styling_guidance",
+      "priority": 75,
+      "keywords": [
+        "paça",
+        "bot",
+        "ayakkabı hacmi",
+        "pantolon boyu",
+        "siluet bitişi",
+        "hem",
+        "boots"
+      ],
+      "status": "USER_APPROVED_CORE",
+      "approved_content_sha256": "4fedabe11c1d6813a7bd020a55859e58753821487f94f5e7559853dae1e267b2"
+    },
+    {
+      "id": "F26",
+      "group": "04 · Siluet, oran ve bitiriş",
+      "applies_when": "Seçilen parçalar doğru yönde olduğu hâlde görünümün bel, bilek veya katman geçişleri daha belirgin kurulmak istendiğinde.",
+      "source_basis_paraphrase": "Outfit Formulas üstü önden içeri alma, bağlama, kol ve paça kıvırma gibi bitirişleri sayar. Curated Closet bu küçük stil denemelerini kişisel repertuvar geliştirmenin yollarından biri olarak anlatır.",
+      "styling_instructions": [
+        "Önce görünümde neyi belirginleştirmek istediğini seç: bel çizgisi mi, ayakkabı mı, iç katman mı? Son dokunuşu belirli bir görsel amaç için kullan. Her kombinde otomatik kol kıvırmak veya üstü içeri almak, kişisel stil yerine tek tip bir bitiriş üretir.",
+        "Uzun ve bol üst alt parçanın biçimini tamamen gizliyorsa, kumaş ve kesim elveriyorsa önden veya tamamen içeri alma seçeneğini dene. Daha akışkan ve örtülü bir siluet istendiğinde üstü dışarıda bırakmak daha doğru olabilir. Belin görünür olması herkes için zorunlu bir estetik amaç değildir.",
+        "Kol kıvırmayı iç katmanı, saati veya bilek çevresindeki boşluğu görünür kılmak için değerlendirebilirsin. Paça kıvırma ise ayakkabının daha fazla görünmesine ve alt çizginin değişmesine yol açar. Bu işlemler görünümün resmiyetini ve ağırlığını da değiştirebilir.",
+        "Aynı ürün setiyle önce bitirişsiz, sonra tek bir dokunuşlu iki görünümü düşün. İkincisi gerçekten istenen çizgiyi güçlendiriyorsa öner. Yeni bir kemer, düğüm, kıvırma ve takıyı aynı anda eklemek yerine bir değişikliğin etkisini okunur bırak."
+      ],
+      "candidate_comparison": "Geniş üst ve düzgün pantolonlu bir tabanda, önden içeri alma altın çizgisini gösterebilir; uzun akışkan siluet hedefinde aynı işlem gereksiz bir kesinti yaratabilir. Hedefe göre karşılaştır.",
+      "editorial_outfit_examples": [
+        "Editoryal örnek: Düz gömlek + jean + loafer; uygun gömlekte tek bir kol kıvırma ve saat görünürlüğü daha rahat bir bitiriş sağlar.",
+        "Editoryal alternatif: Uzun sade üst + geniş pantolon; akışkan görünüm isteğinde üstü dışarıda bırakıp ekstra bel vurgusu eklememe."
+      ],
+      "exceptions": "Ürün yapısı bu işlemlere uygun olmalı. Önerilen işlem fotoğrafta yapılmış, giysiye uygulanmış veya garantiyle iyi duracak gibi anlatılmaz.",
+      "editorial_interpretation_boundary": "Bitiriş türleri kaynaklarda açık; hangi görsel amaç için ne zaman kullanılacağı bu kartın editoryal stil yorumudur.",
+      "retrieval_tags": [
+        "içeri alma",
+        "kol kıvırma",
+        "paça kıvırma",
+        "bel çizgisi",
+        "son dokunuş"
+      ],
+      "statement": "İçeri alma, kol ve paça kıvırmayı görünümün son düzenlemesi olarak kullan",
+      "evidence": [
+        {
+          "source_id": "4",
+          "pdf_pages": [
+            38
+          ]
+        },
+        {
+          "source_id": "5",
+          "pdf_pages": [
+            82,
+            83,
+            84
+          ]
+        }
+      ],
+      "condition": {
+        "roles_all": [
+          "upper",
+          "lower"
+        ],
+        "features_all": [],
+        "features_any": [],
+        "requires_goal": false,
+        "classic_only": false,
+        "thermal_context": null,
+        "style_any": []
+      },
+      "effect": "styling_guidance",
+      "priority": 74,
+      "keywords": [
+        "içeri alma",
+        "kol kıvırma",
+        "paça kıvırma",
+        "bel çizgisi",
+        "son dokunuş",
+        "tuck",
+        "cuff"
+      ],
+      "status": "USER_APPROVED_CORE",
+      "approved_content_sha256": "b5f238f701b97f06f5e4ab34c584c15c9919b0e0f71f4169b9bfe3a8f3ba5659"
+    },
+    {
+      "id": "F27",
+      "group": "04 · Siluet, oran ve bitiriş",
+      "applies_when": "Gömlek, örgü, tişört ve ceket katmanları birlikte kullanılacaksa; açık yaka veya yakasız üstler arasında karar verilirken.",
+      "source_basis_paraphrase": "Dressing the Man'in business casual bölümünde açık gömlek yakasının ve örgü yakasının ceket altında nasıl durduğu; içte koyu tişörtün açık yaka boşluğuna katkısı tartışılır. Sade tabanı katmanlarla yönlendirme fikri Wear It Well'de de bulunur.",
+      "styling_instructions": [
+        "Ceketli bir görünümde yalnız iç üstün rengini değil, boyun çevresinde bıraktığı biçimi değerlendir. Gömlek yakası, polo benzeri örgü yaka ve yakasız düz üst, ceketin açıklığını farklı doldurur. Her seçeneğin aynı derecede düzenli görünmesini bekleme.",
+        "Gömlek açık kullanılacaksa yakanın ceket içinde kaybolup kaybolmadığına bak. İstenen rahatlıkla birlikte boyun çevresinin okunur kalması hedefleniyorsa daha belirgin durabilen bir yaka veya uygun bir iç üst seçeneğini karşılaştır. Katılığı artırmak her durumda çözüm değildir.",
+        "İçte görünen tişört veya örgü rengini ayrı küçük bir yüzey olarak düşün. Bu alan, gömlek ve ceket arasında renk bağı kurabilir ya da çok güçlü kontrastla yeni bir odak yaratabilir. Hangi etkinin istendiğini seç; iç katmanı rastlantısal bir boşluk doldurucu gibi ekleme.",
+        "Birden fazla katmanda yakaların, etek uçlarının ve kalınlıkların toplamını kontrol et. Sade smart casual hedefte daha temiz geçiş veren kombinasyonu; daha katmanlı ve rahat hedefte görünür iç yüzeyleri bilinçli kullanan kombinasyonu karşılaştır."
+      ],
+      "candidate_comparison": "Aynı blazer altında yakası karışan bir üstle, açıklığı daha sakin dolduran düz üst veya uygun gömleği karşılaştır. Seçimi yakanın adıyla değil, bütünün boyun çerçevesiyle gerekçelendir.",
+      "editorial_outfit_examples": [
+        "Editoryal örnek: Lacivert blazer + açık yakalı sade gömlek + boyun açıklığında kontrollü görünen koyu iç üst; daha katmanlı bir business casual yorumu.",
+        "Editoryal alternatif: Aynı blazer + sade yakasız örgü üst; daha az çizgi ve daha sakin bir boyun çevresi."
+      ],
+      "exceptions": "Kaynak klasik erkek giyimi bağlamındadır. Yakanın gerçek duruşu veya katmanların kalınlığı bilinmiyorsa kesin oturuş iddiası verilmez.",
+      "editorial_interpretation_boundary": "Yaka çerçevesi konusu kaynaktan; örnek paletler ve iki farklı sadelik yönü editoryal uygulamadır.",
+      "retrieval_tags": [
+        "katman",
+        "yaka",
+        "iç üst",
+        "blazer",
+        "boyun çerçevesi"
+      ],
+      "statement": "Katmanlarda boyun çerçevesi ve görünen iç yüzeyi düzenle",
+      "evidence": [
+        {
+          "source_id": "3",
+          "pdf_pages": [
+            282
+          ]
+        },
+        {
+          "source_id": "1",
+          "pdf_pages": [
+            32,
+            37,
+            38
+          ]
+        }
+      ],
+      "condition": {
+        "roles_all": [
+          "upper",
+          "outer"
+        ],
+        "features_all": [
+          "collar"
+        ],
+        "features_any": [],
+        "requires_goal": false,
+        "classic_only": false,
+        "thermal_context": null,
+        "style_any": []
+      },
+      "effect": "styling_guidance",
+      "priority": 73,
+      "keywords": [
+        "katman",
+        "yaka",
+        "iç üst",
+        "blazer",
+        "boyun çerçevesi",
+        "collar",
+        "layers"
+      ],
+      "status": "USER_APPROVED_CORE",
+      "approved_content_sha256": "dc69a8dd677d8ae58771be711d3c267557a4be2d19ce0306f3202d3311206e93"
+    },
+    {
+      "id": "F28",
+      "group": "05 · Doku, yüzey ve kullanım bağlamı",
+      "applies_when": "Tüvit, flanel, belirgin örgü veya benzer yüzeyi bilinen parçalarla klasik etkili görünüm kurulurken.",
+      "source_basis_paraphrase": "Dressing the Man yünlü kravatın flanel ve spor ceketlerle doku ilişkisini; gri flanel pantolonun farklı spor ceketlere eşlik edebilmesini anlatır. Color renk, yüzey ve biçimin birlikte değerlendirilmesini vurgular.",
+      "styling_instructions": [
+        "Önce görünümde baskın dokuyu belirle. Belirgin örgü veya tüvit benzeri yüzey, düz renk olsa bile görsel hareket taşır. Böyle bir parça kullanıldığında ikinci ilgi unsurunun mutlaka yeni bir desen olması gerekmez; aynı renk ailesindeki farklı bir yüzey de yeterli olabilir.",
+        "Daha bütünlüklü klasik bir sonuç için yüzeyleri akraba bir ağırlıkta dene. Dokulu ceket ile flanel görünümlü alt, yünlü kravat ile daha dolgun kumaşlar gibi ilişkiler kaynağın örneklediği yönlerdir. Kumaşın gerçekten ne olduğu bilinmiyorsa yüzey gözlemini lif iddiasına dönüştürme.",
+        "Renkleri ilk karşılaştırmada sakin tutmak dokunun etkisini okumayı kolaylaştırır. Gri, lacivert, krem veya kahverengi gibi bir palette aynı parçaları farklı yüzeylerle dene. Çok renk, çok desen ve çok dokuyu aynı anda değiştirmek hangi ilişkinin işe yaradığını belirsizleştirebilir.",
+        "Daha çağdaş bir karşıtlık istendiğinde dokulu parçayı daha düz yüzeyle de birleştirebilirsin. Burada karşıtlığın bilinçli olup olmadığını ve kesimlerin birbirini destekleyip desteklemediğini kontrol et. Akraba doku yaklaşımını her karşıt yüzeyi yasaklayan bir kurala çevirme."
+      ],
+      "candidate_comparison": "Dokulu spor ceket yanında daha dolgun gri altla çok ince, çok parlak bir altı karşılaştır. Klasik ve yumuşak bir hedefte ilk varyant daha tutarlı olabilir; keskin yüzey karşıtlığı hedefinde ikinci varyant ayrıca değerlendirilebilir.",
+      "editorial_outfit_examples": [
+        "Editoryal örnek: Kahverengi dokulu spor ceket + gri flanel pantolon + sade gömlek; yüzeyler benzer bir klasik ağırlık taşır.",
+        "Editoryal alternatif: Düz gömlek + lacivert dokulu kravat + daha dolgun görünümlü ceket; desen eklemeden yüzey çeşitliliği sağlar."
+      ],
+      "exceptions": "Matlık, doku ve kalınlık aynı özellik değildir. Tüvit ya da flanel adı bütün hava koşullarına uygunluk garantisi vermez.",
+      "editorial_interpretation_boundary": "Klasik doku birliktelikleri kaynaktan; sade renkli karşılaştırma ve çağdaş karşıtlık seçeneği editoryal yorumdur.",
+      "retrieval_tags": [
+        "doku",
+        "flanel",
+        "tüvit",
+        "örgü",
+        "yünlü kravat",
+        "yüzey"
+      ],
+      "statement": "Dokulu klasik parçalara akraba yüzeylerle eşlik et",
+      "evidence": [
+        {
+          "source_id": "3",
+          "pdf_pages": [
+            122,
+            123,
+            168
+          ]
+        },
+        {
+          "source_id": "2",
+          "pdf_pages": [
+            30,
+            33,
+            34,
+            35,
+            36
+          ]
+        }
+      ],
+      "condition": {
+        "roles_all": [],
+        "features_all": [
+          "texture"
+        ],
+        "features_any": [],
+        "requires_goal": false,
+        "classic_only": false,
+        "thermal_context": null,
+        "style_any": []
+      },
+      "effect": "styling_guidance",
+      "priority": 72,
+      "keywords": [
+        "doku",
+        "flanel",
+        "tüvit",
+        "örgü",
+        "yünlü kravat",
+        "yüzey",
+        "texture",
+        "tweed",
+        "flannel"
+      ],
+      "status": "USER_APPROVED_CORE",
+      "approved_content_sha256": "c236576ee814b0956f491d5240b5d434a020ec86af3e171fbd81c1c5c7136f0b"
+    },
+    {
+      "id": "F29",
+      "group": "05 · Doku, yüzey ve kullanım bağlamı",
+      "applies_when": "Aynı renkteki farklı yüzeyler arasında karar verilirken veya akşam, sakin, gösterişli gibi bir etki istendiğinde.",
+      "source_basis_paraphrase": "Color, siyah dahil aynı renk ailesini mat ve parlak bitişlerle ayrı görsel etkiler içinde ele alır. Dressing the Man gömlek resmiyetinde yüzeyin rolünü tartışır. Outfit Formulas derlemesi daha şık ve kutlamaya dönük görünümde ışıltıyı seçenek olarak sunar.",
+      "styling_instructions": [
+        "Parlak yüzeyi yeni bir dikkat alanı olarak değerlendir. Siyah mat bir üst ile siyah parlak bir üst renk bakımından yakın olsa da görünümde aynı görevi yapmayabilir. Önce görünümün ışığı nerede toplamasını istediğini belirle: üst, ayakkabı, takı veya küçük bir aksesuar.",
+        "Daha sakin hedefte büyük yüzeyleri mat veya daha az yansıtıcı seçeneklerle karşılaştır. Küçük bir metal ayrıntı görünümü bitirmek için yeterli olabilir. Parlaklığı azaltmak, bütün dokuyu ve ayrıntıyı yok etmek anlamına gelmez; kesim ve yüzey çeşitliliğiyle ilgiyi koru.",
+        "Akşam veya daha gösterişli bir hedefte parlak parçayı odak olarak dene. Yanındaki büyük yüzeylerden birini daha sakin tutan aday, bu vurguyu daha okunur bırakabilir. Kullanıcı açıkça yoğun ışıltı istiyorsa birden fazla parlak parçayı da değerlendir; tek parlaklık kotası koyma.",
+        "Parlaklıkla resmiyeti birbirine karıştırma. Malzeme, kesim, renk ve etkinlik birlikte karar verir. Parlak spor ayakkabı veya metalik çanta, klasik bir resmî ayakkabının yerini yalnız ışıldadığı için tutmaz; görünümün bütün dilini kontrol et."
+      ],
+      "candidate_comparison": "Aynı sade paletin mat ve parlak üstlü varyantlarını karşılaştır. Sakin iş görünümünde matı, belirgin akşam vurgusunda parlak olanı düşün; kullanım bağlamını yüzey özelliğinin yanında tut.",
+      "editorial_outfit_examples": [
+        "Editoryal örnek: Mat koyu alt + yüzeyi hafif parlak sade üst + küçük takı; ilgi üst yüzeyde toplanır.",
+        "Editoryal alternatif: Aynı renklerde mat üst ve alt + daha belirgin metal aksesuar. Vurgu büyük giysiden küçük ayrıntıya taşınır."
+      ],
+      "exceptions": "Parlak görünümden ipek, gerçek deri, kalite veya fiyat sonucu çıkarılmaz. Bütün akşam davetleri ışıltı gerektirmez.",
+      "editorial_interpretation_boundary": "Yüzey farkı kaynaklara dayanır; vurgu dağıtımı ve mat/parlak aday karşılaştırması editoryal stil uygulamasıdır.",
+      "retrieval_tags": [
+        "mat",
+        "parlak",
+        "ışıltı",
+        "akşam",
+        "yüzey vurgusu"
+      ],
+      "statement": "Mat ve parlak yüzeylerle vurgu düzeyini ayarla",
+      "evidence": [
+        {
+          "source_id": "2",
+          "pdf_pages": [
+            160
+          ]
+        },
+        {
+          "source_id": "3",
+          "pdf_pages": [
+            150
+          ]
+        },
+        {
+          "source_id": "4",
+          "pdf_pages": [
+            29,
+            30,
+            31
+          ]
+        }
+      ],
+      "condition": {
+        "roles_all": [],
+        "features_all": [
+          "finish"
+        ],
+        "features_any": [],
+        "requires_goal": false,
+        "classic_only": false,
+        "thermal_context": null,
+        "style_any": []
+      },
+      "effect": "styling_guidance",
+      "priority": 71,
+      "keywords": [
+        "mat",
+        "parlak",
+        "ışıltı",
+        "akşam",
+        "yüzey vurgusu",
+        "matte",
+        "lustrous"
+      ],
+      "status": "USER_APPROVED_CORE",
+      "approved_content_sha256": "813ef08ef36e1aabbbff1ac561cece877bb505b253156b4614c02fb8477f5ac6"
+    },
+    {
+      "id": "F30",
+      "group": "05 · Doku, yüzey ve kullanım bağlamı",
+      "applies_when": "Sıcak hava bilgisi varsa ve kullanıcı görünümün sade kalmasına rağmen tamamlanmış görünmesini istiyorsa.",
+      "source_basis_paraphrase": "Outfit Formulas derlemesi sıcak havada renkli kolye, belirgin küpe, desenli veya renkli ayakkabıyla ilgi eklemeyi anlatır. Hafif kimono bir seçenek olarak geçer; her kombine zorunlu üçüncü katman getirilmez.",
+      "styling_instructions": [
+        "Önce alt ve üstü kendi başına okunur bir taban olarak kur. Sıcak havada görünüm yalnız iki ana giysi içerdiği için eksik sayılmaz. Renk ilişkisi, üstün kesimi, altın çizgisi ve ayakkabının karakteri birlikte yeterli stil yönünü oluşturabilir.",
+        "İlgi eksikse çözümü hemen ceket veya hırkada arama. Renkli ayakkabı, küçük bir desen, belirgin ama kullanım açısından uygun bir takı veya çanta, daha az giysi katmanıyla aynı görsel görevi üstlenebilir. Bunların her birini birlikte eklemek de zorunlu değildir.",
+        "Sade taban üzerinde bir tamamlayıcının öne çıktığı ve iki küçük tamamlayıcının ilişki kurduğu varyantları karşılaştır. Saat ve kemer veya kolye ve küçük küpe gibi düzenlerde her unsurun görünümde ayrı bir yeri olabilir. Aksesuar sayısını otomatik başarı ölçüsüne dönüştürme.",
+        "Hafif dış katman yalnız ortam, güneşten örtünme tercihi, serin iç mekân veya stil isteği gerektiriyorsa seçenek olsun. Ürünün gerçekten hafif olduğu bilinmiyorsa sırf adı kimono veya gömlek diye serin tutacağını söyleme. Görünüm hedefini gerçek kullanım koşuluyla birlikte değerlendir."
+      ],
+      "candidate_comparison": "Aynı tabana kalın ceket eklenmiş varyantla, ayakkabı veya aksesuarla biten varyantı karşılaştır. Sıcak hava ve ceketsiz kullanım isteğinde ikinci adayı daha anlamlı bir tamamlanma yolu olarak düşün.",
+      "editorial_outfit_examples": [
+        "Editoryal örnek: Düz açık üst + lacivert alt + renkli ayakkabı + sade saat. İlgi ekstra giysi katmanı olmadan oluşur.",
+        "Editoryal alternatif: Sade üst ve alt + belirgin kolye + daha sakin ayakkabı. Aynı tabanın odağı ayakkabıdan takıya taşınır."
+      ],
+      "exceptions": "Az katman otomatik termal güvenlik veya terletmeme garantisi değildir. Kullanıcının örtünme ve ortam tercihleri korunur.",
+      "editorial_interpretation_boundary": "Sıcak havada görsel ilgi yolları kaynakta açık; belirli aksesuar çiftleri ve karşılaştırma örnekleri editoryal geliştirmedir.",
+      "retrieval_tags": [
+        "sıcak hava",
+        "yaz",
+        "katmansız",
+        "aksesuar",
+        "renkli ayakkabı"
+      ],
+      "statement": "Sıcakta kombini ekstra kalın katman yerine renk ve tamamlayıcılarla bitir",
+      "evidence": [
+        {
+          "source_id": "4",
+          "pdf_pages": [
+            23,
+            24,
+            25
+          ]
+        },
+        {
+          "source_id": "5",
+          "pdf_pages": [
+            82,
+            83
+          ]
+        }
+      ],
+      "condition": {
+        "roles_all": [],
+        "features_all": [],
+        "features_any": [],
+        "requires_goal": false,
+        "classic_only": false,
+        "thermal_context": "hot",
+        "style_any": []
+      },
+      "effect": "styling_guidance",
+      "priority": 105,
+      "keywords": [
+        "sıcak hava",
+        "yaz",
+        "katmansız",
+        "aksesuar",
+        "renkli ayakkabı",
+        "summer",
+        "hot"
+      ],
+      "status": "USER_APPROVED_CORE",
+      "approved_content_sha256": "be772bac77cd67624642aa04b551d98944e79e1782ddd2c400280b0638e86493"
+    },
+    {
+      "id": "F31",
+      "group": "05 · Doku, yüzey ve kullanım bağlamı",
+      "applies_when": "Kullanıcı elbiseli veya tek parça odaklı bir görünüm istediğinde; gündelik ve daha şık varyantlar karşılaştırılacaksa.",
+      "source_basis_paraphrase": "Wear It Well elbiseyi taban örneklerinden biri sayar. Outfit Formulas'ın daha şık hâle getirme bölümünde küçük siyah elbise ve tamamlayıcılar; Curated Closet'te aynı tabanı aksesuarlarla farklı biçimlerde kurma denemeleri bulunur.",
+      "styling_instructions": [
+        "Önce tek parçanın kendi çizgisini ve ne kadar dikkat istediğini değerlendir. Sade koyu elbise, belirgin baskılı elbise ve hacimli tek parça aynı tamamlayıcıları istemez. Parça zaten güçlü desen veya biçim taşıyorsa ilk adayda ayakkabı ve takıyı daha sakin tutarak onun etkisini oku.",
+        "Gündelik yönde ayakkabıyı ve çantayı kullanım ihtiyacına yaklaştır. Uygun düz ayakkabı, daha sade çanta veya hafif dış katman aynı tabanı daha rahat bir yöne taşıyabilir. Ayakkabının düz olması görünümü otomatik özensiz yapmaz; form ve yüzey bütünün içinde değerlendirilir.",
+        "Daha şık yönde ayakkabı çizgisini, çanta ölçeğini ve takının görünürlüğünü birlikte değiştir. Her üçüne de maksimum parlaklık vermek yerine görünümün nerede odaklanacağını seç. Tek parça sade ise aksesuar daha belirgin rol alabilir; parça gösterişliyse aksesuarın daha sakin kalması geçerli bir seçenektir.",
+        "Hava gerektiriyorsa dış katmanı tek parçanın boyu ve hacmiyle birlikte düşün. Kısa katman ile uzun katman farklı çerçeveler kurar. Kullanım ortamı bilinmeden gece görünümüne veya belirli topuk yüksekliğine otomatik geçme; aynı tabanın birkaç uygun yönü olabilir."
+      ],
+      "candidate_comparison": "Aynı sade elbiseyi düz ayakkabı-gündelik çanta ve daha belirgin ayakkabı-küçük çanta varyantlarında karşılaştır. Seçimi yalnız elbisenin renginden değil, tamamlayıcıların hedef etkinliğe katkısından yap.",
+      "editorial_outfit_examples": [
+        "Editoryal örnek: Sade koyu elbise + düz deri ayakkabı + gündelik işlevli çanta + küçük saat; daha sakin şehir görünümü.",
+        "Editoryal alternatif: Aynı elbise + daha belirgin ayakkabı + küçük çanta + tek bölgede öne çıkan takı. Daha şık bir yön; mutlaka topuk gerektirmez."
+      ],
+      "exceptions": "Her davet elbise veya topuklu ayakkabı gerektirmez. Elbisenin boyu, kesimi ve kullanıcının örtünme tercihi tamamlayıcı seçimini etkiler.",
+      "editorial_interpretation_boundary": "Tek parçalı taban ve tamamlayıcıyla dönüşüm kaynaklarda; verilen iki görünüm editoryal uygulamadır, eksik kaynak çizelgesi tamamlanmış gibi sunulmaz.",
+      "retrieval_tags": [
+        "elbise",
+        "tek parça",
+        "gündüz akşam",
+        "aksesuarla dönüştürme",
+        "düz ayakkabı"
+      ],
+      "statement": "Elbise veya tek parçalı tabanı ayakkabı ve aksesuarla farklı ortamlara taşı",
+      "evidence": [
+        {
+          "source_id": "1",
+          "pdf_pages": [
+            37,
+            39
+          ]
+        },
+        {
+          "source_id": "4",
+          "pdf_pages": [
+            31,
+            32,
+            33,
+            34
+          ]
+        },
+        {
+          "source_id": "5",
+          "pdf_pages": [
+            82,
+            83,
+            84
+          ]
+        }
+      ],
+      "condition": {
+        "roles_all": [],
+        "features_all": [
+          "dress"
+        ],
+        "features_any": [],
+        "requires_goal": false,
+        "classic_only": false,
+        "thermal_context": null,
+        "style_any": []
+      },
+      "effect": "styling_guidance",
+      "priority": 69,
+      "keywords": [
+        "elbise",
+        "tek parça",
+        "gündüz akşam",
+        "aksesuarla dönüştürme",
+        "düz ayakkabı",
+        "dress"
+      ],
+      "status": "USER_APPROVED_CORE",
+      "approved_content_sha256": "8451647397f2c00480c1f6e6a7ab55ae9270781e7ce95610712e4d15ecd374f9"
+    },
+    {
+      "id": "F32",
+      "group": "05 · Doku, yüzey ve kullanım bağlamı",
+      "applies_when": "Klasik iş giyimi ile daha rahat ceketli görünüm arasında gömlek seçilecekse; ilgili ayrıntılar biliniyorsa.",
+      "source_basis_paraphrase": "Dressing the Man gömleğin resmiyetini yaka yapısı, manşet, kumaş yüzeyi ve desenle birlikte anlatır. Daha sert/düzenli yakalar ve daha yumuşak yakalar arasında tarihsel ayrımlar yapar; bu ayrımlar yalnız renk adından ibaret değildir.",
+      "styling_instructions": [
+        "Gömlekleri yalnız beyaz, mavi veya desenli diye sıralama. Aynı beyaz renkte yumuşak yakalı gündelik bir gömlekle daha yapılı ve parlak yüzeyli bir gömlek farklı mesaj verebilir. Önce istenen iş ortamına ve ceketin karakterine hangi ayrıntıların yakın olduğunu belirle.",
+        "Daha resmî klasik hedefte gömleğin yakası, ceketle ilişkisi ve varsa kravat düzeni bir bütün olmalı. Daha rahat spor ceketli hedefte yumuşak yaka ve sakin doku daha doğal bir yön verebilir. Kaynaktaki tarihsel ayrımları bugünün bütün ofislerine değişmez yasak olarak taşıma.",
+        "Desenin büyüklüğünü ve zeminin açıklığını da ekle. Çok küçük ve sakin desen, büyük ve yüksek kontrastlı baskıyla aynı etkiyi vermez. Gömlek görünümün odak noktası olacaksa diğer parçaları ona alan açacak biçimde seç; destekleyici olacaksa daha geri planda kalan bir seçenek düşün.",
+        "Bir ayrıntı bilinmiyorsa kararı bildiklerinle daralt. Yaka tipi bilinen, yüzeyi sakin bir gömlek daha açıklanabilir aday olabilir; bilinmeyen manşeti veya dokumayı hayal ederek resmiyet gerekçesi kurma. Son kararı ceketin, altın ve ayakkabının toplamıyla kontrol et."
+      ],
+      "candidate_comparison": "Aynı renkte iki gömlekten, iş hedefinde yapısı ve cekete eşliği daha uygun olanı; rahat hedefte daha yumuşak çerçeve kuranı düşün. 'Beyaz olduğu için en resmî' gibi tek özellikli açıklamadan kaçın.",
+      "editorial_outfit_examples": [
+        "Editoryal örnek: Düzenli yakalı sade gömlek + klasik ceket + düzgün pantolon; ayrıntılar aynı kullanım yönünü destekler.",
+        "Editoryal alternatif: Daha yumuşak yakalı gömlek + dokulu spor ceket + daha rahat alt; bütünlük yalnız gömlek renginden gelmez."
+      ],
+      "exceptions": "Kaynak klasik erkek giyimidir. Sert yaka veya çift manşet her işyeri için zorunlu değildir; konfor sonucu ayrıca bilinmelidir.",
+      "editorial_interpretation_boundary": "Değerlendirilecek ayrıntılar kaynaktan; güncel ortam seçimi ve örnek kombinler editoryal yorumdur.",
+      "retrieval_tags": [
+        "gömlek resmiyeti",
+        "yaka",
+        "manşet",
+        "yüzey",
+        "iş giyimi"
+      ],
+      "statement": "Gömleğin resmiyetini renk dışında yaka, manşet, desen ve yüzeyle değerlendir",
+      "evidence": [
+        {
+          "source_id": "3",
+          "pdf_pages": [
+            150,
+            152,
+            282
+          ]
+        },
+        {
+          "source_id": "5",
+          "pdf_pages": [
+            69,
+            70
+          ]
+        }
+      ],
+      "condition": {
+        "roles_all": [],
+        "features_all": [
+          "shirt",
+          "collar"
+        ],
+        "features_any": [],
+        "requires_goal": false,
+        "classic_only": false,
+        "thermal_context": null,
+        "style_any": []
+      },
+      "effect": "styling_guidance",
+      "priority": 68,
+      "keywords": [
+        "gömlek resmiyeti",
+        "yaka",
+        "manşet",
+        "yüzey",
+        "iş giyimi",
+        "shirt collar"
+      ],
+      "status": "USER_APPROVED_CORE",
+      "approved_content_sha256": "a31cb394e607776e40ea7810e3c02fa88aea07fac6e3be483aeb0590e6262f82"
+    },
+    {
+      "id": "F33",
+      "group": "05 · Doku, yüzey ve kullanım bağlamı",
+      "applies_when": "Takımın ceketi jean, chino veya başka ayrı altla kullanılmak istendiğinde; takım üyeliği ve ceket ayrıntıları biliniyorsa.",
+      "source_basis_paraphrase": "Dressing the Man, bazı takım ceketlerinin parlaklık, kumaş ve düğme yapısı nedeniyle ayrı kullanımda resmî kimliğini koruduğunu; pamuk, belirgin dokular, bazı kareler veya yama cepler gibi ayrıntılarla farklı sonuçlar oluşabileceğini tartışır.",
+      "styling_instructions": [
+        "Önce ceketin tek başına nasıl okunduğunu değerlendir. Çok düzgün, parlak ve belirgin takım karakterli bir parça, çok gündelik bir altın yanında ayrılmış takım hissi verebilir. Ayrı kullanım için daha dokulu, daha spor ayrıntılı veya zaten spor ceket olarak tasarlanmış bir seçenek varsa onu karşılaştır.",
+        "Ceketin ayrıntılarını tek tek topla ama hiçbirini tek başına izin belgesi sayma. Yama cep, daha rahat yüzey veya belirgin doku ayrı kullanımı destekleyebilir; bütünün kesimi ve renk ilişkisi yine önemlidir. Her yama cepli ceket her jeanle otomatik eşleşmez.",
+        "Alt parçayla açık bir ilişki kur. Bilinçli renk veya doku farkı, iki ayrı parçanın beraber seçildiğini daha iyi gösterebilir. Çok benzer renkli fakat farklı takım kumaşlı altı, gerçekten tonal bir düzen mi yoksa rastlantısal bir yakınlık mı oluşturduğuna göre değerlendir.",
+        "Ceketi ayrı kullanmak istenen stile hizmet etmiyorsa zorlamadan başka katman dene. Aynı tabanı daha uygun blazer, hırka veya ceketsiz ayakkabı-aksesuar düzeniyle tamamlamak daha anlamlı olabilir. Ceket eklendi diye her görünüm otomatik yükselmez."
+      ],
+      "candidate_comparison": "Jean tabanında parlak takım ceketiyle daha spor ayrıntılı blazerı karşılaştır. Rahat şehir şıklığında ikinci aday daha tutarlı olabilir; özel yaratıcı karşıtlık isteğinde ilk aday ayrıca yorumlanabilir.",
+      "editorial_outfit_examples": [
+        "Editoryal örnek: Ayrı kullanım için uygun dokulu lacivert ceket + açık gömlek + gri pantolon; takım taklidi yapmadan bütünlük kurar.",
+        "Editoryal alternatif: Çok resmî takım ceketi yerine daha yumuşak dış katman + aynı jean ve üst. Altı değiştirmeden katman dilini düzelten bir seçenek."
+      ],
+      "exceptions": "Her takım ceketi ayrı kullanılamaz ya da hepsi kullanılabilir şeklinde mutlak kural yoktur. Ayrıntılar bilinmiyorsa ihtiyatlı karşılaştırma yapılır.",
+      "editorial_interpretation_boundary": "Ayrı kullanımın koşullu olması kaynakta; jeanli ve farklı katmanlı örnekler editoryal stil uygulamasıdır.",
+      "retrieval_tags": [
+        "takım ceketi",
+        "ayrı kullanım",
+        "spor ceket",
+        "blazer",
+        "doku farkı"
+      ],
+      "statement": "Takım ceketini ayrı kullanmadan önce parçanın dilini incele",
+      "evidence": [
+        {
+          "source_id": "3",
+          "pdf_pages": [
+            283
+          ]
+        },
+        {
+          "source_id": "3",
+          "pdf_pages": [
+            122,
+            123,
+            124
+          ]
+        }
+      ],
+      "condition": {
+        "roles_all": [
+          "outer",
+          "lower"
+        ],
+        "features_all": [
+          "blazer"
+        ],
+        "features_any": [],
+        "requires_goal": false,
+        "classic_only": false,
+        "thermal_context": null,
+        "style_any": []
+      },
+      "effect": "styling_guidance",
+      "priority": 67,
+      "keywords": [
+        "takım ceketi",
+        "ayrı kullanım",
+        "spor ceket",
+        "blazer",
+        "doku farkı",
+        "separates",
+        "suit jacket"
+      ],
+      "status": "USER_APPROVED_CORE",
+      "approved_content_sha256": "4b339de70d2c1cc98eb63d86d0e4ccc8db64ba876453f67001c00dbd7bd46d2f"
+    },
+    {
+      "id": "F34",
+      "group": "06 · Ayakkabı ve aksesuarlarla tamamlama",
+      "applies_when": "Aynı alt ve üst günlük, iş veya daha şık bir ortama taşınacaksa; farklı ayakkabılar mevcutsa.",
+      "source_basis_paraphrase": "Wear It Well ayakkabı değişimini görünümü dönüştürmenin yollarından biri sayar. Outfit Formulas derlemesi düz ayakkabı dahil farklı seçenekleri yaşam biçimi ve kullanım ihtiyacıyla ilişkilendirir; daha şık kullanım için tek bir topuk biçimi zorunluluğu kurmaz.",
+      "styling_instructions": [
+        "Ayakkabıyı yalnız palete uyan son ürün olarak ekleme; görünümün nerede duracağını belirleyen parça olarak düşün. Aynı gömlek ve pantolon, loafer, sade spor ayakkabı, düz ayakkabı veya daha belirgin bir modelle farklı kullanım yönlerine gidebilir.",
+        "Önce kullanıcının gününü ve görünüm hedefini birlikte al. Toplantı, yürüyüş, uzun süre ayakta kalma ya da akşam buluşması farklı öncelikler yaratır. Gerçek konfor bilgisi varsa onu dikkate al; yalnız ayakkabının adından herkes için rahatlık çıkarma.",
+        "Sonra ayakkabının biçim, yüzey ve rengini tabanla ilişkilendir. Sade ve düzenli form daha toparlanmış bir bitiriş verebilir; daha belirgin sportif çizgi görünümü rahatlatabilir. Aynı kategoride bile parlaklık, taban ve ayrıntı farkının yönü değiştirebileceğini unutma.",
+        "Düz ayakkabıyı daha şık isteğin otomatik yetersiz seçeneği sayma. Kullanıcı yüksek topuk istemiyorsa uygun düz seçeneklerle aynı hedefe yaklaşan adayları üret. Seçim gerekçeni topuk yüksekliğinden çok bütün görünümün çizgisi ve kullanım uyumuyla açıkla."
+      ],
+      "candidate_comparison": "Aynı tabanla iki ayakkabıyı karşılaştırırken hangisinin daha pahalı veya daha resmî göründüğüne değil, istenen günlük işlev ve stil yönüne daha iyi hizmet ettiğine bak.",
+      "editorial_outfit_examples": [
+        "Editoryal örnek: Koyu jean + sade gömlek + loafer; aynı tabanın spor ayakkabılı varyantına göre daha toparlanmış bir yöne gidebilir.",
+        "Editoryal alternatif: Sade elbise + uygun düz ayakkabı + küçük çanta. Şıklık yalnız topuktan gelmediği için yüksek topuk eklenmesi şart değildir."
+      ],
+      "exceptions": "Spor ayakkabı her ofise, loafer her davete uygun değildir. Temizlik, sağlamlık ve uzun yürüyüş konforu ayrıca bilinmelidir.",
+      "editorial_interpretation_boundary": "Ayakkabıyla yön değiştirme kaynaklara dayanır; kategori etkileri ve verilen görünümler editoryal, bağlama bağlı örneklerdir.",
+      "retrieval_tags": [
+        "ayakkabı seçimi",
+        "loafer",
+        "düz ayakkabı",
+        "spor ayakkabı",
+        "görünümü dönüştürme"
+      ],
+      "statement": "Ayakkabıyı görünümün yönünü değiştiren ana parça olarak seç",
+      "evidence": [
+        {
+          "source_id": "1",
+          "pdf_pages": [
+            39
+          ]
+        },
+        {
+          "source_id": "4",
+          "pdf_pages": [
+            31,
+            33,
+            34,
+            35
+          ]
+        },
+        {
+          "source_id": "5",
+          "pdf_pages": [
+            83
+          ]
+        }
+      ],
+      "condition": {
+        "roles_all": [
+          "shoes"
+        ],
+        "features_all": [],
+        "features_any": [],
+        "requires_goal": false,
+        "classic_only": false,
+        "thermal_context": null,
+        "style_any": []
+      },
+      "effect": "accessory_guidance",
+      "priority": 66,
+      "keywords": [
+        "ayakkabı seçimi",
+        "loafer",
+        "düz ayakkabı",
+        "spor ayakkabı",
+        "görünümü dönüştürme",
+        "shoes",
+        "footwear"
+      ],
+      "status": "USER_APPROVED_CORE",
+      "approved_content_sha256": "dd90fd4fa85f06c940365958e3c3152b0b7456eb39bcde01409f43ea21f69923"
+    },
+    {
+      "id": "F35",
+      "group": "06 · Ayakkabı ve aksesuarlarla tamamlama",
+      "applies_when": "Klasik veya smart casual görünümde lacivert ya da koyu gri alt/takım ile deri görünümlü ayakkabı seçilecekse.",
+      "source_basis_paraphrase": "Dressing the Man, koyu kahverengi ayakkabının lacivert ve kömür grisiyle kullanımını açıkça tartışır. Dolayısıyla koyu takım veya altın yalnız siyah ayakkabıyla tamamlanabileceği sonucu çıkmaz. Kaynağın sınıfsal beğeni dili bu karta taşınmamıştır.",
+      "styling_instructions": [
+        "Lacivert veya kömür grisi bir taban gördüğünde ayakkabı havuzunu yalnız siyahla sınırlama. Koyu kahverengiyi de klasik bir alternatif olarak karşılaştır. Bu seçenek görünümün sıcak-soğuk renk ilişkisini değiştirebilir ve tek tip siyah bitirişten farklı bir derinlik sunabilir.",
+        "Kahverenginin tonunu bütüne göre seç. Koyu kahverengi ile çok açık konyak aynı kontrastı kurmaz; koyu altın altında daha açık ayakkabı daha belirgin bir odak olabilir. Hedef sakin ve resmiyete yakınsa koyu varyantı, daha görünür bir ayakkabı vurgusunda açık tonu ayrıca değerlendir.",
+        "Form ve yüzeyi renkten ayrı kontrol et. Koyu kahverengi sade bir ayakkabıyla kaba, sportif detaylı kahverengi bir model aynı resmiyeti vermez. Ceketin, gömleğin ve pantolonun düzeniyle uyumlu olan biçimi seç; renk eşleşmesini bütün kararın yerine koyma.",
+        "Klasik deri kemer kullanılacaksa ayakkabının renk ailesiyle ilişki kuran seçeneği düşün. Bu ilişkiyi çanta veya bütün takılara yayma. Bütün aksesuarları aynı kahverengide toplamak, paleti bağlamak yerine gereksiz eşleme hissi yaratabilir."
+      ],
+      "candidate_comparison": "Lacivert altla siyah ve koyu kahverengi iki uygun ayakkabıyı karşılaştır. Resmî davet kuralı veya açık kullanıcı tercihi yoksa kahverengiyi kategorik hata sayma; istenen kontrast ve kullanım düzeyine göre seç.",
+      "editorial_outfit_examples": [
+        "Editoryal örnek: Lacivert pantolon + açık mavi gömlek + koyu kahverengi sade ayakkabı; klasik renk ilişkisini kullanır.",
+        "Editoryal alternatif: Kömür grisi alt + krem üst + koyu kahverengi ayakkabı. Aynı tabanın siyah ayakkabılı varyantıyla renk sıcaklığı ve vurgu bakımından karşılaştırılabilir."
+      ],
+      "exceptions": "Black tie gibi açık protokollerde genel smart casual yorumu kullanılmaz. Kahverengi her siyah ayakkabının birebir yerine geçmez.",
+      "editorial_interpretation_boundary": "Renk birleşiminin varlığı kaynakta açık; hangi tonda hangi adayı seçmeye ilişkin adımlar editoryal yorumdur.",
+      "retrieval_tags": [
+        "kahverengi ayakkabı",
+        "lacivert",
+        "kömür grisi",
+        "klasik renk",
+        "deri kemer"
+      ],
+      "statement": "Kahverengi ayakkabıyı lacivert ve kömür grisiyle klasik bir seçenek olarak değerlendir",
+      "evidence": [
+        {
+          "source_id": "3",
+          "pdf_pages": [
+            203,
+            205,
+            206
+          ]
+        }
+      ],
+      "condition": {
+        "roles_all": [],
+        "features_all": [
+          "brown_shoes",
+          "navy_or_gray"
+        ],
+        "features_any": [],
+        "requires_goal": false,
+        "classic_only": true,
+        "thermal_context": null,
+        "style_any": []
+      },
+      "effect": "accessory_guidance",
+      "priority": 65,
+      "keywords": [
+        "kahverengi ayakkabı",
+        "lacivert",
+        "kömür grisi",
+        "klasik renk",
+        "deri kemer",
+        "brown shoes"
+      ],
+      "status": "USER_APPROVED_CORE",
+      "approved_content_sha256": "7dcf359d0770fcc462ae1e966a04201616045f4d9d706ce506d9da4b470b2056"
+    },
+    {
+      "id": "F36",
+      "group": "06 · Ayakkabı ve aksesuarlarla tamamlama",
+      "applies_when": "Süet olduğu doğrulanmış ayakkabı seçenekleri varsa; daha mat, yumuşak veya dokulu bir bitiriş istendiğinde.",
+      "source_basis_paraphrase": "Dressing the Man süet ayakkabıyı tarihsel kullanımı, farklı modeller ve yalnız sonbaharla sınırlı olmayan stil bağlamları içinde anlatır. Yüzeyin daha mat oluşu, bütün görünümün karakterine katkıda bulunabilir.",
+      "styling_instructions": [
+        "Önce süetin renk kadar yüzey etkisini değerlendir. Daha mat bir ayakkabı, örgü veya dokulu ceketli bir görünümün yumuşak yönünü sürdürebilir. Aynı renkte parlak bir ayakkabı farklı bir bitiriş yaratır; ikisini yalnız kahverengi ayakkabı etiketiyle eşitleme.",
+        "Modelin biçimini de hesaba kat. Süet loafer, bağcıklı süet ayakkabı ve süet bot aynı kullanım yönüne sahip değildir. Pantolonun çizgisi, dış katmanın ağırlığı ve etkinliğin beklentisi hangi süet modelin anlamlı olduğunu belirlemeli.",
+        "Süeti yalnız takvimde sonbahar olduğu için seçme veya yaz başlığı var diye otomatik eleme. Kaynağın stil kapsamı daha geniştir. Yine de gerçek hava, bakım ve ürünün uygunluğu ayrı bir sorudur; özellikle yağış konusunda yüzey adından dayanıklılık garantisi verme.",
+        "Daha düzenli bir görünümde sakin renk ve sade formdaki süet seçeneği; daha rahat bir görünümde dokulu katmanlarla ilişki kuran varyantı karşılaştır. Mat yüzeyin görevi, görünümü daha az parlak bir dilde bitirmek olabilir; onu her durumda daha düşük kalite veya daha az şık sayma."
+      ],
+      "candidate_comparison": "Aynı alt ve üstle parlak deri görünümlü ve mat süet iki ayakkabıyı karşılaştır. Kullanıcı yumuşak, sakin doku istiyorsa süet varyantın katkısını düşün; parlak vurgu hedefinde diğerini değerlendir.",
+      "editorial_outfit_examples": [
+        "Editoryal örnek: Gri pantolon + krem örgü üst + kahverengi süet loafer; mat ve yumuşak yüzey dili sürer.",
+        "Editoryal alternatif: Daha düzgün gömlek ve pantolon + sade koyu süet ayakkabı; dokuyu eklerken biçimi sakin tutan bir seçenek."
+      ],
+      "exceptions": "Süet stil kullanımı su geçirmezlik kanıtı değildir. Malzeme yalnız görüntüden kesin bilinmiyorsa bu kart koşullu kalır.",
+      "editorial_interpretation_boundary": "Süetin tek mevsime kapatılmaması kaynağa dayanır; doku hedefi ve örnek kombinler editoryal uygulamadır.",
+      "retrieval_tags": [
+        "süet",
+        "mat ayakkabı",
+        "doku",
+        "loafer",
+        "mevsime hapsetmeme"
+      ],
+      "statement": "Süetin mat etkisini kullan; onu yalnız sonbahara hapsetme",
+      "evidence": [
+        {
+          "source_id": "3",
+          "pdf_pages": [
+            212,
+            213,
+            288
+          ]
+        },
+        {
+          "source_id": "2",
+          "pdf_pages": [
+            30,
+            33,
+            34
+          ]
+        }
+      ],
+      "condition": {
+        "roles_all": [],
+        "features_all": [
+          "suede_shoes"
+        ],
+        "features_any": [],
+        "requires_goal": false,
+        "classic_only": false,
+        "thermal_context": null,
+        "style_any": []
+      },
+      "effect": "accessory_guidance",
+      "priority": 64,
+      "keywords": [
+        "süet",
+        "mat ayakkabı",
+        "doku",
+        "loafer",
+        "mevsime hapsetmeme",
+        "suede"
+      ],
+      "status": "USER_APPROVED_CORE",
+      "approved_content_sha256": "853ed700c459690c6d066b4d2f460270ba2d286ef1fbcae2a33f799b5a49e413"
+    },
+    {
+      "id": "F37",
+      "group": "06 · Ayakkabı ve aksesuarlarla tamamlama",
+      "applies_when": "Kemer ve ayakkabı birlikte seçilecekse veya kullanıcı çanta renginin ayakkabıyla aynı olmasını sorguluyorsa.",
+      "source_basis_paraphrase": "Dressing the Man klasik deri kemerin seçimini ayakkabının renk ailesiyle ilişkilendirir. Outfit Formulas ise çanta ve ayakkabının birebir aynı renk olmasının gerekmediğini söyler. Bu iki öneri farklı parça çiftleri ve farklı bağlamlar hakkındadır.",
+      "styling_instructions": [
+        "Klasik ve düzenli bir görünümde deri kemer kullanılıyorsa önce ayakkabının renk ailesiyle ilişkisini kur. Siyah ayakkabıyla siyaha yakın, kahverengi ayakkabıyla uygun kahverengi kemeri denemek bu bağlamda açık bir başlangıçtır. Tam pigment eşitliği aramak yerine ton ve yüzeyin bütünle ilişkisini değerlendir.",
+        "Kemerin genişliği, tokası ve kontrastını da düşün. Sade ve az kontrastlı kemer bel geçişini daha sakin tutabilir; belirgin tokalı veya açık renkli kemer yeni bir odak yaratır. Kullanıcı bel vurgusu istemiyorsa sırf aksesuar eklemek için güçlü kemer seçme.",
+        "Çantayı aynı mantıkla zorunlu eşlemeye çalışma. Çanta, üstteki bir renge gönderme yapabilir, nötr bir bağ kurabilir veya görünümün ayrı vurgusu olabilir. Ayakkabıyla aynı renk olmaması kendi başına hata değildir; biçim, büyüklük ve kullanım işlevi de önemlidir.",
+        "Daha gündelik ve yaratıcı hedefte kemer-ayakkabı karşıtlığını da seçenek olarak değerlendirebilirsin. Böyle bir adayın klasik eşlemeye göre farklı bir niyet taşıdığını açıkla. İki kaynak önerisini birleştirip 'bütün aksesuarlar aynı renk olmalı' sonucuna varma."
+      ],
+      "candidate_comparison": "Klasik tabanda ayakkabıyla ilişkili sade kemeri ve çok kontrastlı kemeri karşılaştır. Çantada ise aynı renk zorunluluğu yerine bütün palete daha iyi bağlanan veya bilinçli vurgu yapan adayı düşün.",
+      "editorial_outfit_examples": [
+        "Editoryal örnek: Koyu kahverengi ayakkabı + yakın aileden sade kemer + lacivert pantolon; çanta krem veya farklı sakin bir renkte kalabilir.",
+        "Editoryal alternatif: Sade taban + aynı renge zorlanmamış belirgin çanta + sakin ayakkabı. Vurgu çantada toplanır; kemer gerekiyorsa ayrıca değerlendirilir."
+      ],
+      "exceptions": "Kemersiz bel yapıları vardır. Bu klasik yaklaşım bütün tekstil kemerlere, sokak stiline veya tüm aksesuar çiftlerine genellenmez.",
+      "editorial_interpretation_boundary": "İki farklı parça çiftine ait kaynak önerileri korunur; ton, kontrast ve vurgu karşılaştırmaları editoryal geliştirmedir.",
+      "retrieval_tags": [
+        "kemer ayakkabı",
+        "çanta ayakkabı",
+        "aksesuar eşleme",
+        "deri",
+        "bel vurgusu"
+      ],
+      "statement": "Kemer-ayakkabı ilişkisini çanta-ayakkabı eşlemesiyle karıştırma",
+      "evidence": [
+        {
+          "source_id": "3",
+          "pdf_pages": [
+            239
+          ]
+        },
+        {
+          "source_id": "4",
+          "pdf_pages": [
+            33,
+            34
+          ]
+        }
+      ],
+      "condition": {
+        "roles_all": [
+          "shoes"
+        ],
+        "features_all": [],
+        "features_any": [
+          "belt",
+          "bag"
+        ],
+        "requires_goal": false,
+        "classic_only": false,
+        "thermal_context": null,
+        "style_any": []
+      },
+      "effect": "accessory_guidance",
+      "priority": 63,
+      "keywords": [
+        "kemer ayakkabı",
+        "çanta ayakkabı",
+        "aksesuar eşleme",
+        "deri",
+        "bel vurgusu",
+        "belt",
+        "bag"
+      ],
+      "status": "USER_APPROVED_CORE",
+      "approved_content_sha256": "ff5e03a48b010e1efa42f7c045b6464e27fbb0537b8fd82d7c9f85fc99404c52"
+    },
+    {
+      "id": "F38",
+      "group": "06 · Ayakkabı ve aksesuarlarla tamamlama",
+      "applies_when": "Görünür çoraplı bir kombin istendiğinde; çorap seçenekleri ve pantolon/ayakkabı özellikleri biliniyorsa.",
+      "source_basis_paraphrase": "Dressing the Man çorabı pantolon, ayakkabı, kalınlık ve bütün görünümle ilişkilendirir. Pantolon tonunu sürdürmenin yanında, desen veya renkle üstteki bir parçaya gönderme yapmanın örnekleri de vardır.",
+      "styling_instructions": [
+        "Daha sakin klasik bir sonuç için çorabı önce pantolonun tonuyla ilişkilendir. Böyle bir seçim alt çizgiyi daha az kesintiye uğratabilir. Yalnız ayakkabının birebir rengini kopyalamayı tek doğru yol sayma; pantolon ve ayakkabı arasında geçiş kuran tonları karşılaştır.",
+        "Doku ve görünür ağırlığı da eşleştir. Daha dolgun ayakkabı ve daha dokulu altla çok ince parlak çorap farklı bir etki yaratabilir; daha düzgün klasik ayakkabı da aşırı sportif çorapla başka bir dil kurar. Hangisinin hedefe uygun olduğunu bütün görünümle seç.",
+        "Kullanıcı küçük bir renk oyunu istiyorsa çorapta üst, kravat veya bir desenin rengine ölçülü bir gönderme dene. Bu tekrar bütün parçaların aynı renkte olmasını gerektirmez. Çorap dikkat çekici olacaksa diğer küçük aksesuarların toplam etkisini de kontrol et.",
+        "Desenli çorabı sadece eğlenceli olduğu için ekleme. Sade görünüm isteğinde daha sakin seçenek daha uygun olabilir; yaratıcı ve görünür ayrıntı hedefinde desenli seçenek anlam kazanır. Çorabın ne kadar görüneceği pantolon boyuyla birlikte değişir."
+      ],
+      "candidate_comparison": "Pantolon tonunu sürdüren çorapla, üstteki bir renge gönderme yapan varyantı karşılaştır. İlki daha sakin akış; ikincisi kontrollü küçük vurgu sağlayabilir. Hangisinin istendiğini hedefe göre seç.",
+      "editorial_outfit_examples": [
+        "Editoryal örnek: Gri pantolon + gri tonlu çorap + koyu ayakkabı; alt bölümde daha kesintisiz bir renk akışı.",
+        "Editoryal alternatif: Lacivert pantolon + üstteki bordoya küçük gönderme yapan çorap + sade ayakkabı. Renk bağı küçük bir alanda kurulabilir."
+      ],
+      "exceptions": "Çorap görünümü ve uzunluğu gerçek paça durumuna bağlıdır. Görünmeyecek çorap üzerinden görünümün renk odağını kurduğunu söyleme.",
+      "editorial_interpretation_boundary": "Pantolonu sürdürme ve üstle renk bağı kaynaklarda bulunur; örnek renk kombinleri editoryal uygulamadır.",
+      "retrieval_tags": [
+        "çorap",
+        "pantolon çizgisi",
+        "renk tekrarı",
+        "küçük vurgu",
+        "ayakkabı"
+      ],
+      "statement": "Çorabı alt çizgiyi sürdüren veya küçük renk bağı kuran parça olarak seç",
+      "evidence": [
+        {
+          "source_id": "3",
+          "pdf_pages": [
+            183,
+            184,
+            192,
+            194,
+            288
+          ]
+        }
+      ],
+      "condition": {
+        "roles_all": [
+          "lower",
+          "shoes"
+        ],
+        "features_all": [
+          "socks"
+        ],
+        "features_any": [],
+        "requires_goal": false,
+        "classic_only": false,
+        "thermal_context": null,
+        "style_any": []
+      },
+      "effect": "accessory_guidance",
+      "priority": 62,
+      "keywords": [
+        "çorap",
+        "pantolon çizgisi",
+        "renk tekrarı",
+        "küçük vurgu",
+        "ayakkabı",
+        "socks"
+      ],
+      "status": "USER_APPROVED_CORE",
+      "approved_content_sha256": "9fa14e10e15bd3aab9a16c221c8be27d66ad4be13c05cb5b06f852a730c6dc8f"
+    },
+    {
+      "id": "F39",
+      "group": "06 · Ayakkabı ve aksesuarlarla tamamlama",
+      "applies_when": "Saat, kolye, küpe, yüzük, şapka veya kemer gibi birden fazla tamamlayıcı kullanılmak istendiğinde.",
+      "source_basis_paraphrase": "Outfit Formulas aksesuarı kişiselleştirme aracı olarak ele alır ve daha şık görünüm bölümünde metal karışımını da seçenek olarak anar. Dressing the Man bazı klasik aksesuarların birlikte kullanılabildiğini gösterir. Kaynaklar herkese tek aksesuar şartı koymaz.",
+      "styling_instructions": [
+        "Aksesuarları önce sayıyla değil görevle seç. Saat kullanım ve küçük ayrıntı, kemer bel geçişi, kolye boyun çevresi, şapka üst çerçeve, çanta işlev ve renk odağı üstlenebilir. İki aksesuar farklı görevler yapıyorsa beraber kullanımları anlamlı olabilir.",
+        "Birbirine yakın bölgede yoğunlaşan parçaları birlikte değerlendir. Büyük kolye, belirgin küpe ve hareketli yaka aynı alanı kalabalıklaştırabilir; kullanıcı daha sakin hedefteyse bunlardan birini öne çıkaran varyantı dene. İddialı hedefte birden fazlasını bilinçli tutmak da mümkündür.",
+        "Metalleri zorunlu olarak tek renge indirgeme. Karışım isteniyorsa veya parçalar birlikte dengeli görünüyorsa altın ve gümüş tonlu ayrıntılar seçenek olabilir. Daha sade görünümde tekrar eden tek metal de geçerlidir; iki yönü de zevk ve bütünlük çerçevesinde değerlendir.",
+        "Son aksesuarı eklemeden önce görünümde neyi geliştirdiğini sor. Yeni bir renk bağı mı kuruyor, işlev mi sağlıyor, hedef stili mi belirginleştiriyor? Yalnız ürün sayısını artırıyorsa daha az parçalı varyantı da tut. Kullanıcı bir parçayı özellikle sevdiğinde onu başlangıç noktası yapabilirsin."
+      ],
+      "candidate_comparison": "Saat ve sade kemerle biten adayla, aynı tabana ayrıca büyük kolye ve şapka eklenen adayı karşılaştır. Daha fazla aksesuar kendiliğinden daha iyi değildir; hedeflenen ifade ve bölgeler arasındaki dağılım belirleyicidir.",
+      "editorial_outfit_examples": [
+        "Editoryal örnek: Sade üst-alt + saat + ince kolye; iki aksesuar farklı bölgelerde küçük ayrıntı sağlar.",
+        "Editoryal alternatif: Belirgin şapka + sade saat + daha sakin boyun çevresi. Üst çerçeve odak olur; mutlaka kolye eklemek gerekmez."
+      ],
+      "exceptions": "Takı sayısı için evrensel kota yoktur. Kol düğmesi gibi aksesuarların gerçek giysi ön koşulları ayrıca sağlanmalıdır.",
+      "editorial_interpretation_boundary": "Birden fazla aksesuar ve metal karışımı kaynaklarda vardır; bölgesel yoğunluk ve görev dağılımı bu kartın editoryal stil sentezidir.",
+      "retrieval_tags": [
+        "çoklu aksesuar",
+        "takı",
+        "saat",
+        "şapka",
+        "metal karışımı",
+        "odak dağılımı"
+      ],
+      "statement": "Birden fazla aksesuarı farklı görevlerle bir araya getir",
+      "evidence": [
+        {
+          "source_id": "4",
+          "pdf_pages": [
+            31,
+            33,
+            34
+          ]
+        },
+        {
+          "source_id": "3",
+          "pdf_pages": [
+            241,
+            244
+          ]
+        },
+        {
+          "source_id": "5",
+          "pdf_pages": [
+            82,
+            83,
+            84
+          ]
+        }
+      ],
+      "condition": {
+        "roles_all": [],
+        "features_all": [
+          "accessory2"
+        ],
+        "features_any": [],
+        "requires_goal": false,
+        "classic_only": false,
+        "thermal_context": null,
+        "style_any": []
+      },
+      "effect": "accessory_guidance",
+      "priority": 61,
+      "keywords": [
+        "çoklu aksesuar",
+        "takı",
+        "saat",
+        "şapka",
+        "metal karışımı",
+        "odak dağılımı",
+        "accessories",
+        "watch",
+        "hat",
+        "jewelry"
+      ],
+      "status": "USER_APPROVED_CORE",
+      "approved_content_sha256": "32e74dba6aeb0e9a6f45ed11ac3332bdf7cea635001f5a2246a80e48e3116476"
+    },
+    {
+      "id": "F40",
+      "group": "06 · Ayakkabı ve aksesuarlarla tamamlama",
+      "applies_when": "Göğüs cebi olan ceketle klasik veya klasik etkili bir görünüm kurulurken; cep mendili kullanımı isteniyorsa.",
+      "source_basis_paraphrase": "Dressing the Man cep mendili ile kravat arasında uyum kurmayı, ancak kumaş ve rengi birebir kopyalamamayı tarihsel örneklerle anlatır. Beyaz mendil ve farklı yerleştirme biçimleri de ele alınır; başka aksesuarlarla beraber kullanım ihtimali vardır.",
+      "styling_instructions": [
+        "Cep mendilini kravatla hazır eş takım görünümü yaratmak zorunda olan bir parça olarak düşünme. Kravatın içindeki küçük bir renge, gömleğe veya ceketin yüzeyine ilişki kurabilir. Amaç ikinci ayrıntının bütünle konuşmasıdır; her rengi ve kumaşı aynen çoğaltması değil.",
+        "Kravat veya gömlek zaten yoğun desenliyse daha sakin mendili karşılaştır. Sade beyaz ya da daha az hareketli yüzey, göğüs çevresini tamamlayıp ana deseni okunur bırakabilir. Gövde sade olduğunda daha desenli veya renkli mendil küçük bir odak üstlenebilir.",
+        "Mendilin görünür miktarı ve yerleşimi de stil kararının parçasıdır. Daha sakin bir düzende kontrollü ve küçük bir görünürlük; daha rahat yorumda daha yumuşak yerleşim seçenek olabilir. Fiziksel olarak nasıl katlandığı bilinmiyorsa bunu öneri olarak yaz, mevcut görünümün gerçeği gibi anlatma.",
+        "Diğer aksesuarlarla toplam etkiyi kontrol et. Kravat, mendil, saat ve başka küçük ayrıntılar birlikte olabilir; tek aksesuar şartı yoktur. Ancak kullanıcı sade istiyorsa hepsinin aynı anda güçlü desen veya parlaklık taşıması yerine görevleri farklılaştıran varyantı dene."
+      ],
+      "candidate_comparison": "Kravatla birebir aynı kumaş ve desendeki mendille, küçük bir renk bağı kuran daha sakin mendili karşılaştır. Doğal klasik bütünlük hedefinde ikinci adayın katkısını düşün; eş takım görünümü açıkça isteniyorsa bunu otomatik reddetme.",
+      "editorial_outfit_examples": [
+        "Editoryal örnek: Lacivert ceket + desenli kravat + sade beyaz mendil; desenin yanında daha sakin bir göğüs ayrıntısı.",
+        "Editoryal alternatif: Düz gömlek ve kravat + kravattaki küçük bordo ayrıntıya gönderme yapan, fakat aynı deseni kopyalamayan mendil."
+      ],
+      "exceptions": "Cep mendili her ceketli görünümde zorunlu değildir. Kaynağın tarihsel sınıf ve cinsiyet yargıları bu önerinin gerekçesi yapılmaz.",
+      "editorial_interpretation_boundary": "Kopyalamadan uyum kurma kaynakta açık; belirli kombinler, görünürlük tercihleri ve aday karşılaştırması editoryal stil uygulamasıdır.",
+      "retrieval_tags": [
+        "cep mendili",
+        "kravat",
+        "aksesuar uyumu",
+        "desen tekrarı",
+        "klasik bitiriş"
+      ],
+      "statement": "Cep mendilini kravatın kopyası yerine uyumlu bir ikinci ayrıntı olarak kullan",
+      "evidence": [
+        {
+          "source_id": "3",
+          "pdf_pages": [
+            52,
+            225,
+            226,
+            227,
+            244
+          ]
+        }
+      ],
+      "condition": {
+        "roles_all": [
+          "outer"
+        ],
+        "features_all": [
+          "pocket_square"
+        ],
+        "features_any": [],
+        "requires_goal": false,
+        "classic_only": true,
+        "thermal_context": null,
+        "style_any": []
+      },
+      "effect": "accessory_guidance",
+      "priority": 60,
+      "keywords": [
+        "cep mendili",
+        "kravat",
+        "aksesuar uyumu",
+        "desen tekrarı",
+        "klasik bitiriş",
+        "pocket square"
+      ],
+      "status": "USER_APPROVED_CORE",
+      "approved_content_sha256": "50a47dfc401afe2a7f5a58df1bcc29552d4fb1e7b04e75d559a69f07316a8e53"
+    }
+  ]
+}

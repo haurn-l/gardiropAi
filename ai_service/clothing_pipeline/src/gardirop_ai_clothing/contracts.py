@@ -14,6 +14,8 @@ class MainCategory(StrEnum):
     UPPER = "üst"
     LOWER = "alt"
     OUTER = "dış"
+    SHOES = "ayakkabı"
+    ACCESSORY = "aksesuar"
 
 
 # Class IDs are row indices. Never sort or reorder this tuple.
@@ -40,6 +42,8 @@ TAXONOMY = (
     ("dış", "Kışlık ceket"),
 )
 
+TRAINED_MAIN_CATEGORIES = frozenset(parent for parent, _ in TAXONOMY)
+MAIN_CATEGORY_VERSION = "wardrobe5-v1"
 NUM_CLASSES = len(TAXONOMY)
 MAIN_CATEGORIES = frozenset(category.value for category in MainCategory)
 

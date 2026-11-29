@@ -1,0 +1,118 @@
+GARDROP AI — HTTP v1
+
+Kapsam: yalnız AI. Backend, kullanıcının hava durumuna göre ELENMİŞ kıyafetlerini
+POST /v1/chat gövdesinde verir. AI SQL'e bağlanmaz, bütün dolabı istemez ve
+backend için bir uç oluşturmaz. Backend/Spring/APK ile gerçek bağlantı testi
+henüz yapılmadı; yerel kabul testi, gerçek modellerle loopback TCP HTTP kullanır.
+
+Kurulum (proje kökünde):
+  make chat-prepare PYTHON=./.venv/bin/python
+  make check-http
+  make chat-api
+Sunucu tek worker ile varsayılan 127.0.0.1:8002 üzerinde kalır.
+Anahtar configs/chat_key.local içinde, 0600 izinlidir; ekrana/loga yazılmaz.
+configs/chat_service.local.json ve narrator_http.local.json yereldir/ignore edilir.
+HTTP bağımlılıkları mevcut clothing_pipeline/.venv içinden kullanılır:
+FastAPI 0.165.0, Uvicorn 0.54.0, httpx 0.28.1. Mevcut ortama paket kurulmaz.
+
+UÇLAR
+GET /health/live: anahtarsız 200 ALIVE.
+GET /health/ready: Bearer anahtarıyla 200 READY. Modeller startup'ta hazırlanır;
+startup başarısızsa sunucu isteğe açılmaz. READY, backend'in bağlandığı anlamına gelmez.
+POST /v1/chat: Bearer + Idempotency-Key gerekir. Sonuç tek 200 yanıtında gelir.
+GET /openapi.json ve /docs da Bearer gerektirir; Swagger UI'nin kimliksiz HTML
+gezintisi yerine openapi.json'u anahtarlı istemciyle indirip kullanın.
+
+GÖVDE
+userId: backend'in doğruladığı kullanıcı kimliği.
+sessionId: ilk istekte null; devamda önceki yanıttan alınır.
+expectedRevision: devamda önceki yanıtın revision değeri (zorunlu).
+message: kullanıcının özgün metni.
+action: CREATE_OUTFIT / UPDATE_GOAL / REPLACE_ITEM / LOCK_ITEM / UNLOCK_ITEM / EXPLAIN_OUTFIT.
+targetItemId: yalnız REPLACE_ITEM / LOCK_ITEM / UNLOCK_ITEM için zorunlu.
+weather: {temperatureC: sayı, condition: metin, observedAt: saat dilimli ISO8601 (isteğe bağlı)}.
+wardrobeRevision: backend dolap/filtrelenmiş liste sürümü; veri değişince değişmelidir.
+clothes: en fazla 300 kayıt, yalnız ilgili kullanıcı ve geçerli hava filtresinin sonucu.
+
+KAYIT
+itemId: metin; category: upper/lower/outer/shoes/accessory.
+subCategory: örn. Pantolon, Jean, Kazak, Kaban, Blazer; bilinmiyorsa null.
+title: varsa kısa kıyafet adı; boşsa bilinen alt türden adlandırılır.
+description: varsa kıyafet açıklaması; native metin özelliklerinde kullanılır. Yoksa
+title kullanılır. Aynı kıyafetin farklı açıklamaları farklı model girdileridir.
+colors: bilinen renk adları dizisi.
+accessoryType: accessory için watch/belt/hat/other; diğer kategorilerde null.
+attributes: bilinen alanlar; kumaş için material, desen için pattern_family,
+kalıp için garment_volume, sıcak tutma için thermal_weight=light/medium/heavy,
+şapka için headwear_style=flat_cap/baseball_cap/other. Eksik bilgi uydurulmaz.
+styleTags ve formality isteğe bağlıdır.
+embeddingRevision: sabit Marqo commit'i; hazır ortamda c56244cc94f92419e8369fa71efdaf403b124ce8.
+embeddingRepresentation: unit_mean768-v1 veya unit_pair1536-v1.
+embedding: 768D birim vektör VEYA concat(unit FRONT,unit BACK)/sqrt(2) biçimindeki1536D.
+Başka bir 1536D vektör rastgele bölünmez; bu sözleşme doğrulanır.
+images: FRONT zorunlu, BACK varsa korunur; her biri {url, sha256}.
+sha256 isteğe bağlıdır; yoksa içerik indirilip hash hesaplanır. Doğru SHA256,
+özellik önbelleğinden doğrudan yararlanmayı sağlar. Bu referansların kalıcı veya
+backend tarafından erişim yenilenebilir olması gerekir; geçici görüntü işi
+adresleri sonuç saklamak için kalıcı adres sayılmaz.
+
+GÖRSEL ERİŞİMİ
+İndirilecek görseller yalnız configs/chat_service.local.json içindeki
+allowed_image_origins listesinden okunur (varsayılan http://127.0.0.1:8080).
+Yönlendirmeler takip edilmez. Boyut/piksel sınırı vardır. Backend'in AI tarafından
+okunabilir görsel adresi vermesi gerekir; mobil JWT AI'ye aktarılmaz.
+Model yalnız FRONT'u özellik çıkarmada kullanır; verilen bütün ön/arka
+referansları seçilen kıyafetlerle birlikte backend'e geri döner.
+
+YANIT
+sessionId, revision, status, outfit.items[{itemId,category,images}], explanation,
+tips, conversationTitle, conversationTitleSource, lockedItemIds, narrationStatus, wardrobeRevision, replayed.
+conversationTitle: 2–7 kelimelik kısa Türkçe başlık; açıklamayla aynı model çağrısında
+üretilir. İlk başarılı başlık oturum boyunca korunur. conversationTitleSource model
+veya fallback olur. Backend başlığı sohbet/favori kaydıyla saklayabilir.
+tips mevcut doğal anlatım profilinde [] döner; ayrı sıradan tavsiye yoktur.
+status: OUTFIT / NO_FEASIBLE_OUTFIT / NEEDS_CLARIFICATION / SEARCH_LIMIT_REACHED.
+narrationStatus: GENERATED / FALLBACK / NOT_RUN. FALLBACK, Qwen çıktısı olarak
+sunulmaz. Süreler timingMilliseconds ve narrationMetrics içinde bulunur.
+Kombin içindeki her parça mevcut clothes listesinde bulunur. AI kıyafet kaydetmez.
+
+DEVAM
+Mevcut oturumun kullanıcı kimliği, sessionId ve revision gönderilir. Güncel hava
+ve filtrelenmiş liste her istekte bulunur. Liste değiştiğinde UPDATE_GOAL veya
+REPLACE_ITEM ile yeniden seçim gerekir; kilitlenen parça listeden çıkarılmışsa
+409 LOCKED_ITEM_UNAVAILABLE döner. Sadece açıklama/kilitleme işleminde hava veya
+katalog değişmişse 409 döner. Eski hedef/diğer kilitler çekirdekte korunur.
+Oturumlar bellekte, 30 dakika TTL ile tutulur; restart sonrası yeniden açılır.
+
+HATALAR
+401 geçersiz servis anahtarı; 404 kullanıcıya ait oturum yok/süresi bitti;
+409 sürüm/istek anahtarı/kilit/bağlam çakışması; 413 çok büyük gövde;
+422 geçersiz girdi; 502 görsel kaynağı erişilemiyor; 503 hazır değil/kapasite dolu;
+500 beklenmeyen model/çalışma hatası. code + message bulunur.
+Bir model işlemi sürerken gelen diğer istek 503 döner; sınırsız kuyruk yoktur.
+Aynı anahtar ve aynı içerik 30 dakika aynı sonucu verir; farklı içerik 409.
+Başarısız işlemler yarım oturum bırakmadan geri alınır, aynı anahtarla tekrar denenebilir.
+
+DOĞRULAMA
+  make smoke-chat REPEATS=1
+Geçici iki loopback sunucu açılır (AI ve test görselleri), sonunda kapanır.
+Gerçek Marqo/RAG/kombin/Qwen çalışır. API anahtarı rapora eklenmez.
+Çıktı: outputs/chat_http/report.json ve openapi.json.
+Test isteklerindeki görsel URL'leri geçici fixture'a aittir, backend adresi değildir.
+
+GPU ÖLÇÜMÜ
+  nvidia-smi
+  make benchmark-chat PYTHON=./.venv/bin/python DEVICE=cuda REPEATS=5
+  make smoke-chat REPEATS=2
+benchmark-chat: tam VLM ile text_only yükleyicisini aynı cihaz/hassasiyet ve
+sabit/greedy çıktıyla karşılaştırır, cevap önbelleği yoktur. CUDA yoksa durur.
+smoke-chat: etkin yerel narrator_config profilini kullanır; kabul edilen ASUS
+profili llama-cpp-python CUDA Q4_K_M ve metin tabanlı Marqo CUDA FP16 kullanır.
+Görüntü servisi de açıksa tüm cihaz GPU örnekleri onun belleğini de içerir.
+FP8 uygulanmadı; eski FLA/ONNX/TensorRT deneyleri ayrı yerel ortamlardadır.
+Raporlar örnek kıyafetler üzerindedir, genel estetik başarı oranı değildir.
+
+Kaynağa bağlı yazım düzeltmesi: seçilen kemerin rengi cognac VE kaynak anlatımda
+konyak yazıyorsa modelin koyak yazımı konyak olarak düzeltilir. Düzenleme
+narrationMetrics.attempts içindeki sourceBoundSpellingRepairs alanında görünür.
+Tam çıktı kontrolü sonrasında da çalışır; bilinmeyen bir renk kabul edilmez.
