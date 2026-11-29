@@ -1,0 +1,30 @@
+TARİHSEL AŞAMA NOTU — Güncel profil, kurulum kapsamı ve başlık alanları için
+README.md ve HTTP_KULLANIM.txt dosyalarını esas alın.
+
+SECILEN KARAR MODELI: text-conditioned-outfit (temel yayımlanmış checkpoint).
+RAG bütün onaylı stil kartlarını kullanır. Laya veya yeni model kıyaslaması çalıştırılmaz.
+
+Yerel prova:
+  cd /home/enes/Projects/gardiropAi/ai_service/llm
+  make demo-outfits
+
+Mevcut clothing_pipeline/.venv yorumlayıcısı kullanılır; çekirdek .venv ağırlık yüklemez.
+Modeller betik başında bir kez açılır. İki istek aynı süreçte çalışır.
+Yerel veri ve görseller: .runtime/outfit_demo_07 (Git dışında).
+Yerel yollar ve iki prova isteği: configs/outfit_demo.local.json (Git dışında).
+Sonuçlar: outputs/presentation_demo/report.json.
+
+Kurallar:
+- Kumaş pantolon ve jean: bir kemer. Şort ve eşofman: kemer zorunlu değil.
+- Şık/özenli istek: bir saat. Şapka olacaksa doğrulanmış kasket; baseball cap yok.
+- En fazla bir saat, kemer ve şapka; bir üst/alt/dış/ayakkabı grubu.
+- Soğuk ve şık kullanım: bilinen kalın dış katman. Varsayılan soğuk eşiği 10 C;
+  upstream thermal_context=cold bilgisi de kabul edilir. Bu kişisel uygulama politikasıdır.
+- Eksik aksesuar veya kilit çatışmasında kurallar gevşetilmez; uygun kombin yok sonucu gelir.
+
+headwear_style, görsel veya başlıktan tahmin edilmez. Örnek dolapta tasarım kaydından
+flat_cap/baseball_cap girildi. Türü bilinmeyen şapka şık istekte kullanılmaz.
+Yerel prova, verilen dolap ve 6 C / 18 C hava koşulları içindir. Genel beğeni garantisi,
+HTTP/chat servisi, backend entegrasyonu veya telefon toplam gecikmesi anlamına gelmez.
+Native modelin eğitim encoder revizyonları yayımlanmamış; kıyaslamadaki sabit yerel
+FashionCLIP/DistilUSE özellik ailesi korunmuştur. Yeni eğitim yapılmadı.

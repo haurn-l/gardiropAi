@@ -1,0 +1,1126 @@
+[
+  {
+    "id": "K01",
+    "statement": "Kullanıcının hedefini tek parça yerine bütün kombin karşılayabilir.",
+    "evidence": [
+      {
+        "source_id": "1",
+        "pdf_pages": [
+          24,
+          25
+        ],
+        "evidence_type": "Bookey özet"
+      },
+      {
+        "source_id": "1",
+        "pdf_pages": [
+          62,
+          63
+        ],
+        "evidence_type": "Bookey atfedilmiş alıntı; kümülatif etki ayrımı"
+      },
+      {
+        "source_id": "5",
+        "pdf_pages": [
+          31,
+          36
+        ],
+        "evidence_type": "Bookey özet"
+      }
+    ],
+    "required_information": "Açık stil ve kullanım isteği.",
+    "limits_and_exceptions": "Her parçanın aynı stil etiketinde olması gerekmez; kişilik çıkarımı yapılmaz.",
+    "proposed_layer": "context / bütün aday değerlendirmesi",
+    "force": "soft_guidance",
+    "status": "CANDIDATE_NOT_DEPLOYED",
+    "scientific_validation": false,
+    "core01_disposition": "PROTOTYPE_ACTIVE_CONDITIONAL_GUIDANCE",
+    "core01_reason": "Selected for bounded prototype; not scientifically validated.",
+    "core02_disposition": "ARCHIVED_REPLACED_BY_APPROVED_F01_F40"
+  },
+  {
+    "id": "K02",
+    "statement": "Önce bir taban kurup tamamlayıcı parçaları duruma göre seç.",
+    "evidence": [
+      {
+        "source_id": "1",
+        "pdf_pages": [
+          37,
+          39
+        ],
+        "evidence_type": "Bookey özet"
+      },
+      {
+        "source_id": "5",
+        "pdf_pages": [
+          64,
+          68
+        ],
+        "evidence_type": "Bookey özet"
+      }
+    ],
+    "required_information": "Kayıtlı ve kullanılabilir ürünler; rol bilgisi.",
+    "limits_and_exceptions": "Her tabana dış giyim veya zorunlu sayıda aksesuar eklenmez.",
+    "proposed_layer": "RAG / aday üretimi",
+    "force": "soft_guidance",
+    "status": "CANDIDATE_NOT_DEPLOYED",
+    "scientific_validation": false,
+    "core01_disposition": "PROTOTYPE_ACTIVE_CONDITIONAL_GUIDANCE",
+    "core01_reason": "Selected for bounded prototype; not scientifically validated.",
+    "core02_disposition": "ARCHIVED_REPLACED_BY_APPROVED_F01_F40"
+  },
+  {
+    "id": "K03",
+    "statement": "Tanıdık tabanı tek bir parça değişikliğiyle çeşitlendirmek geçerli bir yöntemdir.",
+    "evidence": [
+      {
+        "source_id": "1",
+        "pdf_pages": [
+          35,
+          39
+        ],
+        "evidence_type": "Bookey özet"
+      },
+      {
+        "source_id": "5",
+        "pdf_pages": [
+          82,
+          87
+        ],
+        "evidence_type": "Bookey özet"
+      }
+    ],
+    "required_information": "Mevcut kombin ve hangi parçanın değişeceği.",
+    "limits_and_exceptions": "Kilitlerin korunması ayrıca ürün sözleşmesidir; kitabın iddiası değildir.",
+    "proposed_layer": "context / değişiklik",
+    "force": "soft_guidance",
+    "status": "CANDIDATE_NOT_DEPLOYED",
+    "scientific_validation": false,
+    "core01_disposition": "PROTOTYPE_ACTIVE_CONDITIONAL_GUIDANCE",
+    "core01_reason": "Selected for bounded prototype; not scientifically validated.",
+    "core02_disposition": "ARCHIVED_REPLACED_BY_APPROVED_F01_F40"
+  },
+  {
+    "id": "K04",
+    "statement": "Az kullanım, bir parçanın sevilmediğini kanıtlamaz.",
+    "evidence": [
+      {
+        "source_id": "1",
+        "pdf_pages": [
+          82,
+          86
+        ],
+        "evidence_type": "Bookey soru-cevap"
+      },
+      {
+        "source_id": "5",
+        "pdf_pages": [
+          49,
+          51
+        ],
+        "evidence_type": "Bookey özet"
+      }
+    ],
+    "required_information": "Gerçek kullanım ve beğeni ayrı verilerse.",
+    "limits_and_exceptions": "Kullanım yoksa çıkarım yapılmaz; otomatik silme uygulanmaz.",
+    "proposed_layer": "context / tercih",
+    "force": "soft_guidance",
+    "status": "CANDIDATE_NOT_DEPLOYED",
+    "scientific_validation": false,
+    "core01_disposition": "ARCHIVED_NOT_EXECUTED",
+    "core01_reason": "Needs data/adapter or separate review; not silently applied.",
+    "core02_disposition": "ARCHIVED_REPLACED_BY_APPROVED_F01_F40"
+  },
+  {
+    "id": "K05",
+    "statement": "Görsel ilgi sıcak havada ek kalın katman olmadan da kurulabilir.",
+    "evidence": [
+      {
+        "source_id": "4",
+        "pdf_pages": [
+          23,
+          25
+        ],
+        "evidence_type": "Bookey özet"
+      }
+    ],
+    "required_information": "Hava ve bilinen giysi özellikleri; kayıtlı takı/ayakkabı/desenli parçalar.",
+    "limits_and_exceptions": "Kıyafetin lif veya gramajı bilinmeden termal garanti yok; aksesuar zorunlu değil.",
+    "proposed_layer": "RAG / formül kapsamı",
+    "force": "soft_guidance",
+    "status": "CANDIDATE_NOT_DEPLOYED",
+    "scientific_validation": false,
+    "core01_disposition": "PROTOTYPE_ACTIVE_CONDITIONAL_GUIDANCE",
+    "core01_reason": "Selected for bounded prototype; not scientifically validated.",
+    "core02_disposition": "ARCHIVED_REPLACED_BY_APPROVED_F01_F40"
+  },
+  {
+    "id": "K06",
+    "statement": "Ana, vurgu ve nötr renklerin farklı işlevleri olabilir.",
+    "evidence": [
+      {
+        "source_id": "5",
+        "pdf_pages": [
+          61,
+          63
+        ],
+        "evidence_type": "Bookey özet"
+      },
+      {
+        "source_id": "2",
+        "pdf_pages": [
+          154,
+          167
+        ],
+        "evidence_type": "Özgün tarama"
+      }
+    ],
+    "required_information": "Görüntüden veya metadata'dan desteklenen renkler.",
+    "limits_and_exceptions": "Bunlar kesin HEX sınıfları ve tek kombine renk kotası değil.",
+    "proposed_layer": "RAG / renk ilişkileri",
+    "force": "soft_guidance",
+    "status": "CANDIDATE_NOT_DEPLOYED",
+    "scientific_validation": false,
+    "core01_disposition": "PROTOTYPE_ACTIVE_CONDITIONAL_GUIDANCE",
+    "core01_reason": "Selected for bounded prototype; not scientifically validated.",
+    "core02_disposition": "ARCHIVED_REPLACED_BY_APPROVED_F01_F40"
+  },
+  {
+    "id": "K07",
+    "statement": "Nötr rolü bağlama göre değişebilir.",
+    "evidence": [
+      {
+        "source_id": "2",
+        "pdf_pages": [
+          154,
+          167
+        ],
+        "evidence_type": "Özgün tarama"
+      }
+    ],
+    "required_information": "Paletin bütünü ve ilgili rengin görünümdeki rolü.",
+    "limits_and_exceptions": "Bütün yeşil veya kırmızılar nötr sayılmaz.",
+    "proposed_layer": "RAG / renk ilişkileri",
+    "force": "soft_guidance",
+    "status": "CANDIDATE_NOT_DEPLOYED",
+    "scientific_validation": false,
+    "core01_disposition": "ARCHIVED_NOT_EXECUTED",
+    "core01_reason": "Needs data/adapter or separate review; not silently applied.",
+    "core02_disposition": "ARCHIVED_REPLACED_BY_APPROVED_F01_F40"
+  },
+  {
+    "id": "K08",
+    "statement": "Renk, yüzey ve biçimi birlikte değerlendirmek daha açıklayıcıdır.",
+    "evidence": [
+      {
+        "source_id": "2",
+        "pdf_pages": [
+          30,
+          36
+        ],
+        "evidence_type": "Özgün tarama"
+      },
+      {
+        "source_id": "3",
+        "pdf_pages": [
+          101,
+          108
+        ],
+        "evidence_type": "OCR ile okunan tarama"
+      }
+    ],
+    "required_information": "Doku ve yüzey bilgisi gerçekten mevcutsa.",
+    "limits_and_exceptions": "Aynı renk etiketi aynı kumaş etkisi demek değil; malzeme uydurulmaz.",
+    "proposed_layer": "RAG / doku ve renk",
+    "force": "soft_guidance",
+    "status": "CANDIDATE_NOT_DEPLOYED",
+    "scientific_validation": false,
+    "core01_disposition": "ARCHIVED_NOT_EXECUTED",
+    "core01_reason": "Needs data/adapter or separate review; not silently applied.",
+    "core02_disposition": "ARCHIVED_REPLACED_BY_APPROVED_F01_F40"
+  },
+  {
+    "id": "K09",
+    "statement": "Aynı tür iki desen için ölçek farkı klasik bir uyum yaklaşımıdır.",
+    "evidence": [
+      {
+        "source_id": "3",
+        "pdf_pages": [
+          72,
+          74
+        ],
+        "evidence_type": "Özgün tarama; metin ve görsel karşılaştırma"
+      }
+    ],
+    "required_information": "İki desenin türü ve göreli ölçeği görülebiliyorsa; klasik bağlam.",
+    "limits_and_exceptions": "Evrensel estetik yasa değil; kullanıcı tercihi üstün. Ölçek bilinmiyorsa bu gerekçe kullanılamaz.",
+    "proposed_layer": "RAG / koşullu desen kartı",
+    "force": "soft_guidance",
+    "status": "CANDIDATE_NOT_DEPLOYED",
+    "scientific_validation": false,
+    "core01_disposition": "PROTOTYPE_ACTIVE_CONDITIONAL_GUIDANCE",
+    "core01_reason": "Selected for bounded prototype; not scientifically validated.",
+    "core02_disposition": "ARCHIVED_REPLACED_BY_APPROVED_F01_F40"
+  },
+  {
+    "id": "K10",
+    "statement": "İki farklı baskın desende yakın ölçek klasik bir seçenek; iki çok küçük desende istisna vardır.",
+    "evidence": [
+      {
+        "source_id": "3",
+        "pdf_pages": [
+          75,
+          76
+        ],
+        "evidence_type": "Özgün tarama; metin ve görsel"
+      }
+    ],
+    "required_information": "Farklı desen türleri, ölçek ve baskınlık biliniyorsa.",
+    "limits_and_exceptions": "İki çok küçük desen için birinin belirgin büyümesi öneriliyor; K09 ile aynı koşul değildir.",
+    "proposed_layer": "RAG / koşullu desen kartı",
+    "force": "soft_guidance",
+    "status": "CANDIDATE_NOT_DEPLOYED",
+    "scientific_validation": false,
+    "core01_disposition": "ARCHIVED_NOT_EXECUTED",
+    "core01_reason": "Needs data/adapter or separate review; not silently applied.",
+    "core02_disposition": "ARCHIVED_REPLACED_BY_APPROVED_F01_F40"
+  },
+  {
+    "id": "K11",
+    "statement": "Üç veya daha çok desende hangi desenlerin aynı olduğu ayrıca önemlidir.",
+    "evidence": [
+      {
+        "source_id": "3",
+        "pdf_pages": [
+          78,
+          82
+        ],
+        "evidence_type": "Özgün tarama"
+      }
+    ],
+    "required_information": "Desen türü, sayısı, ölçeği ve kontrastı.",
+    "limits_and_exceptions": "Tek bir her zaman ölçek değiştir kuralına indirgenmez; karmaşık örnekler otomatik garanti değil.",
+    "proposed_layer": "RAG / desen karşılaştırması",
+    "force": "soft_guidance",
+    "status": "CANDIDATE_NOT_DEPLOYED",
+    "scientific_validation": false,
+    "core01_disposition": "ARCHIVED_NOT_EXECUTED",
+    "core01_reason": "Needs data/adapter or separate review; not silently applied.",
+    "core02_disposition": "ARCHIVED_REPLACED_BY_APPROVED_F01_F40"
+  },
+  {
+    "id": "K12",
+    "statement": "Ortak renk ve baskın/sade dengesi desen karışımı için pratik bir başlangıçtır.",
+    "evidence": [
+      {
+        "source_id": "4",
+        "pdf_pages": [
+          38,
+          38
+        ],
+        "evidence_type": "Bookey özet"
+      },
+      {
+        "source_id": "4",
+        "pdf_pages": [
+          96,
+          96
+        ],
+        "evidence_type": "Bookey soru-cevap"
+      }
+    ],
+    "required_information": "Desen ve renkler görülebiliyorsa.",
+    "limits_and_exceptions": "Daha özel desen koşullarının yerine zorunlu kural olarak geçmez.",
+    "proposed_layer": "RAG / genel desen kartı",
+    "force": "soft_guidance",
+    "status": "CANDIDATE_NOT_DEPLOYED",
+    "scientific_validation": false,
+    "core01_disposition": "ARCHIVED_NOT_EXECUTED",
+    "core01_reason": "Needs data/adapter or separate review; not silently applied.",
+    "core02_disposition": "ARCHIVED_REPLACED_BY_APPROVED_F01_F40"
+  },
+  {
+    "id": "K13",
+    "statement": "Aksesuarlar aynı renge birebir eşlenmek zorunda değildir.",
+    "evidence": [
+      {
+        "source_id": "4",
+        "pdf_pages": [
+          33,
+          35
+        ],
+        "evidence_type": "Bookey özet"
+      }
+    ],
+    "required_information": "Çanta-ayakkabı gibi ilgili parça çifti.",
+    "limits_and_exceptions": "Bu, bütün parça çiftlerinin hiçbir ilişkisi gerekmiyor anlamına gelmez; klasik kemer-ayakkabı başka bağlam.",
+    "proposed_layer": "RAG / aksesuar",
+    "force": "soft_guidance",
+    "status": "CANDIDATE_NOT_DEPLOYED",
+    "scientific_validation": false,
+    "core01_disposition": "ARCHIVED_NOT_EXECUTED",
+    "core01_reason": "Needs data/adapter or separate review; not silently applied.",
+    "core02_disposition": "ARCHIVED_REPLACED_BY_APPROVED_F01_F40"
+  },
+  {
+    "id": "K14",
+    "statement": "Birden fazla aksesuar kullanımı mümkündür; işlev ve vurgu birlikte düşünülmeli.",
+    "evidence": [
+      {
+        "source_id": "4",
+        "pdf_pages": [
+          89,
+          91
+        ],
+        "evidence_type": "Bookey soru-cevap"
+      },
+      {
+        "source_id": "3",
+        "pdf_pages": [
+          240,
+          244
+        ],
+        "evidence_type": "Özgün tarama"
+      }
+    ],
+    "required_information": "Aksesuar kimlikleri ve uyumlu giysi detayları mevcutsa.",
+    "limits_and_exceptions": "Sabit aksesuar sayısı veya her zaman tek odak zorunluluğu yok; fazla ürün kalitenin kendisi değil.",
+    "proposed_layer": "RAG / aksesuar rolleri",
+    "force": "soft_guidance",
+    "status": "CANDIDATE_NOT_DEPLOYED",
+    "scientific_validation": false,
+    "core01_disposition": "PROTOTYPE_ACTIVE_CONDITIONAL_GUIDANCE",
+    "core01_reason": "Selected for bounded prototype; not scientifically validated.",
+    "core02_disposition": "ARCHIVED_REPLACED_BY_APPROVED_F01_F40"
+  },
+  {
+    "id": "K15",
+    "statement": "İşlevsel çanta seçimi etkinlikle ilişkili olabilir.",
+    "evidence": [
+      {
+        "source_id": "4",
+        "pdf_pages": [
+          90,
+          90
+        ],
+        "evidence_type": "Bookey soru-cevap"
+      }
+    ],
+    "required_information": "Taşınacak eşya/etkinlik ve kayıtlı çanta bilgisi.",
+    "limits_and_exceptions": "Her iş için aynı çanta veya her akşam için clutch zorunlu değil; boyut bilinmiyorsa kapasite iddiası yok.",
+    "proposed_layer": "RAG / aksesuar bağlamı",
+    "force": "soft_guidance",
+    "status": "CANDIDATE_NOT_DEPLOYED",
+    "scientific_validation": false,
+    "core01_disposition": "ARCHIVED_NOT_EXECUTED",
+    "core01_reason": "Needs data/adapter or separate review; not silently applied.",
+    "core02_disposition": "ARCHIVED_REPLACED_BY_APPROVED_F01_F40"
+  },
+  {
+    "id": "K16",
+    "statement": "Yaka ve takı ilişkisi ancak gerçek giysi ayrıntıları biliniyorsa kullanılabilir.",
+    "evidence": [
+      {
+        "source_id": "4",
+        "pdf_pages": [
+          91,
+          91
+        ],
+        "evidence_type": "Bookey soru-cevap"
+      }
+    ],
+    "required_information": "Yaka tipi, ilgili takının türü/uzunluğu.",
+    "limits_and_exceptions": "Bu derlemedeki ikincil tavsiyeler evrensel ölçü standardı değil.",
+    "proposed_layer": "RAG / koşullu aksesuar",
+    "force": "soft_guidance",
+    "status": "CANDIDATE_NOT_DEPLOYED",
+    "scientific_validation": false,
+    "core01_disposition": "ARCHIVED_NOT_EXECUTED",
+    "core01_reason": "Needs data/adapter or separate review; not silently applied.",
+    "core02_disposition": "ARCHIVED_REPLACED_BY_APPROVED_F01_F40"
+  },
+  {
+    "id": "K17",
+    "statement": "Paça-bot birlikteliğinde genişlik ve boy, yalnız ürün adından daha belirleyicidir.",
+    "evidence": [
+      {
+        "source_id": "4",
+        "pdf_pages": [
+          92,
+          93
+        ],
+        "evidence_type": "Bookey soru-cevap"
+      },
+      {
+        "source_id": "3",
+        "pdf_pages": [
+          49,
+          53
+        ],
+        "evidence_type": "Özgün tarama"
+      }
+    ],
+    "required_information": "Gerçek paça boyu/genişliği, ayakkabı formu.",
+    "limits_and_exceptions": "Fotoğraf eksikse bacak boyu veya kişide oturuş sonucu çıkarma.",
+    "proposed_layer": "RAG / siluet",
+    "force": "soft_guidance",
+    "status": "CANDIDATE_NOT_DEPLOYED",
+    "scientific_validation": false,
+    "core01_disposition": "ARCHIVED_NOT_EXECUTED",
+    "core01_reason": "Needs data/adapter or separate review; not silently applied.",
+    "core02_disposition": "ARCHIVED_REPLACED_BY_APPROVED_F01_F40"
+  },
+  {
+    "id": "K18",
+    "statement": "Düz ayakkabı da şık bir görünümün parçası olabilir.",
+    "evidence": [
+      {
+        "source_id": "1",
+        "pdf_pages": [
+          43,
+          46
+        ],
+        "evidence_type": "Bookey özet"
+      }
+    ],
+    "required_information": "Duruma uygun kayıtlı ayakkabı ve kullanıcının tercihi.",
+    "limits_and_exceptions": "Bütün düz ayakkabılar her toplantıya uygun veya rahatlık garantili değil.",
+    "proposed_layer": "RAG / ayakkabı kapsamı",
+    "force": "soft_guidance",
+    "status": "CANDIDATE_NOT_DEPLOYED",
+    "scientific_validation": false,
+    "core01_disposition": "ARCHIVED_NOT_EXECUTED",
+    "core01_reason": "Needs data/adapter or separate review; not silently applied.",
+    "core02_disposition": "ARCHIVED_REPLACED_BY_APPROVED_F01_F40"
+  },
+  {
+    "id": "K19",
+    "statement": "İş kıyafeti kurum kültürü ve etkinlik bağlamına bağlıdır.",
+    "evidence": [
+      {
+        "source_id": "5",
+        "pdf_pages": [
+          69,
+          74
+        ],
+        "evidence_type": "Bookey özet"
+      },
+      {
+        "source_id": "3",
+        "pdf_pages": [
+          267,
+          288
+        ],
+        "evidence_type": "Özgün tarama"
+      }
+    ],
+    "required_information": "Bilinen dress code veya kullanıcının açıkladığı ortam.",
+    "limits_and_exceptions": "Meslek veya toplantı sözcüğü tek başına smokin/takım zorunluluğu kurmaz.",
+    "proposed_layer": "context / resmiyet",
+    "force": "soft_guidance",
+    "status": "CANDIDATE_NOT_DEPLOYED",
+    "scientific_validation": false,
+    "core01_disposition": "PROTOTYPE_ACTIVE_CONDITIONAL_GUIDANCE",
+    "core01_reason": "Selected for bounded prototype; not scientifically validated.",
+    "core02_disposition": "ARCHIVED_REPLACED_BY_APPROVED_F01_F40"
+  },
+  {
+    "id": "K20",
+    "statement": "Aynı görünümün bütün parçalarının aynı resmiyet kategorisinde olması zorunlu değildir.",
+    "evidence": [
+      {
+        "source_id": "1",
+        "pdf_pages": [
+          43,
+          46
+        ],
+        "evidence_type": "Bookey özet"
+      },
+      {
+        "source_id": "3",
+        "pdf_pages": [
+          271,
+          282
+        ],
+        "evidence_type": "Özgün tarama"
+      }
+    ],
+    "required_information": "Kullanım bağlamı ve parça detayları.",
+    "limits_and_exceptions": "Bilinçli karışım ile açık dress code ihlali ayrılmalı.",
+    "proposed_layer": "RAG / resmiyet dengesi",
+    "force": "soft_guidance",
+    "status": "CANDIDATE_NOT_DEPLOYED",
+    "scientific_validation": false,
+    "core01_disposition": "ARCHIVED_NOT_EXECUTED",
+    "core01_reason": "Needs data/adapter or separate review; not silently applied.",
+    "core02_disposition": "ARCHIVED_REPLACED_BY_APPROVED_F01_F40"
+  },
+  {
+    "id": "K21",
+    "statement": "Takım ceketi ile ayrı blazer/spor ceket eş anlamlı değildir.",
+    "evidence": [
+      {
+        "source_id": "3",
+        "pdf_pages": [
+          109,
+          128
+        ],
+        "evidence_type": "Özgün tarama"
+      },
+      {
+        "source_id": "3",
+        "pdf_pages": [
+          283,
+          283
+        ],
+        "evidence_type": "Özgün tarama"
+      }
+    ],
+    "required_information": "Takım üyeliği, kumaş ve detaylar biliniyorsa.",
+    "limits_and_exceptions": "Her takım ceketi ayrı kullanılamaz veya hiç kullanılamaz şeklinde mutlak karar yok.",
+    "proposed_layer": "RAG / terim ve kullanım",
+    "force": "soft_guidance",
+    "status": "CANDIDATE_NOT_DEPLOYED",
+    "scientific_validation": false,
+    "core01_disposition": "ARCHIVED_NOT_EXECUTED",
+    "core01_reason": "Needs data/adapter or separate review; not silently applied.",
+    "core02_disposition": "ARCHIVED_REPLACED_BY_APPROVED_F01_F40"
+  },
+  {
+    "id": "K22",
+    "statement": "Bir görünümün odak parçası pantolon veya gömlek de olabilir.",
+    "evidence": [
+      {
+        "source_id": "3",
+        "pdf_pages": [
+          124,
+          124
+        ],
+        "evidence_type": "Özgün tarama"
+      },
+      {
+        "source_id": "3",
+        "pdf_pages": [
+          149,
+          149
+        ],
+        "evidence_type": "Özgün tarama"
+      }
+    ],
+    "required_information": "Desen ve görsel baskınlık bilgisi.",
+    "limits_and_exceptions": "Bütün üstleri desenli, bütün altları düz veya her aksesuarı baskın yapmak zorunlu değil.",
+    "proposed_layer": "RAG / odak dağılımı",
+    "force": "soft_guidance",
+    "status": "CANDIDATE_NOT_DEPLOYED",
+    "scientific_validation": false,
+    "core01_disposition": "ARCHIVED_NOT_EXECUTED",
+    "core01_reason": "Needs data/adapter or separate review; not silently applied.",
+    "core02_disposition": "ARCHIVED_REPLACED_BY_APPROVED_F01_F40"
+  },
+  {
+    "id": "K23",
+    "statement": "Kumaşın hava uygunluğu yalnız lif adına bağlanmamalı.",
+    "evidence": [
+      {
+        "source_id": "3",
+        "pdf_pages": [
+          101,
+          108
+        ],
+        "evidence_type": "Özgün tarama"
+      }
+    ],
+    "required_information": "Kumaş yapısı, ağırlığı, astarı ve hava bilgisi varsa.",
+    "limits_and_exceptions": "Yün=kış, pamuk=yaz gibi mutlak eşleme veya kaynakta olmayan derece eşiği yok.",
+    "proposed_layer": "context / hava sınırları",
+    "force": "soft_guidance",
+    "status": "CANDIDATE_NOT_DEPLOYED",
+    "scientific_validation": false,
+    "core01_disposition": "PROTOTYPE_ACTIVE_CONDITIONAL_GUIDANCE",
+    "core01_reason": "Selected for bounded prototype; not scientifically validated.",
+    "core02_disposition": "ARCHIVED_REPLACED_BY_APPROVED_F01_F40"
+  },
+  {
+    "id": "K24",
+    "statement": "Doku eşleşmesi, bazı klasik birleşimleri açıklayabilir.",
+    "evidence": [
+      {
+        "source_id": "3",
+        "pdf_pages": [
+          168,
+          168
+        ],
+        "evidence_type": "Özgün tarama"
+      },
+      {
+        "source_id": "3",
+        "pdf_pages": [
+          188,
+          189
+        ],
+        "evidence_type": "Özgün tarama"
+      }
+    ],
+    "required_information": "Bilinen yüzey/doku ve kullanım bağlamı.",
+    "limits_and_exceptions": "Görselden bilinmeyen lif veya kalınlık uydurulmaz; klasik örnek genel yasa değil.",
+    "proposed_layer": "RAG / doku",
+    "force": "soft_guidance",
+    "status": "CANDIDATE_NOT_DEPLOYED",
+    "scientific_validation": false,
+    "core01_disposition": "ARCHIVED_NOT_EXECUTED",
+    "core01_reason": "Needs data/adapter or separate review; not silently applied.",
+    "core02_disposition": "ARCHIVED_REPLACED_BY_APPROVED_F01_F40"
+  },
+  {
+    "id": "K25",
+    "statement": "Süet tek bir hava mevsimine kapatılmamalı.",
+    "evidence": [
+      {
+        "source_id": "3",
+        "pdf_pages": [
+          212,
+          213
+        ],
+        "evidence_type": "Özgün tarama"
+      }
+    ],
+    "required_information": "Ayakkabı yüzeyi ve hava koşulları biliniyorsa.",
+    "limits_and_exceptions": "Yıl boyu stil kullanımı yağmurda dayanıklılık kanıtı değildir.",
+    "proposed_layer": "RAG / ayakkabı",
+    "force": "soft_guidance",
+    "status": "CANDIDATE_NOT_DEPLOYED",
+    "scientific_validation": false,
+    "core01_disposition": "ARCHIVED_NOT_EXECUTED",
+    "core01_reason": "Needs data/adapter or separate review; not silently applied.",
+    "core02_disposition": "ARCHIVED_REPLACED_BY_APPROVED_F01_F40"
+  },
+  {
+    "id": "K26",
+    "statement": "Oxford, Derby ve brogue farklı sınıflandırma düzeylerine işaret edebilir.",
+    "evidence": [
+      {
+        "source_id": "3",
+        "pdf_pages": [
+          206,
+          209
+        ],
+        "evidence_type": "Özgün tarama"
+      }
+    ],
+    "required_information": "Bağcık yapısı ve süsleme ayrıntısı.",
+    "limits_and_exceptions": "Brogue her zaman tek tür yapı değildir; yalnız ayakkabı üst kategorisi resmiyet için yetersiz.",
+    "proposed_layer": "RAG / terim sözlüğü",
+    "force": "soft_guidance",
+    "status": "CANDIDATE_NOT_DEPLOYED",
+    "scientific_validation": false,
+    "core01_disposition": "ARCHIVED_NOT_EXECUTED",
+    "core01_reason": "Needs data/adapter or separate review; not silently applied.",
+    "core02_disposition": "ARCHIVED_REPLACED_BY_APPROVED_F01_F40"
+  },
+  {
+    "id": "K27",
+    "statement": "Çorap renk ve dokusu pantolon, ayakkabı ve bütün görünümle ilişkilendirilebilir.",
+    "evidence": [
+      {
+        "source_id": "3",
+        "pdf_pages": [
+          186,
+          194
+        ],
+        "evidence_type": "Özgün tarama"
+      }
+    ],
+    "required_information": "Kayıtlı çorap ve gerekli renk/doku bilgisi.",
+    "limits_and_exceptions": "Birebir ayakkabı rengi tek seçenek değil; kayıtsız parça kimliği seçilemez.",
+    "proposed_layer": "RAG / tamamlayıcı",
+    "force": "soft_guidance",
+    "status": "CANDIDATE_NOT_DEPLOYED",
+    "scientific_validation": false,
+    "core01_disposition": "ARCHIVED_NOT_EXECUTED",
+    "core01_reason": "Needs data/adapter or separate review; not silently applied.",
+    "core02_disposition": "ARCHIVED_REPLACED_BY_APPROVED_F01_F40"
+  },
+  {
+    "id": "K28",
+    "statement": "Kemer, askı ve bel yapısı birlikte düşünülmeli.",
+    "evidence": [
+      {
+        "source_id": "3",
+        "pdf_pages": [
+          125,
+          127
+        ],
+        "evidence_type": "Özgün tarama"
+      },
+      {
+        "source_id": "3",
+        "pdf_pages": [
+          234,
+          239
+        ],
+        "evidence_type": "Özgün tarama"
+      }
+    ],
+    "required_information": "Bel yapısı, kayıtlı kemer/askı ve kullanım niyeti.",
+    "limits_and_exceptions": "Her pantolona kemer veya aynı işlev için hem kemer hem askı zorunlu değil.",
+    "proposed_layer": "RAG / aksesuar işlevi",
+    "force": "soft_guidance",
+    "status": "CANDIDATE_NOT_DEPLOYED",
+    "scientific_validation": false,
+    "core01_disposition": "ARCHIVED_NOT_EXECUTED",
+    "core01_reason": "Needs data/adapter or separate review; not silently applied.",
+    "core02_disposition": "ARCHIVED_REPLACED_BY_APPROVED_F01_F40"
+  },
+  {
+    "id": "K29",
+    "statement": "Kol düğmesi, kravat iğnesi gibi aksesuarlar teknik ön koşula sahiptir.",
+    "evidence": [
+      {
+        "source_id": "3",
+        "pdf_pages": [
+          240,
+          243
+        ],
+        "evidence_type": "Özgün tarama"
+      }
+    ],
+    "required_information": "Uygun manşet veya gerçek kravat bulunması.",
+    "limits_and_exceptions": "İlgili parça yoksa sırf kombin zenginleşsin diye eklenmez.",
+    "proposed_layer": "RAG / koşullu aksesuar",
+    "force": "soft_guidance",
+    "status": "CANDIDATE_NOT_DEPLOYED",
+    "scientific_validation": false,
+    "core01_disposition": "PROTOTYPE_ACTIVE_CONDITIONAL_GUIDANCE",
+    "core01_reason": "Selected for bounded prototype; not scientifically validated.",
+    "core02_disposition": "ARCHIVED_REPLACED_BY_APPROVED_F01_F40"
+  },
+  {
+    "id": "K30",
+    "statement": "Black tie, white tie ve genel şıklık aynı talep değildir.",
+    "evidence": [
+      {
+        "source_id": "3",
+        "pdf_pages": [
+          245,
+          266
+        ],
+        "evidence_type": "Özgün tarama"
+      }
+    ],
+    "required_information": "Kullanıcının açık davet/dress code bilgisi.",
+    "limits_and_exceptions": "Etkinlik adından kesin protokol veya dolapta olmayan ürün çıkarma.",
+    "proposed_layer": "context / etkinlik",
+    "force": "soft_guidance",
+    "status": "CANDIDATE_NOT_DEPLOYED",
+    "scientific_validation": false,
+    "core01_disposition": "ARCHIVED_NOT_EXECUTED",
+    "core01_reason": "Needs data/adapter or separate review; not silently applied.",
+    "core02_disposition": "ARCHIVED_REPLACED_BY_APPROVED_F01_F40"
+  },
+  {
+    "id": "K31",
+    "statement": "Anahtar, temel ve iddialı parça rolleri kombin içinde değişebilir.",
+    "evidence": [
+      {
+        "source_id": "5",
+        "pdf_pages": [
+          56,
+          60
+        ],
+        "evidence_type": "Bookey özet"
+      }
+    ],
+    "required_information": "Bütün adayın renk, desen ve kullanım rolü.",
+    "limits_and_exceptions": "Sabit resmiyet merdiveni veya değişmez ürün etiketi değil.",
+    "proposed_layer": "RAG / rol ontolojisi",
+    "force": "soft_guidance",
+    "status": "CANDIDATE_NOT_DEPLOYED",
+    "scientific_validation": false,
+    "core01_disposition": "ARCHIVED_NOT_EXECUTED",
+    "core01_reason": "Needs data/adapter or separate review; not silently applied.",
+    "core02_disposition": "ARCHIVED_REPLACED_BY_APPROVED_F01_F40"
+  },
+  {
+    "id": "K32",
+    "statement": "Bir formüldeki matematiksel kombin sayısı iyi kombin sayısı değildir.",
+    "evidence": [
+      {
+        "source_id": "5",
+        "pdf_pages": [
+          64,
+          68
+        ],
+        "evidence_type": "Bookey özet"
+      }
+    ],
+    "required_information": "Rol adayları ve sonrasında uyum denetimi.",
+    "limits_and_exceptions": "Çarpım sayısı model başarısı veya kişisel beğeni yüzdesi olarak raporlanmaz.",
+    "proposed_layer": "değerlendirme / aday üretimi",
+    "force": "soft_guidance",
+    "status": "CANDIDATE_NOT_DEPLOYED",
+    "scientific_validation": false,
+    "core01_disposition": "ARCHIVED_NOT_EXECUTED",
+    "core01_reason": "Needs data/adapter or separate review; not silently applied.",
+    "core02_disposition": "ARCHIVED_REPLACED_BY_APPROVED_F01_F40"
+  },
+  {
+    "id": "K33",
+    "statement": "Fotoğrafta beğenilen görünüm ile kişinin gerçekten giymeyi sevdiği görünüm farklı olabilir.",
+    "evidence": [
+      {
+        "source_id": "5",
+        "pdf_pages": [
+          37,
+          46
+        ],
+        "evidence_type": "Bookey özet"
+      }
+    ],
+    "required_information": "Kullanıcının açık geri bildirimi.",
+    "limits_and_exceptions": "Beğeni sinyali onay olmadan kalıcı profile çevrilmez.",
+    "proposed_layer": "context / kişiselleştirme",
+    "force": "soft_guidance",
+    "status": "CANDIDATE_NOT_DEPLOYED",
+    "scientific_validation": false,
+    "core01_disposition": "ARCHIVED_NOT_EXECUTED",
+    "core01_reason": "Needs data/adapter or separate review; not silently applied.",
+    "core02_disposition": "ARCHIVED_REPLACED_BY_APPROVED_F01_F40"
+  },
+  {
+    "id": "K34",
+    "statement": "Oturuş ve hareket rahatlığı kullanıcı üzerinde veya açık geri bildirimle kontrol edilir.",
+    "evidence": [
+      {
+        "source_id": "5",
+        "pdf_pages": [
+          102,
+          106
+        ],
+        "evidence_type": "Bookey özet"
+      },
+      {
+        "source_id": "3",
+        "pdf_pages": [
+          61,
+          66
+        ],
+        "evidence_type": "Özgün tarama"
+      }
+    ],
+    "required_information": "Giyen kişiye ait doğrulanmış bilgi.",
+    "limits_and_exceptions": "Ürün görüntüsü tek başına kişisel rahatlık veya beden uyumu kanıtı değildir.",
+    "proposed_layer": "context / belirsizlik",
+    "force": "soft_guidance",
+    "status": "CANDIDATE_NOT_DEPLOYED",
+    "scientific_validation": false,
+    "core01_disposition": "PROTOTYPE_ACTIVE_CONDITIONAL_GUIDANCE",
+    "core01_reason": "Selected for bounded prototype; not scientifically validated.",
+    "core02_disposition": "ARCHIVED_REPLACED_BY_APPROVED_F01_F40"
+  },
+  {
+    "id": "K35",
+    "statement": "Kalite; kumaş, dikiş, yapı, astar ve ayrıntıların birlikte değerlendirilmesini gerektirir.",
+    "evidence": [
+      {
+        "source_id": "5",
+        "pdf_pages": [
+          99,
+          101
+        ],
+        "evidence_type": "Bookey özet"
+      }
+    ],
+    "required_information": "Doğrulanmış ürün bilgisi veya fiziksel inceleme.",
+    "limits_and_exceptions": "Marka, fiyat, renk veya tek fotoğraf kalite garantisi değil.",
+    "proposed_layer": "context / özellik güvenilirliği",
+    "force": "soft_guidance",
+    "status": "CANDIDATE_NOT_DEPLOYED",
+    "scientific_validation": false,
+    "core01_disposition": "ARCHIVED_NOT_EXECUTED",
+    "core01_reason": "Needs data/adapter or separate review; not silently applied.",
+    "core02_disposition": "ARCHIVED_REPLACED_BY_APPROVED_F01_F40"
+  },
+  {
+    "id": "K36",
+    "statement": "Kapsül dolap sayıları ve palet genişliği, tek önerinin zorunlu kuralları değildir.",
+    "evidence": [
+      {
+        "source_id": "5",
+        "pdf_pages": [
+          61,
+          63
+        ],
+        "evidence_type": "Bookey özet"
+      },
+      {
+        "source_id": "5",
+        "pdf_pages": [
+          78,
+          81
+        ],
+        "evidence_type": "Bookey özet"
+      }
+    ],
+    "required_information": "Dolap planlama bağlamı.",
+    "limits_and_exceptions": "20–40 parça veya 6–12 renk kullanıcıya ya da kombine katı kota olarak uygulanmaz.",
+    "proposed_layer": "context / kaynak sınırı",
+    "force": "soft_guidance",
+    "status": "CANDIDATE_NOT_DEPLOYED",
+    "scientific_validation": false,
+    "core01_disposition": "ARCHIVED_NOT_EXECUTED",
+    "core01_reason": "Needs data/adapter or separate review; not silently applied.",
+    "core02_disposition": "ARCHIVED_REPLACED_BY_APPROVED_F01_F40"
+  },
+  {
+    "id": "K37",
+    "statement": "Kişisel renk mevsimi ve meteorolojik mevsim ayrı kavramlardır.",
+    "evidence": [
+      {
+        "source_id": "2",
+        "pdf_pages": [
+          48,
+          53
+        ],
+        "evidence_type": "Özgün tarama"
+      }
+    ],
+    "required_information": "Hangi season alanından söz edildiği açık olmalı.",
+    "limits_and_exceptions": "Kişisel palet giysinin ısı, yağmur veya sıcaklık uygunluğunu belirlemez.",
+    "proposed_layer": "context / alan ayrımı",
+    "force": "soft_guidance",
+    "status": "CANDIDATE_NOT_DEPLOYED",
+    "scientific_validation": false,
+    "core01_disposition": "PROTOTYPE_ACTIVE_CONDITIONAL_GUIDANCE",
+    "core01_reason": "Selected for bounded prototype; not scientifically validated.",
+    "core02_disposition": "ARCHIVED_REPLACED_BY_APPROVED_F01_F40"
+  },
+  {
+    "id": "K38",
+    "statement": "Taranmış paletlerin renkleri hassas sayısal referans olarak kullanılmamalı.",
+    "evidence": [
+      {
+        "source_id": "2",
+        "pdf_pages": [
+          5,
+          6
+        ],
+        "evidence_type": "Cornell önsözü"
+      },
+      {
+        "source_id": "2",
+        "pdf_pages": [
+          172,
+          176
+        ],
+        "evidence_type": "Görsel tablolar"
+      }
+    ],
+    "required_information": "Tarama ve kaynak niteliği.",
+    "limits_and_exceptions": "Boya adı, renk çubuğu veya ekran görünümü kalibre edilmiş HEX/ten ölçümü değil.",
+    "proposed_layer": "veri hazırlama / köken",
+    "force": "soft_guidance",
+    "status": "CANDIDATE_NOT_DEPLOYED",
+    "scientific_validation": false,
+    "core01_disposition": "ARCHIVED_NOT_EXECUTED",
+    "core01_reason": "Needs data/adapter or separate review; not silently applied.",
+    "core02_disposition": "ARCHIVED_REPLACED_BY_APPROVED_F01_F40"
+  },
+  {
+    "id": "K39",
+    "statement": "Giyim parçası, lif, dokuma, yüzey ve desen ayrı terim alanlarıdır.",
+    "evidence": [
+      {
+        "source_id": "3",
+        "pdf_pages": [
+          290,
+          318
+        ],
+        "evidence_type": "OCR kısıtlı sözlük; 306 görsel kontrol"
+      },
+      {
+        "source_id": "4",
+        "pdf_pages": [
+          29,
+          30
+        ],
+        "evidence_type": "Bookey özet"
+      }
+    ],
+    "required_information": "Terim eşleme ve doğrulanmış ürün bilgisi.",
+    "limits_and_exceptions": "Her sözlük maddesi otomatik doğrulanmış değil; ekoseyi lif veya kumaş gramajı sayma.",
+    "proposed_layer": "RAG / ontoloji",
+    "force": "soft_guidance",
+    "status": "CANDIDATE_NOT_DEPLOYED",
+    "scientific_validation": false,
+    "core01_disposition": "ARCHIVED_NOT_EXECUTED",
+    "core01_reason": "Needs data/adapter or separate review; not silently applied.",
+    "core02_disposition": "ARCHIVED_REPLACED_BY_APPROVED_F01_F40"
+  },
+  {
+    "id": "K40",
+    "statement": "Kullanıcının kendi beğenisi stil önerisinin yönünü değiştirebilir.",
+    "evidence": [
+      {
+        "source_id": "1",
+        "pdf_pages": [
+          52,
+          54
+        ],
+        "evidence_type": "Bookey özet"
+      },
+      {
+        "source_id": "5",
+        "pdf_pages": [
+          22,
+          24
+        ],
+        "evidence_type": "Bookey özet"
+      }
+    ],
+    "required_information": "Açık tercih veya geri bildirim.",
+    "limits_and_exceptions": "Kaynak tavsiyesi açık kimlik/kilit/hava güvenliği koşullarını ihlal izni vermez.",
+    "proposed_layer": "context / tercih önceliği",
+    "force": "soft_guidance",
+    "status": "CANDIDATE_NOT_DEPLOYED",
+    "scientific_validation": false,
+    "core01_disposition": "ARCHIVED_NOT_EXECUTED",
+    "core01_reason": "Needs data/adapter or separate review; not silently applied.",
+    "core02_disposition": "ARCHIVED_REPLACED_BY_APPROVED_F01_F40"
+  },
+  {
+    "id": "W01",
+    "statement": "Palet benzerliğini bütün kombin kararına yardımcı, yumuşak referans olarak kullan.",
+    "source": "W1",
+    "required_information": "Giysi renkleri, belirsizlikleri ve parça rolleri.",
+    "exception": "Palet dışı birleşim otomatik kötü sayılmaz.",
+    "origin": "Sitenin varlığından hareketle önerdiğimiz tasarım; doğrulanmış estetik performans sonucu değil.",
+    "status": "CANDIDATE_NOT_DEPLOYED",
+    "core01_disposition": "ARCHIVED_NOT_EXECUTED",
+    "core01_reason": "Needs data/adapter or separate review; not silently applied.",
+    "core02_disposition": "ARCHIVED_REPLACED_BY_APPROVED_F01_F40"
+  },
+  {
+    "id": "W02",
+    "statement": "Beyaz temizleme zeminini giysi renk ölçümünden ayırırken gerçek beyaz giysiyi koru.",
+    "source": "W1",
+    "required_information": "Ön plan maskesi ve renk ölçüm yöntemi.",
+    "exception": "Bütün beyaz pikselleri silmek uygun değil.",
+    "origin": "GardropAI için mühendislik çıkarımı; site tarafından verilmiş bir giysi segmentasyon kuralı değil.",
+    "status": "CANDIDATE_NOT_DEPLOYED",
+    "core01_disposition": "ARCHIVED_NOT_EXECUTED",
+    "core01_reason": "Needs data/adapter or separate review; not silently applied.",
+    "core02_disposition": "ARCHIVED_REPLACED_BY_APPROVED_F01_F40"
+  },
+  {
+    "id": "W03",
+    "statement": "Dijital palet renklerini kalibre edilmiş fiziksel giysi rengiyle özdeş sayma.",
+    "source": "W1-data",
+    "required_information": "Tutarlı renk temsili ve güvenilir ön plan renkleri.",
+    "exception": "D50 Lab ve başka temsiller dönüşüm kontrolü olmadan aynı mesafe hesabına girmez.",
+    "origin": "Veri açıklamasındaki dönüşüm sınırlamasından ve bizim eşleme tasarımımızdan çıkarım.",
+    "status": "CANDIDATE_NOT_DEPLOYED",
+    "core01_disposition": "ARCHIVED_NOT_EXECUTED",
+    "core01_reason": "Needs data/adapter or separate review; not silently applied.",
+    "core02_disposition": "ARCHIVED_REPLACED_BY_APPROVED_F01_F40"
+  }
+]

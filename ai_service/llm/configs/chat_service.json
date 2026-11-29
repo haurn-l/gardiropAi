@@ -1,0 +1,20 @@
+{
+  "host": "127.0.0.1",
+  "port": 8002,
+  "runtime_config": "configs/outfit_demo.local.json",
+  "narrator_config": "configs/narrator_http.local.json",
+  "api_key_file": "configs/chat_key.local",
+  "feature_cache": "outputs/chat_features",
+  "feature_device": "cpu",
+  "query_device": "cpu",
+  "query_precision": "fp32",
+  "scorer_device": "cpu",
+  "warmup": true,
+  "allowed_image_origins": [
+    "http://127.0.0.1:8080"
+  ],
+  "image_timeout_seconds": 10,
+  "max_image_bytes": 12582912,
+  "query_loader": "text_only",
+  "query_cache_capacity": 128
+}

@@ -1,0 +1,76 @@
+TARİHSEL AŞAMA NOTU — Güncel profil, kurulum kapsamı ve başlık alanları için
+README.md ve HTTP_KULLANIM.txt dosyalarını esas alın.
+
+GARDIROP - QWEN3.5-0.8B AÇIKLAMA KATMANI
+
+Akış
+Kullanıcı isteği/hava -> mevcut RAG -> metin koşullu outfit seçimi -> aynı
+oturum/sürümde seçimi kaydetme -> kartlara dayanan Türkçe anlatım planı ->
+Qwen ile dil düzenlemesi -> çıktı kontrolleri -> açıklama ve bir küçük tavsiye.
+
+Küçük modelin görevi
+Qwen'e bütün dolap veya kartlardaki alternatif kıyafet örnekleri verilmez.
+Anlatım planı gerçekten seçilmiş parçalardan ve uygulanabilir stil kartlarının
+editoryal yorumlarından hazırlanır. Tam kart metinleri RAG'de ve denetlenebilir
+bağlam paketinde korunur. Planın her cümlesi ilgili parça/kart kimliğine bağlıdır.
+Qwen paragrafın dilini düzenler; kıyafet seçmez. Bu aşama prompt/context öğretimidir;
+model ağırlıklarına fine-tuning uygulanmadı. Hedef yaklaşık 60-90 Türkçe kelimedir.
+Tavsiyeler seçilen parçalara uygun onaylı küçük tavsiyelerden gelir.
+
+Kurulum ve doğrulama
+  cd /home/enes/Projects/gardiropAi/ai_service/llm
+  make narrator-prepare
+  make narrator-check
+  make check
+  make smoke-narration
+  make demo-narration
+
+Bu bilgisayarda hazırlık zaten yapıldıysa narrator-check ve demo-narration yeterli.
+UV kullanılamıyorsa çekirdek komutlarında PYTHON="./.venv/bin/python"
+RUFF="./.venv/bin/ruff" verilebilir. demo-narration, mevcut görüntü ortamının
+Python'uyla RAG ve seçimi çalıştırır; Qwen ayrı bir worker/ortamda açılır.
+Modelin dosyaları sabit commit ve SHA256 ile doğrulanır. Çıkarım tamamen yereldir;
+çalışma sırasında indirme ve trust_remote_code yoktur.
+
+Mevcut bağımlılıklar
+Transformers 5.24.1 yalnız .runtime/qwen35/env içine kurulur. Torch, mevcut
+clothing_pipeline/.venv kurulumundan salt okunur .pth referansıyla kullanılır.
+Görüntü ortamı güncellenmez. O ortam taşınırsa/silinirse narrator-prepare yeniden
+çalıştırılarak Torch referansı yenilenir. Yeni kurulumda internet ve uv/curl gerekir.
+Ortam/gerçek paket sürümleri .runtime/qwen35/runtime_provenance.json içinde bulunur.
+
+Çalışma ömrü
+QwenNarrator bir kez oluşturulur; worker modelini bir kez yükler ve birden fazla
+açıklamaya hizmet eder. Açıklama çağrıları sıraya alınır. Aynı sahip/oturum/sürüm,
+bağlam ve model için başarılı sonuç yeniden kullanılabilir. Hatalı üretimler önbelleğe alınmaz. demo komutu bitince worker kapanır.
+İleride HTTP servisi, bu nesneyi uygulama yaşam döngüsü boyunca açık tutmalıdır.
+Şu anda bu katman bir HTTP/backend veya mobil entegrasyonu değildir.
+
+Kontroller ve sınırlar
+Başka kişinin oturumu, eski sürüm/dolap/politika ve üretim sırasında değişen
+oturum reddedilir. Açıklama seçilmiş kombini değiştiremez. Renk, malzeme,
+kıyafet adı, bazı doğrudan renk-parça eşleşmeleri, uzunluk, bilinen dil hataları
+ve temelsiz garantiler sözcük tabanlı kontrollerden geçer. Bunlar eksiksiz bir
+anlamsal doğruluk ispatı değildir; yeni senaryolarda insan incelemesi gerekir.
+Bir düzeltme denemesi yapılır; kabul edilmeyen çıktı yerine doğrulanmış editoryal
+plan döndürülür ve status=FALLBACK açıkça kaydedilir. Bu metin Qwen çıktısı gibi
+etiketlenmez. status=GENERATED kabul edilen Qwen paragrafıdır.
+
+Hava durumu
+temperature_c ve thermal_context çekirdekte kullanılır. Kar ihtimali condition
+metninde saklanır; su geçirmezlik veya kar uygunluğu garantisine dönüştürülmez.
+
+Raporlar ve maliyet
+demo-narration raporu configs/narration_demo.local.json içindeki output klasörüne
+yazılır. narration alanı açıklama, tavsiye, gerçek token sayıları, ilk token süresi,
+model çağrı süresi, tekrarlar, kaynak kartlar ve sürüm bağını içerir. İstenirse
+yerel narrator.local.json'a audit_path eklenerek ham model çıktıları özel yerel
+JSONL dosyasında tutulabilir. Bu kayıtlar paylaşılmadan önce kontrol edilmelidir.
+Ücretli API çağrısı yoktur; elektrik maliyeti ölçülmez.
+
+Optimizasyon
+Thinking kapalıdır. GPU varsa auto -> CUDA/FP16; bu doğrulama oturumunda GPU
+sürücüsü erişilemediği için CPU/FP32 kullanılmıştır. Tam resmî VLM yüklenir ama
+görüntü kodlaması yapılmaz. FP8, hızlı DeltaNet çekirdekleri, ilk istek warmup,
+servis kuyrukları ve görüntü modelleriyle ortak GPU belleği sonraki aşamadır.
+CPU süreleri optimize edilmiş GPU performansı olarak değerlendirilmemelidir.

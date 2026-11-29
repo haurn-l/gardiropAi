@@ -50,7 +50,7 @@ def main() -> None:
         data = taxonomy.json()
         assert live.json()["status"] == "ALIVE"
         assert live.json()["photoProcessingAvailable"] is False
-        assert len(data["categories"]) == 3
+        assert len(data["categories"]) == 5
         assert len(data["subCategories"]) == 20
         assert data["embeddingDimension"] == 1536
         assert [item["classId"] for item in data["subCategories"]] == list(range(20))

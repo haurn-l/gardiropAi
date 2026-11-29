@@ -7,6 +7,7 @@ import gradio as gr
 from PIL import Image
 from pydantic import ValidationError
 
+from gardirop_ai_clothing.api_contracts import build_taxonomy
 from gardirop_ai_clothing.demo_controller import DemoController
 from gardirop_ai_clothing.errors import (
     ClothingPipelineError,
@@ -17,7 +18,7 @@ from gardirop_ai_clothing.errors import (
 from gardirop_ai_clothing.image.io import composite_rgba_on_white
 
 LOG = logging.getLogger(__name__)
-CATEGORIES = [("Üst giyim", "üst"), ("Alt giyim", "alt"), ("Dış giyim", "dış")]
+CATEGORIES = [(row.label, row.code.to_internal().value) for row in build_taxonomy().categories]
 ROTATIONS = [("Değiştirme", 0), ("Sola çevir", 90), ("Sağa çevir", -90), ("Ters çevir", 180)]
 
 

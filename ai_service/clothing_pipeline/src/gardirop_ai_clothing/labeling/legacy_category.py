@@ -116,6 +116,9 @@ class CategoryClassifier:
             class_id for class_id, (category, _) in enumerate(TAXONOMY) if category == main_category
         ]
 
+        if not allowed:
+            raise ValueError("Legacy classifier supports only its three trained parents.")
+
         ranked = sorted(
             allowed,
             key=lambda class_id: (-scores[class_id], class_id),

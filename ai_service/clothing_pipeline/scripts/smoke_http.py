@@ -21,7 +21,13 @@ from gardirop_ai_clothing.api_auth import load_api_key
 from gardirop_ai_clothing.config import get_settings
 
 ROOT = Path(__file__).resolve().parents[1]
-CATEGORIES = {"1": "UST_GIYIM", "2": "ALT_GIYIM", "3": "DIS_GIYIM"}
+CATEGORIES = {
+    "1": "UST_GIYIM",
+    "2": "ALT_GIYIM",
+    "3": "DIS_GIYIM",
+    "4": "AYAKKABI",
+    "5": "AKSESUAR",
+}
 
 
 def choose_path(value, prompt):
@@ -96,7 +102,7 @@ def run(args, output, report):
     back = choose_path(args.back, "Arka fotoğrafın tam dosya yolu: ")
     category = args.category
     if category is None:
-        answer = input("Ana kategori [1: üst, 2: alt, 3: dış]: ").strip()
+        answer = input("Ana kategori [1: üst, 2: alt, 3: dış, 4: ayakkabı, 5: aksesuar]: ").strip()
         category = CATEGORIES.get(answer, answer)
     if category not in CATEGORIES.values():
         raise ValueError("Ana kategori UST_GIYIM, ALT_GIYIM veya DIS_GIYIM olmalı.")

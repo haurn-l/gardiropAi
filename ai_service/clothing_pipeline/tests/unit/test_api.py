@@ -20,6 +20,8 @@ def client():
         ("UST_GIYIM", MainCategory.UPPER),
         ("ALT_GIYIM", MainCategory.LOWER),
         ("DIS_GIYIM", MainCategory.OUTER),
+        ("AYAKKABI", MainCategory.SHOES),
+        ("AKSESUAR", MainCategory.ACCESSORY),
     ],
 )
 def test_public_category_mapping_preserves_internal_categories(wire, native):
@@ -28,7 +30,7 @@ def test_public_category_mapping_preserves_internal_categories(wire, native):
     assert ApiCategory.from_internal(native).value == wire
 
 
-@pytest.mark.parametrize("value", ["AYAKKABI", "AKSESUAR", "üst"])
+@pytest.mark.parametrize("value", ["TANIMSIZ", "CANTA", "üst"])
 def test_unsupported_public_category_codes_are_rejected(value):
     with pytest.raises(ValueError):
         ApiCategory(value)
@@ -55,6 +57,8 @@ def test_taxonomy_preserves_class_ids_and_external_category_codes(client):
         "UST_GIYIM": 9,
         "ALT_GIYIM": 6,
         "DIS_GIYIM": 5,
+        "AYAKKABI": 0,
+        "AKSESUAR": 0,
     }
 
     rows = data["subCategories"]
@@ -74,6 +78,8 @@ def test_openapi_exposes_the_public_get_contracts(client):
         "UST_GIYIM",
         "ALT_GIYIM",
         "DIS_GIYIM",
+        "AYAKKABI",
+        "AKSESUAR",
     }
 
 

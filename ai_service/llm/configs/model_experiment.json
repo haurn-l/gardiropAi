@@ -1,0 +1,47 @@
+{
+  "schema": "outfit-matched-2x2-v1",
+  "arms": {
+    "A_BASE_NO_CARDS": {
+      "checkpoint": "base",
+      "cards": false
+    },
+    "B_BASE_CARDS": {
+      "checkpoint": "base",
+      "cards": true
+    },
+    "C_TUNED_NO_CARDS": {
+      "checkpoint": "tuned",
+      "cards": false
+    },
+    "D_TUNED_CARDS": {
+      "checkpoint": "tuned",
+      "cards": true
+    }
+  },
+  "frozen_between_arms": [
+    "wardrobe",
+    "weather",
+    "active_goal",
+    "hard_constraints",
+    "candidate_ids",
+    "candidate_order"
+  ],
+  "training": {
+    "card_views": "balanced_cards_and_no_cards_from_same_train_scenario",
+    "group_before_augmentation": true,
+    "test_used_for_training": false
+  },
+  "evaluation": [
+    "blind_human_visual",
+    "weather_fit",
+    "request_fit",
+    "constraint_violations",
+    "candidate_order_sensitivity",
+    "wall_time",
+    "peak_memory",
+    "abstention"
+  ],
+  "weights_trained": false,
+  "neural_inference_executed": false,
+  "tuned_checkpoint": null
+}
