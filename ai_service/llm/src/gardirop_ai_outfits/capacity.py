@@ -17,6 +17,17 @@ def accessory_capacity(items, config):
     )
 
 
+def matches_edit_option(option, role, items, context):
+    required = set(context.turn_required_accessories) if role == "accessory" else set()
+    if required and not required <= {accessory_key(items[i]) for i in option}:
+        return False
+    if not (context.preserved_ids or context.turn_excluded_ids):
+        return True
+    previous = [items[i] for i in context.current_ids if i in items and items[i].role == role]
+    extra = required - {accessory_key(i) for i in previous}
+    return len(option) == len(previous) + len(extra)
+
+
 def accessory_choices(fixed, free, items, required, config, limit):
     """Enumerate valid subtype-distinct options and count truncation exactly."""
     fixed_types = {accessory_key(items[i]) for i in fixed}

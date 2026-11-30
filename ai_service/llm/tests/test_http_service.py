@@ -325,3 +325,227 @@ def test_model_title_is_stable_after_followup_and_in_idempotent_replay(payload):
         assert reply.status_code == 200, reply.text
         assert narrator.calls == 2
         assert reply.json()["conversationTitle"] == first["conversationTitle"]
+
+
+def outfit_fixture(payload):
+    kept = {"upper_0", "lower_0", "shoes_0", "accessory_0"}
+    for item in payload["clothes"]:
+        item["subCategory"] = {
+            "upper_0": "Gömlek",
+            "upper_1": "Shirt",
+            "upper_2": "Kazak",
+            "lower_0": "Pantolon",
+            "accessory_0": "Kemer",
+            "accessory_1": "Saat",
+        }.get(item["itemId"])
+    return kept
+
+
+@pytest.mark.parametrize("mode", ["graph", "baseline"])
+def test_replace_shirt_and_add_watch_in_one_http_turn(api, payload, mode):
+    client, runtime, _ = api
+    runtime.harness.config.mode = mode
+    kept = outfit_fixture(payload)
+    first = client.post(
+        "/v1/chat",
+        headers=HEADERS,
+        json=dict(payload, clothes=[i for i in payload["clothes"] if i["itemId"] in kept]),
+    )
+    assert first.status_code == 200, first.text
+    baseline = first.json()
+    assert {i["itemId"] for i in baseline["outfit"]["items"]} == kept
+    continuation = dict(
+        payload,
+        message="Gömleği değistir. Kombine saat ekle",
+        action="UPDATE_GOAL",
+        sessionId=baseline["sessionId"],
+        expectedRevision=baseline["revision"],
+        wardrobeRevision="v2",
+    )
+    updated = client.post(
+        "/v1/chat", headers={**HEADERS, "Idempotency-Key": "replace-add"}, json=continuation
+    )
+    assert updated.status_code == 200, updated.text
+    data = updated.json()
+    assert data["status"] == "OUTFIT"
+    expected = (kept - {"upper_0"}) | {"upper_1", "accessory_1"}
+    assert {i["itemId"] for i in data["outfit"]["items"]} == expected
+    assert data["explanation"] != baseline["explanation"]
+    assert "saat" in data["explanation"].lower()
+    assert data["revision"] > baseline["revision"]
+
+    continuation.update(message="Bir saat ekle.", expectedRevision=data["revision"])
+    again = client.post(
+        "/v1/chat", headers={**HEADERS, "Idempotency-Key": "add-one"}, json=continuation
+    )
+    assert again.status_code == 200, again.text
+    assert {i["itemId"] for i in again.json()["outfit"]["items"]} == expected
+
+
+def test_unavailable_requested_watch_preserves_last_committed_outfit(api, payload):
+    client, runtime, _ = api
+    kept = outfit_fixture(payload)
+    payload["clothes"] = [i for i in payload["clothes"] if i["itemId"] in kept | {"upper_1"}]
+    first = client.post("/v1/chat", headers=HEADERS, json=payload).json()
+    failed = client.post(
+        "/v1/chat",
+        headers={**HEADERS, "Idempotency-Key": "no-watch"},
+        json=dict(
+            payload,
+            action="UPDATE_GOAL",
+            sessionId=first["sessionId"],
+            expectedRevision=first["revision"],
+            message="Gömleği değiştir ve kombine saat ekle.",
+        ),
+    )
+    assert failed.status_code == 200, failed.text
+    problem = failed.json()
+    assert problem["status"] == "NO_FEASIBLE_OUTFIT"
+    assert problem["revision"] == first["revision"]
+    snapshot = runtime.harness.store.snapshot(payload["userId"], first["sessionId"])
+    assert snapshot.selected is not None
+    assert set(snapshot.context.current_ids) == {i["itemId"] for i in first["outfit"]["items"]}
+
+
+@pytest.mark.parametrize(
+    "message, additions",
+    [
+        ("Ceketi değistirip bir de kombine saat ekler misin", ["watch"]),
+        ("Balzer ceketin yerine baska bir ceket öner lütfen", []),
+        ("Ceketi değiştirebilir misiniz?", []),
+        ("Başka bir ceket önerir misin?", []),
+    ],
+)
+def test_jacket_edit_grammar(message, additions):
+    from gardirop_ai_outfits.contracts import Context
+    from gardirop_ai_outfits.intent import TurkishIntentProvider
+
+    context = Context(owner_id="enes", session_id="daily", knowledge_version="test")
+    parsed = TurkishIntentProvider().parse(message, context)
+    assert parsed.change_role == "outer"
+    assert {"blazer", "ceket"} <= set(parsed.change_subtypes)
+    assert parsed.add_accessories == additions
+    rejected = TurkishIntentProvider().parse("Ceketi değiştirme, saati ekleme.", context)
+    assert rejected.change_role is None and not rejected.add_accessories
+
+
+@pytest.mark.parametrize("has_third_jacket", [False, True])
+def test_compound_jacket_edit_then_alternative_keeps_watch(api, payload, has_third_jacket):
+    client, _, models = api
+    kept = outfit_fixture(payload) | {"outer_0"}
+    for item in payload["clothes"]:
+        if item["itemId"] in {"outer_0", "outer_1", "outer_2"}:
+            item["subCategory"] = {
+                "outer_0": "Blazer",
+                "outer_1": "Ceket",
+                "outer_2": "Ceket" if has_third_jacket else "Hırka",
+            }[item["itemId"]]
+    choose = models.choose
+
+    def initial_outer(candidates, context, *args):
+        if context.revision == 1:
+            candidates = [c for c in candidates if "outer_0" in c.item_ids]
+        return choose(candidates, context, *args)
+
+    models.choose = initial_outer
+    initial = client.post(
+        "/v1/chat",
+        headers=HEADERS,
+        json=dict(payload, clothes=[i for i in payload["clothes"] if i["itemId"] in kept]),
+    )
+    assert initial.status_code == 200, initial.text
+    first = initial.json()
+
+    def ids(data):
+        return {item["itemId"] for item in data["outfit"]["items"]}
+
+    assert ids(first) == kept
+    res = client.post(
+        "/v1/chat",
+        headers={**HEADERS, "Idempotency-Key": "add-and-replace"},
+        json=dict(
+            payload,
+            action="UPDATE_GOAL",
+            sessionId=first["sessionId"],
+            expectedRevision=first["revision"],
+            wardrobeRevision="v2",
+            message="Ceketi değistirip bir de kombine saat ekler misin",
+        ),
+    )
+    assert res.status_code == 200, res.text
+    second = res.json()
+    second_jacket = next(i for i in ids(second) if i.startswith("outer_"))
+    assert second_jacket in ({"outer_1", "outer_2"} if has_third_jacket else {"outer_1"})
+    assert ids(second) == (ids(first) - {"outer_0"}) | {second_jacket, "accessory_1"}
+    assert "saat" in second["explanation"].lower()
+
+    third = client.post(
+        "/v1/chat",
+        headers={**HEADERS, "Idempotency-Key": "alternative-jacket"},
+        json=dict(
+            payload,
+            action="UPDATE_GOAL",
+            sessionId=second["sessionId"],
+            expectedRevision=second["revision"],
+            wardrobeRevision="v2",
+            message="Balzer ceketin yerine baska bir ceket öner lütfen",
+        ),
+    )
+    assert third.status_code == 200, third.text
+    result = third.json()
+    alternate = ({"outer_1", "outer_2"} - {second_jacket}).pop() if has_third_jacket else "outer_0"
+    assert ids(result) == (ids(second) - {second_jacket}) | {alternate}
+    assert result["explanation"] != second["explanation"]
+
+
+def test_relaxed_request_does_not_conflict_with_a_meeting():
+    from gardirop_ai_outfits.contracts import Context
+    from gardirop_ai_outfits.intent import TurkishIntentProvider
+
+    context = Context(owner_id="enes", session_id="meeting", knowledge_version="test")
+    result = TurkishIntentProvider().parse(
+        "Bugün toplantım var. Şık ama rahat bir kombin önerir misin?",
+        context,
+    )
+    assert not result.clarification_required
+    assert result.patch.occasion == "meeting"
+    assert result.patch.activity_mode == "polished"
+    assert result.patch.comfort_priority is True
+
+
+@pytest.mark.parametrize("fallback", [False, True])
+def test_trousers_edit_explains_the_selected_piece(api, payload, fallback):
+    client, runtime, _ = api
+    if fallback:
+        runtime.provider.generate = lambda _: {"text": "invalid", "truncated": False}
+    kept = outfit_fixture(payload)
+    for item in payload["clothes"]:
+        if item["itemId"] == "lower_0":
+            item["title"] = "Antrasit flanel pantolon"
+        if item["itemId"] == "lower_1":
+            item["title"] = "Lacivert yün pantolon"
+            item["subCategory"] = "Pantolon"
+    first = client.post(
+        "/v1/chat",
+        headers=HEADERS,
+        json=dict(payload, clothes=[i for i in payload["clothes"] if i["itemId"] in kept]),
+    ).json()
+    changed = client.post(
+        "/v1/chat",
+        headers={**HEADERS, "Idempotency-Key": "pants-edit"},
+        json=dict(
+            payload,
+            clothes=[i for i in payload["clothes"] if i["itemId"] in kept | {"lower_1"}],
+            action="UPDATE_GOAL",
+            sessionId=first["sessionId"],
+            expectedRevision=first["revision"],
+            wardrobeRevision="v2",
+            message="Pantalonun yerine başka bir pantalon öner lütfen",
+        ),
+    )
+    assert changed.status_code == 200, changed.text
+    data = changed.json()
+    assert {i["itemId"] for i in data["outfit"]["items"]} == kept - {"lower_0"} | {"lower_1"}
+    assert "Lacivert yün pantolon" in data["explanation"]
+    assert data["narrationStatus"] == ("FALLBACK" if fallback else "GENERATED")
+    assert data["explanation"] != first["explanation"]

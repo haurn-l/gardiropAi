@@ -170,6 +170,7 @@ def build_narration_packet(session, catalog, knowledge, config):
         ],
         "locked_ids": context.locked_ids,
         "unresolved_requests": context.unresolved_requests,
+        "requested_accessories": context.last_changes.get("requested_accessories", []),
         "styling_cards": [
             dict(
                 id=c.id,
@@ -284,6 +285,10 @@ def validate_narration(raw, packet):
             "NARRATION_WEATHER_CONFLICT", "Cold context cannot be described as hot weather"
         )
     items = packet.data["items"]
+    accessory_words = {"watch": ("saat",), "belt": ("kemer",), "hat": ("sapka", "kasket", "kep")}
+    for kind in packet.data.get("requested_accessories", []):
+        if not any(_mentioned(text, word) for word in accessory_words[kind]):
+            raise CoreError("NARRATION_MISSING_ACCESSORY", "Mention the requested accessory")
     colors = {_stem(v) for i in items for v in i["colors"]}
     materials = {_stem(i["attributes"].get("material", "")) for i in items}
     # Titles are not visual truth. Explicit material metadata alone grants material claims.
@@ -488,12 +493,26 @@ class NarrationService:
             raise CoreError(
                 "STALE_EXPLANATION", "Session changed while the explanation was generated"
             )
+        explanation = draft.aciklama if draft else fallback_text(packet)
+        if draft:
+            replacement = next(
+                (row for row in packet.data["editorial_plan"] if row.get("replacement")), None
+            )
+            if replacement:
+                title = next(
+                    item["title"]
+                    for item in packet.data["items"]
+                    if item["id"] == replacement["item_ids"][0]
+                )
+                if normalize(title) not in normalize(explanation):
+                    explanation = f"{replacement['text']} {explanation}"
+
         result = NarrationResult(
             status="GENERATED" if draft else "FALLBACK",
             session_id=session_id,
             revision=revision,
             item_ids=packet.item_ids,
-            explanation=draft.aciklama if draft else fallback_text(packet),
+            explanation=explanation,
             conversation_title=draft.baslik if draft else None,
             tips=[],
             model_revision=self.provider.model_revision,

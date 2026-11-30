@@ -4,7 +4,7 @@ from collections import Counter
 from itertools import combinations, product
 from math import prod
 
-from .capacity import accessory_capacity, accessory_choices
+from .capacity import accessory_capacity, accessory_choices, matches_edit_option
 from .combinations import violations
 from .contracts import Candidate
 from .diversity import diverse
@@ -144,9 +144,9 @@ def search(
             options[role] = [role_fixed] if role_fixed else [[i] for i in pools[role]]
             if role in context.goal.optional_roles and not role_fixed:
                 options[role] = [[]] + options[role]
-        if context.preserved_ids or context.turn_excluded_ids:
-            count = sum(items[i].role == role for i in context.current_ids if i in items)
-            options[role] = [opt for opt in options[role] if len(opt) == count]
+        options[role] = [
+            opt for opt in options[role] if matches_edit_option(opt, role, items, context)
+        ]
     total_space = prod(len(options[r]) for r in roles)
     evaluated = {}
 
