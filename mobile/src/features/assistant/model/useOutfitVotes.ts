@@ -6,7 +6,7 @@ function decodeVotes(value: string | null): OutfitVotes {
   const parsed: unknown = value ? JSON.parse(value) : null;
   if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
   return Object.fromEntries(Object.entries(parsed).filter(
-    ([id, vote]) => /^\d+$/.test(id) && (vote === 'like' || vote === 'dislike'),
+    ([id, vote]) => /^-?\d+$/.test(id) && (vote === 'like' || vote === 'dislike'),
   ));
 }
 

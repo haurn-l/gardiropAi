@@ -10,20 +10,30 @@ const choices = [
 ] as const;
 
 export function OutfitFeedback({
-  value, onVote, disabled, saveError,
-}: { value?: OutfitVote; onVote: (vote: OutfitVote) => void; disabled: boolean; saveError: boolean }) {
+  value, onVote, disabled, saveError, saved, onSave,
+}: {
+  value?: OutfitVote;
+  onVote: (vote: OutfitVote) => void;
+  disabled: boolean;
+  saveError: boolean;
+  saved?: boolean;
+  onSave?: () => void;
+}) {
+  if (saved) return <Text variant="label" style={styles.selectedLabel}>Kombinlerim’e kaydedildi.</Text>;
   return (
     <View style={styles.feedback}>
       <View style={styles.actions}>
         {choices.map((choice) => {
           const selected = value === choice.value;
+          const save = choice.value === 'like' ? onSave : undefined;
+          const label = save ? 'Beğen ve kaydet' : choice.label;
           return (
-            <Pressable key={choice.value} accessibilityRole="button" accessibilityLabel={choice.accessibilityLabel}
+            <Pressable key={choice.value} accessibilityRole="button" accessibilityLabel={save ? label : choice.accessibilityLabel}
               accessibilityState={{ selected, disabled }} disabled={disabled}
-              onPress={() => onVote(choice.value)}
+              onPress={save ?? (() => onVote(choice.value))}
               style={({ pressed }) => [styles.button, selected && styles.selected, pressed && styles.pressed]}>
               <Icon name={choice.icon} size={17} color={selected ? chatColors.brand : chatColors.secondary} />
-              <Text variant="label" style={selected ? styles.selectedLabel : styles.label}>{choice.label}</Text>
+              <Text variant="label" style={selected ? styles.selectedLabel : styles.label}>{label}</Text>
             </Pressable>
           );
         })}

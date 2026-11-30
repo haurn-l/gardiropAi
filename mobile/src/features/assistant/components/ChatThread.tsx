@@ -3,7 +3,7 @@ import { FlatList, Pressable, StyleSheet, View } from 'react-native';
 import { Icon } from '../../../shared/ui/Icon';
 import type { ChatStatus as Status } from '../model/chat';
 import { chatColors } from '../model/chatTheme';
-import type { ThreadMessage } from '../model/outfitReply';
+import type { ActiveOutfitActions, ThreadMessage } from '../model/outfitReply';
 import { useOutfitVotes } from '../model/useOutfitVotes';
 import { ChatOutfitCard } from './ChatOutfitCard';
 import { MessageBubble } from './MessageBubble';
@@ -16,11 +16,12 @@ type Props = {
   reduceMotion: boolean;
   sendCount: number;
   voteStorageKey?: string;
+  activeOutfit?: ActiveOutfitActions;
 };
 
 const keepVisible = { minIndexForVisible: 0, autoscrollToTopThreshold: 72 };
 
-export function ChatThread({ messages, status, reduceMotion, sendCount, voteStorageKey }: Props) {
+export function ChatThread({ messages, status, reduceMotion, sendCount, voteStorageKey, activeOutfit }: Props) {
   const reversed = useMemo(() => [...messages].reverse(), [messages]);
   const list = useRef<FlatList<ThreadMessage>>(null);
   const lastSend = useRef(sendCount);
@@ -49,12 +50,15 @@ export function ChatThread({ messages, status, reduceMotion, sendCount, voteStor
         ListHeaderComponent={status ? <ChatStatus status={status} reduceMotion={reduceMotion} /> : undefined}
         renderItem={({ item }) => {
           const animate = !!item.streaming && !reduceMotion;
+          const actions = activeOutfit?.messageId === item.id ? activeOutfit : undefined;
+          const choice = votes?.[item.id];
           return (
             <MessageBubble message={item} writing={item.streaming} animate={animate}
               outfit={item.outfit && <ChatOutfitCard outfit={item.outfit} animate={animate} />}
-              feedback={item.outfit && !item.streaming && (
-                <OutfitFeedback value={votes?.[item.id]} disabled={!votes} saveError={failedId === item.id}
-                  onVote={(choice) => vote(item.id, choice)} />
+              feedback={item.outfit && !item.streaming && (!voteStorageKey || actions) && (
+                <OutfitFeedback value={actions && choice === 'like' ? undefined : choice}
+                  disabled={!votes || !!actions?.disabled} saveError={failedId === item.id}
+                  saved={actions?.saved} onSave={actions?.onSave} onVote={(value) => vote(item.id, value)} />
               )} />
           );
         }}

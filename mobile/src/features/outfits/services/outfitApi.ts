@@ -23,14 +23,6 @@ function toOutfit(row: CombineResponse): Outfit {
 export async function fetchOutfits() {
   return (await api<CombineResponse[]>(`${path}/user/${userId}`)).map(toOutfit);
 }
-export async function createOutfit(ids: string[]) {
-  return toOutfit(
-    await api<CombineResponse>(path, {
-      method: 'POST',
-      body: JSON.stringify({ userId, clothingItemIds: ids.map(Number) }),
-    }),
-  );
-}
 export function changeOutfit(id: string, patch: { favorite: boolean } | { rating: number }) {
   const favorite = 'favorite' in patch;
   const field = favorite ? `favorite?favorite=${patch.favorite}` : `rate?ratingScore=${patch.rating}`;

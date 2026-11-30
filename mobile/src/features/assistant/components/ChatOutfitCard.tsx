@@ -36,7 +36,7 @@ export function ChatOutfitCard({ outfit, animate }: { outfit: OutfitSuggestion; 
             <PieceImage piece={piece} sample={outfit.sample} />
             <View style={styles.meta}>
               <Text style={styles.name}>{piece.name}</Text>
-              <Text variant="caption" style={styles.category}>{categories[piece.category]}</Text>
+              {piece.category && <Text variant="caption" style={styles.category}>{categories[piece.category]}</Text>}
             </View>
           </View>
         </ReplyEntrance>
@@ -61,7 +61,7 @@ function PieceImage({ piece, sample }: { piece: OutfitPiece; sample: boolean }) 
   if (piece.image) return <GarmentImage image={piece.image} label={piece.name} style={styles.art} />;
   return (
     <View style={[styles.art, styles.glyph]}>
-      <Icon name={icons[piece.category] ?? 'shirt'} size={27} color={chatColors.brand} />
+      <Icon name={(piece.category && icons[piece.category]) || 'shirt'} size={27} color={chatColors.brand} />
     </View>
   );
 }
