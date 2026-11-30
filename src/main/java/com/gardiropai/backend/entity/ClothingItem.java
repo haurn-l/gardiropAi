@@ -35,6 +35,9 @@ public class ClothingItem {
     @Column(nullable = false, columnDefinition = "boolean default false")
     private boolean favorite;
 
+    @Column(nullable = false, columnDefinition = "boolean default false")
+    private boolean deleted;
+
     @Column(name = "image_url") //lokaldeki fotoğrafın linki
     private String imageUrl;
 

@@ -8,10 +8,12 @@ import com.gardiropai.backend.entity.ClothingPhoto;
 import com.gardiropai.backend.entity.User;
 import com.gardiropai.backend.enums.Category;
 import com.gardiropai.backend.enums.ItemStatus;
+import com.gardiropai.backend.enums.Season;
 import com.gardiropai.backend.exception.UserNotFoundException;
 import com.gardiropai.backend.exception.ClothingNotFoundException;
 import com.gardiropai.backend.mapper.ClothingResponseMapper;
 import com.gardiropai.backend.repository.ClothingItemRepository;
+import com.gardiropai.backend.repository.CombineRepository;
 import com.gardiropai.backend.repository.UserRepository;
 import com.gardiropai.backend.service.ClothingService;
 import lombok.RequiredArgsConstructor;
@@ -34,6 +36,7 @@ public class ClothingServiceImpl implements ClothingService {
     private static final Locale TURKISH = Locale.forLanguageTag("tr-TR");
 
     private final ClothingItemRepository clothingRepository;
+    private final CombineRepository combineRepository;
     private final UserRepository userRepository;
     private final ClothingResponseMapper responseMapper;
     private final JsonMapper jsonMapper;
@@ -74,14 +77,14 @@ public class ClothingServiceImpl implements ClothingService {
     @Override
     @Transactional
     public ClothingResponse updateDetails(Long itemId, ClothingDetailsRequest request) {
-        ClothingItem item = findClothing(itemId);
+        ClothingItem item = lockClothing(itemId);
         applyDetails(item, request);
         return responseMapper.toResponse(item);
     }
 
     @Override
     public List<ClothingResponse> getAllClothesByUser(Long userId) {
-        return clothingRepository.findByUserId(userId).stream()
+        return clothingRepository.findByUserIdAndDeletedFalse(userId).stream()
                 .map(responseMapper::toResponse)
                 .toList();
     }
@@ -124,7 +127,7 @@ public class ClothingServiceImpl implements ClothingService {
     @Override
     @Transactional
     public ClothingResponse updateFavorite(Long itemId, boolean favorite) {
-        ClothingItem item = findClothing(itemId);
+        ClothingItem item = lockClothing(itemId);
         item.setFavorite(favorite);
         return responseMapper.toResponse(item);
     }
@@ -132,7 +135,7 @@ public class ClothingServiceImpl implements ClothingService {
     @Override
     @Transactional
     public ClothingResponse rateClothing(Long itemId, Integer ratingScore) {
-        ClothingItem item = findClothing(itemId);
+        ClothingItem item = lockClothing(itemId);
         item.setUserRating(ratingScore);
         return responseMapper.toResponse(item);
     }
@@ -140,24 +143,47 @@ public class ClothingServiceImpl implements ClothingService {
     @Override
     @Transactional
     public void deleteClothing(Long itemId) {
-        if (!clothingRepository.existsById(itemId)) {
-            throw new ClothingNotFoundException("Silinecek kıyafet bulunamadı. ID:" + itemId);
+        ClothingItem item = lockClothing(itemId);
+        if (combineRepository.existsByClothingItems_Id(itemId)) {
+            replaceWithDeletedPlaceholder(item);
+        } else {
+            clothingRepository.delete(item);
         }
-        clothingRepository.deleteById(itemId);
         photos.removeForClothing(itemId);
         visionPhotos.removeForClothing(itemId);
     }
 
     @Override
     public List<ClothingResponse> getAllCleanClothesByUser(Long userId) {
-        return clothingRepository.findByUserIdAndStatus(userId, ItemStatus.TEMIZ).stream()
+        return clothingRepository.findByUserIdAndStatusAndDeletedFalse(userId, ItemStatus.TEMIZ).stream()
                 .map(responseMapper::toResponse)
                 .toList();
     }
 
     private ClothingItem findClothing(Long itemId) {
-        return clothingRepository.findById(itemId)
+        return clothingRepository.findByIdAndDeletedFalse(itemId)
                 .orElseThrow(() -> new ClothingNotFoundException("Kıyafet bulunamadı. ID: " + itemId));
+    }
+
+    private ClothingItem lockClothing(Long itemId) {
+        return clothingRepository.findForStatusUpdate(List.of(itemId)).stream().filter(item -> !item.isDeleted())
+                .findFirst().orElseThrow(() -> new ClothingNotFoundException("Kıyafet bulunamadı. ID: " + itemId));
+    }
+
+    private static void replaceWithDeletedPlaceholder(ClothingItem item) {
+        item.setDeleted(true);
+        item.setName("Silinmiş Kıyafet");
+        item.setImageUrl(null);
+        item.setBackImageUrl(null);
+        item.setSubCategory(null);
+        item.setColor(null);
+        item.setSeason(Season.HER_MEVSIM);
+        item.setHasPrint(null);
+        item.setCustomTags(null);
+        item.setFavorite(false);
+        item.setUserRating(null);
+        item.setStatus(ItemStatus.KULLANIM_DISI);
+        item.setDirtySince(null);
     }
 
     private ClothingItem saveClothing(User user, String imageUrl, ClothingDetailsRequest request) {

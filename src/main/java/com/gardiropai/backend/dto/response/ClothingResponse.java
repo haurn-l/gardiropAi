@@ -43,5 +43,7 @@ public class ClothingResponse {
 
     private boolean favorite;
 
+    private boolean deleted;
+
     private Integer userRating;
 }

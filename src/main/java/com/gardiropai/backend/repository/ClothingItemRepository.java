@@ -12,6 +12,7 @@ import org.springframework.stereotype.Repository;
 
 import java.time.Instant;
 import java.util.List;
+import java.util.Optional;
 
 /**
  * Bu interface, veritabanı ile 'clothes' tablosu arasındaki işlemleri yönetir.
@@ -20,12 +21,14 @@ import java.util.List;
 @Repository
 public interface ClothingItemRepository extends JpaRepository<ClothingItem, Long> {
     // Özel sorgu örneği: Bir kullanıcının sadece TEMIZ kıyafetlerini getir
-    List<ClothingItem> findByUserIdAndStatus(Long userId, ItemStatus status);
-    List<ClothingItem> findByUserId(Long userId);
+    List<ClothingItem> findByUserIdAndStatusAndDeletedFalse(Long userId, ItemStatus status);
+    List<ClothingItem> findByUserIdAndDeletedFalse(Long userId);
+    Optional<ClothingItem> findByIdAndDeletedFalse(Long id);
 
     @Query("""
             select item from ClothingItem item
             where item.user.id = :userId
+              and item.deleted = false
               and (:status is null or item.status = :status)
               and (:category is null or item.category = :category)
               and (:favorite is null or item.favorite = :favorite)

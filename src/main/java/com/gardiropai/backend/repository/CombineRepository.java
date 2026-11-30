@@ -15,6 +15,8 @@ import java.util.Optional;
 public interface CombineRepository extends JpaRepository<Combine,Long> {
     List<Combine> findByUserIdOrderByCreatedAtDesc(Long userId);
 
+    boolean existsByClothingItems_Id(Long itemId);
+
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select outfit from Combine outfit where outfit.id = :combineId")
     Optional<Combine> findForUpdate(@Param("combineId") Long combineId);

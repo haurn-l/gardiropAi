@@ -41,10 +41,11 @@ public class CombineServiceImpl implements CombineService {
                 .orElseThrow(() -> new UserNotFoundException("Kullanıcı bulunamadı. ID: " + request.getUserId()));
 
         //Kıyafetleri veritabanından getir
-        List<ClothingItem> clothingItems = clothingRepository.findAllById(request.getClothingItemIds());
+        List<ClothingItem> clothingItems = clothingRepository.findForStatusUpdate(request.getClothingItemIds());
 
         //İstenen kıyafet sayısı ile veritabanında bulunan eşleşiyor mu
-        if (clothingItems.size() != request.getClothingItemIds().size()) {
+        if (clothingItems.size() != request.getClothingItemIds().size()
+                || clothingItems.stream().anyMatch(ClothingItem::isDeleted)) {
             throw new ClothingNotFoundException("Kombin için seçilen bazı kıyafetler veritabanında bulunamadı.");
         }
 
