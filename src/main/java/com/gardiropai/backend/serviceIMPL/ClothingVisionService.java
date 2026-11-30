@@ -38,7 +38,8 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class ClothingVisionService {
     private static final String ROUTE = "/api/clothes/vision-drafts/";
-    private static final EnumSet<Category> SUPPORTED = EnumSet.of(Category.UST_GIYIM, Category.ALT_GIYIM, Category.DIS_GIYIM);
+    private static final EnumSet<Category> SUPPORTED = EnumSet.of(
+            Category.UST_GIYIM, Category.ALT_GIYIM, Category.DIS_GIYIM, Category.AYAKKABI, Category.AKSESUAR);
 
     private final ClothingVisionDraftRepository drafts;
     private final ClothingVisionClient model;
@@ -49,7 +50,8 @@ public class ClothingVisionService {
     @Transactional(rollbackFor = IOException.class)
     public VisionDraftResponse start(UUID draftId, Category category, MultipartFile photo) throws IOException {
         if (!SUPPORTED.contains(category)) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Model üst, alt ve dış giyimi destekliyor.");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Model üst giyim, alt giyim, dış giyim, ayakkabı ve aksesuarı destekliyor.");
         }
         var upload = files.readUpload(photo);
         Progress progress = model.start(draftId, category, upload);

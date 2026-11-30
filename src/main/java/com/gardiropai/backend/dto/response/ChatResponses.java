@@ -14,7 +14,7 @@ public final class ChatResponses {
     }
 
     public record Detail(Long id, String title, LocalDateTime createdAt,
-                         List<Message> messages, Draft draft) {
+                         List<Message> messages, Draft draft, String titleSource) {
     }
 
     public record Message(Long id, SenderType senderRole, String content, LocalDateTime createdAt) {
@@ -24,5 +24,11 @@ public final class ChatResponses {
     }
 
     public record Confirmed(Long combineId) {
+    }
+
+    public record Weather(String city, double temperatureC, String condition, String source, String observedAt) {
+    }
+
+    public record Turn(String status, String narrationStatus, Weather weather, Detail chat) {
     }
 }
