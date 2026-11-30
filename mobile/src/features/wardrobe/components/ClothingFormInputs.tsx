@@ -7,18 +7,18 @@ type FormTextFieldProps = {
   value: string;
   onChangeText: (next: string) => void;
   placeholder: string;
+  maxLength?: number;
   error?: string;
   disabled?: boolean;
 };
 
-/**
- * Etiketli, hata mesajlı ve erişilebilir tek satırlık form giriş alanıdır.
- */
+/** Etiketli, hata mesajlı ve erişilebilir metin alanı. */
 export function FormTextField({
   label,
   value,
   onChangeText,
   placeholder,
+  maxLength,
   error,
   disabled = false,
 }: FormTextFieldProps) {
@@ -29,6 +29,7 @@ export function FormTextField({
         value={value}
         onChangeText={onChangeText}
         placeholder={placeholder}
+        maxLength={maxLength}
         placeholderTextColor={colors.muted}
         accessibilityLabel={label}
         editable={!disabled}

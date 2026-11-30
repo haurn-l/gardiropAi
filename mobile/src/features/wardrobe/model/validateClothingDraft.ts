@@ -1,5 +1,5 @@
-import type { ClothingDraft } from './clothing.types';
-import { clothingCategories, clothingSeasons } from './clothingOptions';
+import type { ClothingDraft } from './clothingDraft';
+import { categories, seasons } from './types';
 
 export type ClothingDraftErrors = Partial<Record<keyof ClothingDraft, string>>;
 
@@ -16,8 +16,8 @@ export function validateClothingDraft(draft: ClothingDraft): ClothingDraftValida
 
   const name = draft.name.trim();
   const color = draft.color.trim();
-  const subCategory = draft.subCategory.trim();
-  const usage = draft.usage.trim();
+  const subCategory = draft.subCategory?.trim() ?? '';
+  const usage = draft.usage?.trim() ?? '';
 
   if (name.length < 2) {
     errors.name = 'Kıyafet adı en az 2 karakter olmalıdır.';
@@ -39,15 +39,15 @@ export function validateClothingDraft(draft: ClothingDraft): ClothingDraftValida
     errors.usage = 'Kullanım alanı en fazla 50 karakter olabilir.';
   }
 
-  if (!(clothingCategories as readonly string[]).includes(draft.category)) {
+  if (!Object.hasOwn(categories, draft.category)) {
     errors.category = 'Geçerli bir kategori seçiniz.';
   }
 
-  if (!(clothingSeasons as readonly string[]).includes(draft.season)) {
+  if (!Object.hasOwn(seasons, draft.season)) {
     errors.season = 'Geçerli bir mevsim seçiniz.';
   }
 
-  if (typeof draft.hasPrint !== 'boolean') {
+  if (draft.hasPrint !== undefined && typeof draft.hasPrint !== 'boolean') {
     errors.hasPrint = 'Desen bilgisi geçersiz.';
   }
 
@@ -63,7 +63,7 @@ export function validateClothingDraft(draft: ClothingDraft): ClothingDraftValida
       category: draft.category,
       season: draft.season,
       subCategory,
-      hasPrint: draft.hasPrint,
+      hasPrint: draft.hasPrint ?? false,
       usage,
     },
   };

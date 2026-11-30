@@ -1,145 +1,108 @@
+import { goBack } from '../../../shared/navigation/goBack';
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { colors, radius, space } from '../../../shared/theme/tokens';
-import { Button } from '../../../shared/ui/Button';
-import { ConfirmDialog } from '../../../shared/ui/ConfirmDialog';
+import { View, useWindowDimensions } from 'react-native';
+import { router, useLocalSearchParams } from 'expo-router';
+import { useStore } from '../../../shared/state/store';
+import { useServerAction } from '../../../shared/state/useServerAction';
+import {
+  removeClothing,
+  setClothingStatus,
+  rateClothing,
+  setFavorite,
+  wearClothing,
+} from '../../../shared/state/actions';
+import { Page } from '../../../shared/ui/Page';
 import { Header } from '../../../shared/ui/Header';
-import { Icon } from '../../../shared/ui/Icon';
-import { Rating } from '../../../shared/ui/Rating';
-import type { RatingValue } from '../../../shared/ui/rating.types';
 import { Text } from '../../../shared/ui/Text';
+import { Button } from '../../../shared/ui/Button';
+import { Feedback } from '../../../shared/ui/Feedback';
+import { Rating } from '../../../shared/ui/Rating';
+import { ConfirmDialog } from '../../../shared/ui/ConfirmDialog';
+import { GarmentImage } from '../components/GarmentImage';
 import { ClothingFacts } from '../components/ClothingFacts';
 import { ClothingStatusControl } from '../components/ClothingStatusControl';
-import { GarmentImage } from '../components/GarmentImage';
-import type { ClothingRecord } from '../model/clothing.types';
-import type { ClothingStatus } from '../model/clothingCard.types';
+import { categories } from '../model/types';
 
-export type ClothingDetailScreenProps = {
-  item: ClothingRecord | undefined;
-  busy?: boolean;
-  error?: string;
-  onBack: () => void;
-  onEdit: (id: string) => void;
-  onChangeStatus: (id: string, status: ClothingStatus) => void;
-  onToggleFavorite: (id: string) => void;
-  onRate: (id: string, value: RatingValue | null) => void;
-  onDelete: (id: string) => void;
-};
-
-// Seçili kıyafetin görsel, durum, puan ve özelliklerini gösterir; silme için açık onay ister.
-export function ClothingDetailScreen({
-  item, busy = false, error, onBack, onEdit, onChangeStatus, onToggleFavorite, onRate, onDelete,
-}: ClothingDetailScreenProps) {
-  const [confirmDelete, setConfirmDelete] = useState(false);
-
-  return (
-    <SafeAreaView style={styles.screen}>
-      <Header title={item ? item.name : 'Kıyafet detayı'} onBack={onBack} />
-      {!item ? (
-        <View style={styles.notFound}>
-          <Text variant="heading">Kıyafet bulunamadı</Text>
-          <Text muted style={styles.centered}>
-            Aradığın kıyafet silinmiş veya geçersiz olabilir.
-          </Text>
-          <Button label="Listeye dön" variant="secondary" onPress={onBack} />
-        </View>
-      ) : (
-        <ScrollView contentContainerStyle={styles.content}>
-          {error && !confirmDelete ? (
-            <View style={styles.errorBox}>
-              <Text variant="caption" accessibilityLiveRegion="polite" style={styles.errorText}>
-                {error}
-              </Text>
-            </View>
-          ) : null}
-
-          <View style={styles.imageWrapper}>
-            <GarmentImage imageUri={item.imageUri} />
-            <Pressable
-              accessibilityRole="togglebutton"
-              accessibilityLabel={item.favorite ? 'Favorilerden çıkar' : 'Favorilere ekle'}
-              accessibilityState={{ checked: item.favorite, disabled: busy }}
-              disabled={busy}
-              onPress={() => onToggleFavorite(item.id)}
-              style={({ pressed }) => [
-                styles.favoriteBtn,
-                item.favorite && styles.favoriteActive,
-                busy && styles.disabled,
-                pressed && styles.pressed,
-              ]}
-            >
-              <Icon
-                name="heart"
-                size={22}
-                color={item.favorite ? colors.accentInk : colors.ink}
-                filled={item.favorite}
-              />
-            </Pressable>
-          </View>
-
-          <View style={styles.section}>
-            <Text variant="label">Durum</Text>
-            <ClothingStatusControl
-              value={item.status}
-              disabled={busy}
-              onChange={(status) => onChangeStatus(item.id, status)}
-            />
-          </View>
-
-          <View style={styles.section}>
-            <Text variant="label">Puan</Text>
-            <Rating value={item.rating} disabled={busy} onChange={(v) => onRate(item.id, v)} />
-          </View>
-
-          <View style={styles.section}>
-            <Text variant="label">Özellikler</Text>
-            <ClothingFacts item={item} />
-          </View>
-
-          <View style={styles.actions}>
-            <Button label="Düzenle" disabled={busy} onPress={() => onEdit(item.id)} />
-            <Button
-              label="Kıyafeti sil"
-              variant="danger"
-              icon="trash"
-              disabled={busy}
-              onPress={() => setConfirmDelete(true)}
-            />
-          </View>
-        </ScrollView>
-      )}
-
-      <ConfirmDialog
-        visible={confirmDelete && Boolean(item)}
-        title="Kıyafet silinsin mi?"
-        message="Bu işlem kıyafeti gardırop listesinden kaldırır."
-        confirmLabel="Sil"
-        busy={busy}
-        error={error}
-        onConfirm={() => { if (item) onDelete(item.id); }}
-        onCancel={() => setConfirmDelete(false)}
+export function ClothingDetailScreen() {
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const item = useStore('clothes').find((item) => item.id === id);
+  const [deleting, setDeleting] = useState(false);
+  const { run, busy } = useServerAction();
+  const wide = useWindowDimensions().width > 760;
+  if (!item)
+    return (
+      <Feedback
+        title="Bu parça bulunamadı"
+        action={{ label: 'Gardırobuma dön', onPress: () => router.replace('/') }}
       />
-    </SafeAreaView>
+    );
+  return (
+    <Page>
+      <Header
+        title="Parça detayları"
+        onBack={goBack}
+        action={{
+          icon: 'heart',
+          label: item.favorite ? 'Favorilerden çıkar' : 'Favorilere ekle',
+          onPress: () => void run(() => setFavorite(item)),
+        }}
+      />
+      <View style={{ flexDirection: wide ? 'row' : 'column', gap: 32 }}>
+        <GarmentImage
+          image={item.image}
+          label={item.name}
+          style={{ height: wide ? 500 : 340, flex: wide ? 1 : undefined, borderRadius: 24 }}
+        />
+        <View style={{ flex: 1, gap: 22 }}>
+          <Text variant="label" muted>
+            {categories[item.category].toLocaleUpperCase('tr-TR')}
+          </Text>
+          <Text variant="title">{item.name}</Text>
+          <ClothingFacts item={item} />
+          <Text variant="strong">Kullanım durumu</Text>
+          <ClothingStatusControl
+            value={item.status}
+            disabled={busy}
+            onChange={(status) => void run(() => setClothingStatus(item.id, status))}
+          />
+          <Button
+            label="Giydim"
+            icon="check"
+            disabled={busy || item.status !== 'TEMIZ'}
+            onPress={() => void run(() => wearClothing(item.id))}
+          />
+          <Text variant="strong">Bu parçayı ne kadar seviyorsun?</Text>
+          <Rating
+            value={item.rating}
+            disabled={busy}
+            onChange={(rating) => void run(() => rateClothing(item.id, rating))}
+          />
+          <Button
+            label="Bilgileri düzenle"
+            icon="settings"
+            onPress={() => router.push(`/edit/${item.id}`)}
+          />
+          <Button
+            label="Gardıroptan kaldır"
+            icon="trash"
+            variant="ghost"
+            onPress={() => setDeleting(true)}
+          />
+        </View>
+      </View>
+      <ConfirmDialog
+        visible={deleting}
+        busy={busy}
+        title="Bu parça kaldırılsın mı?"
+        description="Kıyafet sunucudaki gardırobundan kaldırılır."
+        onCancel={() => setDeleting(false)}
+        onConfirm={() => {
+          void run(() => removeClothing(item.id), () => {
+            setDeleting(false);
+            router.replace('/');
+          });
+        }}
+      />
+    </Page>
   );
 }
-
-const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.background },
-  content: { padding: space.lg, gap: space.lg, paddingBottom: space.xxl },
-  imageWrapper: { position: 'relative' },
-  favoriteBtn: {
-    position: 'absolute', top: space.sm, right: space.sm, minWidth: 48, minHeight: 48,
-    borderRadius: radius.full, backgroundColor: colors.surface, borderWidth: 1,
-    borderColor: colors.line, alignItems: 'center', justifyContent: 'center',
-  },
-  favoriteActive: { backgroundColor: colors.accent, borderColor: colors.primary },
-  section: { gap: space.sm },
-  actions: { gap: space.sm },
-  errorBox: { padding: space.md, borderRadius: radius.md, backgroundColor: colors.dangerSoft },
-  errorText: { color: colors.danger },
-  notFound: { flex: 1, padding: space.xl, alignItems: 'center', justifyContent: 'center', gap: space.md },
-  centered: { textAlign: 'center' },
-  disabled: { opacity: 0.45 },
-  pressed: { opacity: 0.8 },
-});

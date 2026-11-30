@@ -1,24 +1,24 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { colors, radius, space } from '../theme/tokens';
-import type { RatingValue } from './rating.types';
 import { Text } from './Text';
 
 export type RatingProps = {
-  value: RatingValue | null;
-  onChange: (next: RatingValue | null) => void;
+  value: number;
+  onChange: (next: number) => void;
   disabled?: boolean;
+  allowClear?: boolean;
 };
 
-const scores: readonly RatingValue[] = [1, 2, 3, 4, 5];
+const scores = [1, 2, 3, 4, 5] as const;
 const STAR_PATH =
   'M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.5z';
 /**
  * 1 ile 5 arasında puan seçimi ve ayrı temizleme aksiyonu sunan ortak bileşendir.
  */
-export function Rating({ value, onChange, disabled = false }: RatingProps) {
-  const isClearDisabled = disabled || value === null;
-  function handleSelect(score: RatingValue) {
+export function Rating({ value, onChange, disabled = false, allowClear = true }: RatingProps) {
+  const isClearDisabled = disabled || value === 0;
+  function handleSelect(score: number) {
     if (disabled || value === score) {
       return;
     }
@@ -28,7 +28,7 @@ export function Rating({ value, onChange, disabled = false }: RatingProps) {
     if (isClearDisabled) {
       return;
     }
-    onChange(null);
+    onChange(0);
   }
   return (
     <View style={styles.container}>
@@ -38,7 +38,7 @@ export function Rating({ value, onChange, disabled = false }: RatingProps) {
         style={styles.starsRow}
       >
         {scores.map((score) => {
-          const isFilled = value !== null && score <= value;
+          const isFilled = score <= value;
           const isSelected = value === score;
 
           return (
@@ -72,9 +72,9 @@ export function Rating({ value, onChange, disabled = false }: RatingProps) {
 
       <View style={styles.footerRow}>
         <Text variant="caption" muted>
-          {value === null ? 'Henüz puanlanmadı' : `Seçili puan: ${value} / 5`}
+          {value === 0 ? 'Henüz puanlanmadı' : `Seçili puan: ${value} / 5`}
         </Text>
-        <Pressable
+        {allowClear && <Pressable
           accessibilityRole="button"
           accessibilityLabel="Puanı temizle"
           accessibilityState={{ disabled: isClearDisabled }}
@@ -89,7 +89,7 @@ export function Rating({ value, onChange, disabled = false }: RatingProps) {
           <Text variant="label" style={styles.clearText}>
             Puanı temizle
           </Text>
-        </Pressable>
+        </Pressable>}
       </View>
     </View>
   );

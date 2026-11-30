@@ -1,126 +1,96 @@
-import { useMemo, type ReactElement } from 'react';
-import { ActivityIndicator, FlatList, StyleSheet, View } from 'react-native';
-import { colors, radius, space } from '../../../shared/theme/tokens';
+import { useMemo, useState } from 'react';
+import { FlatList, View, useWindowDimensions } from 'react-native';
+import { router } from 'expo-router';
+import { useStore } from '../../../shared/state/store';
 import { Button } from '../../../shared/ui/Button';
-import { Text } from '../../../shared/ui/Text';
+import { Header } from '../../../shared/ui/Header';
+import { Chips } from '../../../shared/ui/Chips';
+import { Feedback } from '../../../shared/ui/Feedback';
+import { layout } from '../../../shared/theme/tokens';
+import { selectOutfits, type OutfitSort } from '../model/selectOutfits';
 import { OutfitCard } from '../components/OutfitCard';
-import { OutfitSortControl } from '../components/OutfitSortControl';
-import type { OutfitRecord, OutfitSort } from '../model/outfit.types';
-import { selectOutfits } from '../model/selectOutfits';
+import { ConfirmDialog } from '../../../shared/ui/ConfirmDialog';
+import { useServerAction } from '../../../shared/state/useServerAction';
+import { deleteOutfit } from '../services/outfitActions';
 
-export type OutfitsScreenProps = {
-  items: readonly OutfitRecord[];
-  sort: OutfitSort;
-  onSortChange: (next: OutfitSort) => void;
-  onOpen: (id: string) => void;
-  onCreateRequest: () => void;
-  loading?: boolean;
-  error?: string;
-  onRetry?: () => void;
-  header?: ReactElement;
-};
-
-function ItemSeparator() {
-  return <View style={styles.separator} />;
-}
-
-/**
- * Kombin geçmişi listesini sıralama kontrolü ve yükleniyor/hata/boş durumlarıyla sunar.
- * İçinde router veya HTTP çağrısı yoktur; tüm aksiyonları üst controller'a bildirir.
- */
-export function OutfitsScreen({
-  items,
-  sort,
-  onSortChange,
-  onOpen,
-  onCreateRequest,
-  loading = false,
-  error,
-  onRetry,
-  header,
-}: OutfitsScreenProps) {
-  const sortedItems = useMemo(() => selectOutfits(items, sort), [items, sort]);
-  const hasData = !loading && !error && sortedItems.length > 0;
-
-  const listHeader =
-    header || hasData ? (
-      <View style={styles.headerBlock}>
-        {header}
-        {hasData ? (
-          <View style={styles.sortSection}>
-            <OutfitSortControl value={sort} onChange={onSortChange} />
-            <Text variant="caption" muted accessibilityLiveRegion="polite">
-              Toplam kombin: {sortedItems.length}
-            </Text>
-          </View>
-        ) : null}
-      </View>
-    ) : undefined;
-
-  let emptyContent: ReactElement;
-  if (loading) {
-    emptyContent = (
-      <View style={styles.stateCard} accessibilityLiveRegion="polite">
-        <ActivityIndicator size="large" color={colors.accentInk} />
-        <Text variant="label">Kombinler yükleniyor...</Text>
-      </View>
-    );
-  } else if (error) {
-    emptyContent = (
-      <View style={[styles.stateCard, styles.errorCard]} accessibilityLiveRegion="polite">
-        <Text variant="heading" style={styles.errorTitle}>
-          Kombinler yüklenemedi
-        </Text>
-        <Text muted style={styles.centered}>
-          {error}
-        </Text>
-        {onRetry ? <Button label="Tekrar dene" onPress={onRetry} /> : null}
-      </View>
-    );
-  } else {
-    emptyContent = (
-      <View style={styles.stateCard}>
-        <Text variant="heading">Henüz kombin yok</Text>
-        <Text muted style={styles.centered}>
-          İlk kombinini oluşturduğunda geçmişin burada sıralanır.
-        </Text>
-        <Button label="Kombin oluştur" icon="sparkle" onPress={onCreateRequest} />
-      </View>
-    );
-  }
-
+export function OutfitsScreen() {
+  const outfits = useStore('outfits');
+  const [sort, setSort] = useState<OutfitSort | 'favorites'>('newest');
+  const [deleting, setDeleting] = useState<string | null>(null);
+  const { run, busy } = useServerAction();
+  const wide = useWindowDimensions().width >= layout.wide;
+  const sorted = useMemo(
+    () => sort === 'favorites'
+      ? selectOutfits(outfits.filter((outfit) => outfit.favorite), 'newest')
+      : selectOutfits(outfits, sort),
+    [outfits, sort],
+  );
   return (
-    <FlatList
-      data={hasData ? sortedItems : []}
-      keyExtractor={(item) => item.id}
-      renderItem={({ item }) => <OutfitCard item={item} onOpen={onOpen} />}
-      ListHeaderComponent={listHeader}
-      ListEmptyComponent={emptyContent}
-      ItemSeparatorComponent={ItemSeparator}
-      contentContainerStyle={styles.content}
-      showsVerticalScrollIndicator={false}
-    />
+    <>
+      <FlatList
+        data={sorted}
+        keyExtractor={(outfit) => outfit.id}
+        renderItem={({ item }) => <OutfitCard outfit={item} onDelete={() => setDeleting(item.id)} />}
+        ItemSeparatorComponent={() => <View style={{ height: 20 }} />}
+        initialNumToRender={5}
+        contentContainerStyle={{
+          paddingHorizontal: wide ? 40 : 20,
+          paddingBottom: 36,
+          width: '100%',
+          maxWidth: 960,
+          alignSelf: 'center',
+          flexGrow: 1,
+        }}
+        ListHeaderComponent={
+          <>
+            <Header
+              title="Kombinlerim"
+              subtitle="Kaydettiğin eşleşmeler, tek bir yerde."
+              action={{
+                icon: 'plus',
+                label: 'Yeni kombin oluştur',
+                onPress: () => router.push('/new-outfit'),
+              }}
+            />
+            <View style={{ gap: 16, marginBottom: 20 }}>
+              <Chips
+                value={sort}
+                onChange={setSort}
+                options={[
+                  { value: 'newest', label: 'En yeni' },
+                  { value: 'oldest', label: 'En eski' },
+                  { value: 'rating', label: 'En yüksek puan' },
+                  { value: 'favorites', label: 'Favoriler' },
+                ]}
+              />
+              <Button
+                label="Yeni kombin oluştur"
+                icon="plus"
+                onPress={() => router.push('/new-outfit')}
+                style={{ alignSelf: 'flex-start' }}
+              />
+            </View>
+          </>
+        }
+        ListEmptyComponent={
+          <Feedback
+            icon="grid"
+            title={sort === 'favorites' ? 'Henüz favori kombinin yok' : 'Henüz kayıtlı kombin yok'}
+            description="Gardırobundaki parçaları seçerek ilk kombinini oluştur."
+            action={{ label: 'Kombin oluştur', onPress: () => router.push('/new-outfit') }}
+          />
+        }
+      />
+      <ConfirmDialog
+        visible={deleting !== null}
+        busy={busy}
+        title="Kombin silinsin mi?"
+        description="Geçmişteki bu kombin kaldırılır. Kıyafetlerin gardıropta kalır."
+        onCancel={() => setDeleting(null)}
+        onConfirm={() => {
+          if (deleting) void run(() => deleteOutfit(deleting), () => setDeleting(null));
+        }}
+      />
+    </>
   );
 }
-
-const styles = StyleSheet.create({
-  content: { flexGrow: 1, padding: space.lg, paddingBottom: space.xxl },
-  headerBlock: { gap: space.md, marginBottom: space.md },
-  sortSection: { gap: space.sm },
-  separator: { height: space.md },
-  stateCard: {
-    flex: 1,
-    minHeight: 220,
-    padding: space.xl,
-    borderRadius: radius.lg,
-    borderWidth: 1,
-    borderColor: colors.line,
-    backgroundColor: colors.surface,
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: space.md,
-  },
-  errorCard: { borderColor: colors.danger, backgroundColor: colors.dangerSoft },
-  errorTitle: { color: colors.danger, textAlign: 'center' },
-  centered: { textAlign: 'center' },
-});

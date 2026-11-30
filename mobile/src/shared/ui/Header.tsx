@@ -21,7 +21,7 @@ export function Header({ title, subtitle, onBack, action }: HeaderProps) {
           {title}
         </Text>
 
-        {/* Alt Başlık: Salnızca subtitle verilmişse render edilir. muted prop'u ile soluk renkte gösterilir. */}
+        {/* Alt Başlık: Yalnızca subtitle verilmişse render edilir. muted prop'u ile soluk renkte gösterilir. */}
         {subtitle ? (
           <Text variant="caption" muted>
             {subtitle}
@@ -46,9 +46,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row', // Elemanları  yan yana diz.
     alignItems: 'center', // Elemanları dikey eksende ortala.
     gap: space.md, // Yan yana duran elemanlar arasındaki standart boşluk.
-    paddingHorizontal: space.lg, // Ekranın sağından ve solundan iç boşluk bırak.
-    paddingVertical: space.md, // Üstten ve alttan iç boşluk bırak.
-    backgroundColor: colors.background, // Uygulamanın ortak zemin rengini uygula.
+      paddingVertical: space.md, // Üstten ve alttan iç boşluk bırak.
+    backgroundColor: colors.background,
     borderBottomWidth: 1,
     borderBottomColor: colors.line,
   },

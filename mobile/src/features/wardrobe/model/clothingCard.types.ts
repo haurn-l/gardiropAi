@@ -2,7 +2,9 @@
  * Kıyafet kartının kullanılabilirlik ve temizlik durumunu sabit değerlerle sınırlar.
  * Görünüm katmanında renk ve etiket eşleştirmesi bu tip üzerinden güvenli şekilde yapılır.
  */
-export type ClothingStatus = 'TEMIZ' | 'KIRLI' | 'KULLANIM_DISI';
+import type { ItemStatus } from './types';
+
+export type ClothingStatus = ItemStatus;
 
 /**
  * Gardırop listesindeki tek bir kıyafet kartının arayüz veri modelidir.
@@ -26,4 +28,5 @@ export type ClothingCardProps = {
   item: ClothingCardItem;
   onOpen: (id: string) => void;
   onToggleFavorite: (id: string) => void;
+  favoriteBusy?: boolean;
 };

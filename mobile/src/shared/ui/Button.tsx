@@ -5,6 +5,7 @@ import { Text } from './Text';
 
 type Props = {
   label: string;
+  accessibilityLabel?: string;
   onPress: () => void;
   icon?: IconName;
   variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
@@ -14,13 +15,23 @@ type Props = {
   testID?: string;
 };
 
-export function Button({ label, onPress, icon, variant = 'primary', busy, disabled, style, testID }: Props) {
+export function Button({
+  label,
+  accessibilityLabel,
+  onPress,
+  icon,
+  variant = 'primary',
+  busy,
+  disabled,
+  style,
+  testID,
+}: Props) {
   const foreground =
     variant === 'primary' ? colors.onPrimary : variant === 'danger' ? colors.danger : colors.ink;
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={label}
+      accessibilityLabel={accessibilityLabel ?? label}
       accessibilityState={{ disabled: disabled || busy, busy }}
       testID={testID}
       disabled={disabled || busy}

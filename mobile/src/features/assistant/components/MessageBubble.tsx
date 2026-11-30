@@ -1,114 +1,64 @@
-import { ActivityIndicator, StyleSheet, View } from 'react-native';
-import { colors, radius, space } from '../../../shared/theme/tokens';
-import { Button } from '../../../shared/ui/Button';
+import type { ReactNode } from 'react';
+import { StyleSheet, View } from 'react-native';
 import { Text } from '../../../shared/ui/Text';
-import type { ChatMessage, SuggestionFeedback } from '../model/chat.types';
-import { OutfitSuggestion } from './OutfitSuggestion';
+import type { ChatMessage } from '../model/chat';
+import { chatColors } from '../model/chatTheme';
+import { AssistantMark } from './AssistantMark';
+import { ReplyEntrance } from './ReplyEntrance';
 
-export type MessageBubbleProps = {
+type Props = {
   message: ChatMessage;
-  busy?: boolean;
-  onRetry?: (messageId: string) => void;
-  onTogglePin?: (messageId: string, itemId: string) => void;
-  onRegenerate?: (messageId: string) => void;
-  onApprove?: (messageId: string) => void;
-  onOpenApprovedOutfit?: (outfitId: string) => void;
-  onFeedback?: (messageId: string, feedback: Exclude<SuggestionFeedback, null>) => void;
+  outfit?: ReactNode;
+  feedback?: ReactNode;
+  writing?: boolean;
+  animate?: boolean;
 };
 
-/**
- * Tek bir kullanıcı veya asistan mesajını durumu ve varsa kombin önerisiyle görüntüler.
- */
-export function MessageBubble({
-  message,
-  busy = false,
-  onRetry,
-  onTogglePin,
-  onRegenerate,
-  onApprove,
-  onOpenApprovedOutfit,
-  onFeedback,
-}: MessageBubbleProps) {
-  const isUser = message.sender === 'user';
+export function MessageBubble({ message, outfit, feedback, writing, animate = false }: Props) {
+  if (message.senderRole === 'USER') {
+    return (
+      <View style={styles.own}>
+        <Text selectable style={[styles.copy, styles.ownCopy]}>{message.content}</Text>
+      </View>
+    );
+  }
 
   return (
-    <View style={[styles.wrapper, isUser ? styles.wrapperUser : styles.wrapperAssistant]}>
-      <View
-        style={[
-          styles.bubble,
-          isUser ? styles.bubbleUser : styles.bubbleAssistant,
-          message.status === 'error' && styles.bubbleError,
-        ]}
-      >
-        <Text style={isUser ? styles.userText : styles.assistantText}>{message.text}</Text>
-
-        {message.status === 'sending' ? (
-          <View style={styles.statusRow} accessibilityLiveRegion="polite">
-            <ActivityIndicator size="small" color={colors.accentInk} />
-            <Text variant="caption" style={styles.statusText}>
-              Gönderiliyor...
-            </Text>
-          </View>
-        ) : null}
-
-        {message.status === 'error' ? (
-          <View style={styles.errorBlock} accessibilityLiveRegion="polite">
-            <Text variant="caption" style={styles.errorText}>
-              {message.errorText ?? 'Mesaj gönderilemedi.'}
-            </Text>
-            {onRetry ? (
-              <Button
-                label="Tekrar dene"
-                variant="secondary"
-                disabled={busy}
-                onPress={() => onRetry(message.id)}
-              />
-            ) : null}
-          </View>
-        ) : null}
-
-        {!isUser && message.suggestion ? (
-          <OutfitSuggestion
-            suggestion={message.suggestion}
-            busy={busy}
-            onTogglePin={(itemId) => onTogglePin?.(message.id, itemId)}
-            onRegenerate={() => onRegenerate?.(message.id)}
-            onApprove={() => onApprove?.(message.id)}
-            onOpenApprovedOutfit={(outfitId) => onOpenApprovedOutfit?.(outfitId)}
-            onFeedback={(feedback) => onFeedback?.(message.id, feedback)}
-          />
-        ) : null}
+    <View style={styles.reply}>
+      <View style={styles.authorRow}>
+        <AssistantMark size={28} />
+        <Text variant="label" style={styles.author}>GardıropAI</Text>
       </View>
+      {outfit}
+      {!!message.content && (
+        <ReplyEntrance animate={animate}>
+          <View style={styles.bubble}>
+            <Text selectable={!writing} style={styles.copy}>
+              {message.content}
+              {writing && <Text aria-hidden style={styles.cursor}> ▍</Text>}
+            </Text>
+          </View>
+        </ReplyEntrance>
+      )}
+      {feedback}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  wrapper: { width: '100%' },
-  wrapperUser: { alignItems: 'flex-end' },
-  wrapperAssistant: { alignItems: 'flex-start' },
+  own: {
+    alignSelf: 'flex-end', maxWidth: '84%', backgroundColor: '#54352A',
+    borderRadius: 22, borderBottomRightRadius: 6, paddingHorizontal: 16, paddingVertical: 11,
+  },
+  ownCopy: { color: '#FFF7F0' },
+  reply: { alignSelf: 'stretch', gap: 10 },
+  authorRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   bubble: {
-    maxWidth: '92%',
-    padding: space.md,
-    borderRadius: radius.lg,
-    gap: space.sm,
+    alignSelf: 'flex-start', maxWidth: '100%', backgroundColor: chatColors.surface,
+    borderWidth: 1, borderColor: chatColors.border, borderRadius: 20,
+    borderTopLeftRadius: 6, paddingHorizontal: 14, paddingVertical: 11,
   },
-  bubbleUser: { backgroundColor: colors.primary },
-  bubbleAssistant: {
-    width: '100%',
-    borderWidth: 1,
-    borderColor: colors.line,
-    backgroundColor: colors.surface,
-  },
-  bubbleError: {
-    borderWidth: 1,
-    borderColor: colors.danger,
-    backgroundColor: colors.dangerSoft,
-  },
-  userText: { color: colors.onPrimary },
-  assistantText: { color: colors.ink },
-  statusRow: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
-  statusText: { color: colors.onPrimary },
-  errorBlock: { gap: space.sm },
-  errorText: { color: colors.danger },
+  author: { color: chatColors.ink, fontWeight: '700', paddingLeft: 2 },
+  copy: { color: chatColors.ink, fontSize: 16, lineHeight: 24 },
+  cursor: { color: chatColors.brand },
 });

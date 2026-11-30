@@ -1,65 +1,56 @@
+import { useState } from 'react';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
-import { colors, fonts, radius, space } from '../../../shared/theme/tokens';
+import { Icon } from '../../../shared/ui/Icon';
 import { Text } from '../../../shared/ui/Text';
-import { MAX_CHAT_PROMPT_LENGTH, validateChatPrompt } from '../model/chatHelpers';
+import { fonts } from '../../../shared/theme/tokens';
+import { MAX_CHAT_PROMPT_LENGTH } from '../model/chatHelpers';
+import { chatColors } from '../model/chatTheme';
 
-export type ChatComposerProps = {
-  value: string;
-  onChangeText: (next: string) => void;
+type Props = {
+  text: string;
+  changeText: (value: string) => void;
   onSend: () => void;
+  pending?: boolean;
   disabled?: boolean;
-  placeholder?: string;
+  error?: string;
 };
 
-/**
- * Aktif sohbet ekranı için kontrollü mesaj yazma ve gönderme çubuğudur.
- */
-export function ChatComposer({
-  value,
-  onChangeText,
-  onSend,
-  disabled = false,
-  placeholder = 'Hava durumu, ortam veya stil isteğini yaz...',
-}: ChatComposerProps) {
-  const validation = validateChatPrompt(value);
-  const tooLong = value.trim().length > MAX_CHAT_PROMPT_LENGTH;
-  const canSend = !disabled && validation.ok;
+export function ChatComposer({ text, changeText, onSend, pending, disabled, error }: Props) {
+  const [focused, setFocused] = useState(false);
+  const blocked = !!pending || !!disabled || !text.trim();
 
   return (
-    <View style={styles.container}>
-      {tooLong && !validation.ok ? (
-        <Text variant="caption" style={styles.errorText} accessibilityLiveRegion="polite">
-          {validation.error}
-        </Text>
-      ) : null}
-
-      <View style={styles.row}>
+    <View style={styles.area}>
+      {!!error && <Text accessibilityRole="alert" style={styles.error}>{error}</Text>}
+      <View style={[styles.composer, focused && styles.focused]}>
         <TextInput
-          value={value}
-          onChangeText={onChangeText}
-          placeholder={placeholder}
-          placeholderTextColor={colors.muted}
+          accessibilityLabel="Mesaj"
+          accessibilityHint="GardıropAI'ye göndermek istediğin mesaj"
+          placeholder="GardıropAI'ye yaz…"
+          placeholderTextColor={chatColors.quiet}
+          selectionColor={chatColors.primary}
+          value={text}
+          onChangeText={changeText}
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
+          autoCapitalize="sentences"
           multiline
           editable={!disabled}
-          accessibilityLabel="Sohbet mesajı"
-          style={[styles.input, tooLong && styles.inputError]}
+          maxLength={MAX_CHAT_PROMPT_LENGTH}
+          style={styles.input}
         />
-
         <Pressable
-          disabled={!canSend}
           accessibilityRole="button"
           accessibilityLabel="Mesajı gönder"
-          accessibilityState={{ disabled: !canSend }}
+          accessibilityState={{ disabled: blocked, busy: !!pending }}
+          disabled={blocked}
           onPress={onSend}
-          style={({ pressed }) => [
-            styles.sendButton,
-            !canSend && styles.sendButtonDisabled,
-            pressed && canSend && styles.pressed,
-          ]}
-        >
-          <Text variant="label" style={styles.sendLabel}>
-            Gönder
-          </Text>
+          style={({ pressed }) => [styles.send, blocked && styles.blocked, pressed && styles.pressed]}>
+          {pending ? (
+            <View style={styles.busyDot} />
+          ) : (
+            <Icon name="arrowUp" size={20} color={blocked ? chatColors.quiet : '#FFF8F2'} />
+          )}
         </Pressable>
       </View>
     </View>
@@ -67,45 +58,26 @@ export function ChatComposer({
 }
 
 const styles = StyleSheet.create({
-  container: {
-    paddingHorizontal: space.lg,
-    paddingVertical: space.sm,
-    borderTopWidth: 1,
-    borderColor: colors.line,
-    backgroundColor: colors.surface,
-    gap: space.xs,
+  area: { paddingTop: 7, paddingBottom: 8, paddingHorizontal: 14, gap: 7 },
+  composer: {
+    flexDirection: 'row', alignItems: 'flex-end', gap: 7, padding: 6, paddingLeft: 15,
+    borderRadius: 26, backgroundColor: chatColors.surface, borderWidth: 1, borderColor: '#E2D2C6',
+    boxShadow: '0px 5px 18px rgba(62, 35, 24, 0.09)',
   },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'flex-end',
-    gap: space.sm,
-  },
+  focused: { borderColor: '#BB7452', boxShadow: '0px 5px 20px rgba(107, 56, 31, 0.13)' },
   input: {
-    flex: 1,
-    minHeight: 48,
-    maxHeight: 120,
-    paddingHorizontal: space.md,
-    paddingVertical: space.sm,
-    borderRadius: radius.md,
-    borderWidth: 1,
-    borderColor: colors.line,
-    backgroundColor: colors.background,
-    color: colors.ink,
-    fontFamily: fonts.regular,
-    fontSize: 15,
+    flex: 1, minHeight: 44, maxHeight: 130, paddingVertical: 10, paddingHorizontal: 0,
+    color: chatColors.ink, fontSize: 16, lineHeight: 24, fontFamily: fonts.regular,
   },
-  inputError: { borderColor: colors.danger },
-  sendButton: {
-    minWidth: 76,
-    minHeight: 48,
-    paddingHorizontal: space.md,
-    borderRadius: radius.md,
-    backgroundColor: colors.primary,
-    alignItems: 'center',
-    justifyContent: 'center',
+  send: {
+    width: 44, height: 44, borderRadius: 18, backgroundColor: '#54352A',
+    alignItems: 'center', justifyContent: 'center',
   },
-  sendButtonDisabled: { opacity: 0.45 },
-  sendLabel: { color: colors.onPrimary },
-  errorText: { color: colors.danger },
-  pressed: { opacity: 0.85 },
+  blocked: { backgroundColor: '#F2E7DB' },
+  pressed: { opacity: 0.85, transform: [{ scale: 0.94 }] },
+  busyDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: chatColors.brand },
+  error: {
+    fontSize: 13, lineHeight: 19, color: chatColors.brand,
+    paddingHorizontal: 11, paddingVertical: 7, backgroundColor: chatColors.tint, borderRadius: 12,
+  },
 });

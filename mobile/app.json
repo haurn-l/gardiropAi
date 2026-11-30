@@ -26,7 +26,16 @@
           "cameraPermission": "Kıyafetinin fotoğrafını çekmek için kameraya izin ver.",
           "microphonePermission": false
         }
-      ]
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Kıyafetinin fotoğrafını çekmek için kameraya izin ver.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ],
+      "./plugins/withApiNetwork"
     ],
     "icon": "./assets/app-icon.png"
   }
