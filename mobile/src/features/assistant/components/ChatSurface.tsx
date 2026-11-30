@@ -7,7 +7,7 @@ import { validateChatPrompt } from '../model/chatHelpers';
 import { chatColors, chatWidth } from '../model/chatTheme';
 import { useReducedMotion } from '../model/useReducedMotion';
 import type { ChatStatus, ChatWeather } from '../model/chat';
-import type { ThreadMessage } from '../model/outfitReply';
+import type { ActiveOutfitActions, ThreadMessage } from '../model/outfitReply';
 import { ChatComposer } from './ChatComposer';
 import { ChatThread } from './ChatThread';
 import { ChatToolbar } from './ChatToolbar';
@@ -24,6 +24,7 @@ type Props = {
   sendBlocked?: boolean;
   onRetrySend?: () => void;
   voteStorageKey?: string;
+  activeOutfit?: ActiveOutfitActions;
   draftCount?: number;
   onDraft?: () => void;
   onBack: () => void;
@@ -32,7 +33,7 @@ type Props = {
 };
 
 export function ChatSurface({
-  title, messages, ready = true, readError, sendError, status, draftCount, voteStorageKey,
+  title, messages, ready = true, readError, sendError, status, draftCount, voteStorageKey, activeOutfit,
   weather, sendBlocked, onRetrySend, onBack, onReload, onDraft, onSend,
 }: Props) {
   const [text, setText] = useState('');
@@ -82,7 +83,7 @@ export function ChatSurface({
           {!ready && !readError && <Feedback loading title="Sohbet yükleniyor" />}
           {ready && (messages.length ? (
             <ChatThread messages={messages} status={status} reduceMotion={reduceMotion} sendCount={sendCount}
-              voteStorageKey={voteStorageKey} />
+              voteStorageKey={voteStorageKey} activeOutfit={activeOutfit} />
           ) : (
             <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.empty}>
               <ChatWelcome onChoose={(prompt) => void send(prompt, false)} />

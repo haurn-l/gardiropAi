@@ -4,12 +4,12 @@ import { useRouter } from 'expo-router';
 import { Text } from '../../../shared/ui/Text';
 import { Icon } from '../../../shared/ui/Icon';
 import { Feedback } from '../../../shared/ui/Feedback';
-import { useServerAction } from '../../../shared/state/useServerAction';
+import { useStartChat } from '../model/useStartChat';
 import { useChatResource } from '../model/useChatResource';
 import { chatColors, chatWidth } from '../model/chatTheme';
 import { useChatHeading } from '../model/chatAssets';
 import { chatDemoEnabled } from '../model/demoChat';
-import { listChats, startChat } from '../services/chatApi';
+import { listChats } from '../services/chatApi';
 import { ConversationRow } from '../components/ConversationRow';
 import { sortConversationsByCreated } from '../model/chatHelpers';
 import { AssistantMark } from '../components/AssistantMark';
@@ -17,7 +17,7 @@ import { AssistantMark } from '../components/AssistantMark';
 export function ConversationsScreen() {
   const router = useRouter();
   const { data, error, reload } = useChatResource(listChats);
-  const { busy, run } = useServerAction();
+  const { busy, start } = useStartChat();
   const heading = useChatHeading();
   const [query, setQuery] = useState('');
   const cleaned = query.trim().toLocaleLowerCase('tr-TR');
@@ -40,7 +40,7 @@ export function ConversationsScreen() {
               <Text accessibilityRole="header" style={[styles.title, heading]}>Sohbetler</Text>
               <Pressable accessibilityRole="button" accessibilityLabel="Yeni sohbet başlat" disabled={busy}
                 accessibilityState={{ disabled: busy, busy }}
-                onPress={() => void run(startChat, (chat) => router.push(`/chat/${chat.id}`))}
+                onPress={start}
                 style={({ pressed }) => [styles.newChat, (pressed || busy) && styles.dim]}>
                 <Icon name="plus" size={17} color="#FFFFFF" />
                 <Text variant="label" style={styles.newText}>{busy ? 'Açılıyor…' : 'Yeni sohbet'}</Text>

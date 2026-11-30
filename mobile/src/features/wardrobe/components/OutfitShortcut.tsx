@@ -1,5 +1,5 @@
 import { View, Pressable, StyleSheet } from 'react-native';
-import { router } from 'expo-router';
+import { useStartChat } from '../../assistant/model/useStartChat';
 import { Text } from '../../../shared/ui/Text';
 import { Icon } from '../../../shared/ui/Icon';
 import { colors } from '../../../shared/theme/tokens';
@@ -8,6 +8,7 @@ import { GarmentImage } from './GarmentImage';
 
 export function OutfitShortcut() {
   const clothes = useStore('clothes');
+  const { start, busy } = useStartChat();
   const preview = ['UST_GIYIM', 'ALT_GIYIM'].flatMap((category) => {
     const item = clothes.find((piece) => piece.category === category && piece.status === 'TEMIZ');
     return item ? [item] : [];
@@ -16,17 +17,19 @@ export function OutfitShortcut() {
     <Pressable
       accessibilityRole="button"
       accessibilityLabel="Kombin oluştur"
-      onPress={() => router.push('/new-outfit')}
+      accessibilityState={{ busy, disabled: busy }}
+      disabled={busy}
+      onPress={start}
       style={({ pressed }) => [styles.card, pressed && { opacity: 0.85 }]}
     >
       <View style={styles.copy}>
         <Text style={styles.title}>Bugün ne giysem?</Text>
         <Text variant="caption" style={styles.description}>
-          Gardırobundaki parçalarla bir kombin oluştur.
+          GardıropAI’den dolabına uygun bir kombin iste.
         </Text>
         <View style={styles.action}>
           <Text variant="label" style={{ color: colors.accentInk }}>
-            Kombin oluştur
+            {busy ? 'Sohbet açılıyor…' : 'Kombin oluştur'}
           </Text>
           <Icon name="arrow" size={16} color={colors.accentInk} />
         </View>

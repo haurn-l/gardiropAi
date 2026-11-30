@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { FlatList, View, useWindowDimensions } from 'react-native';
-import { router } from 'expo-router';
+import { useStartChat } from '../../assistant/model/useStartChat';
 import { useStore } from '../../../shared/state/store';
 import { Button } from '../../../shared/ui/Button';
 import { Header } from '../../../shared/ui/Header';
@@ -18,6 +18,7 @@ export function OutfitsScreen() {
   const [sort, setSort] = useState<OutfitSort | 'favorites'>('newest');
   const [deleting, setDeleting] = useState<string | null>(null);
   const { run, busy } = useServerAction();
+  const { start, busy: startingChat } = useStartChat();
   const wide = useWindowDimensions().width >= layout.wide;
   const sorted = useMemo(
     () => sort === 'favorites'
@@ -49,7 +50,7 @@ export function OutfitsScreen() {
               action={{
                 icon: 'plus',
                 label: 'Yeni kombin oluştur',
-                onPress: () => router.push('/new-outfit'),
+                onPress: start,
               }}
             />
             <View style={{ gap: 16, marginBottom: 20 }}>
@@ -66,7 +67,8 @@ export function OutfitsScreen() {
               <Button
                 label="Yeni kombin oluştur"
                 icon="plus"
-                onPress={() => router.push('/new-outfit')}
+                onPress={start}
+                disabled={startingChat}
                 style={{ alignSelf: 'flex-start' }}
               />
             </View>
@@ -76,8 +78,8 @@ export function OutfitsScreen() {
           <Feedback
             icon="grid"
             title={sort === 'favorites' ? 'Henüz favori kombinin yok' : 'Henüz kayıtlı kombin yok'}
-            description="Gardırobundaki parçaları seçerek ilk kombinini oluştur."
-            action={{ label: 'Kombin oluştur', onPress: () => router.push('/new-outfit') }}
+            description="İlk kombinini GardıropAI’den iste."
+            action={{ label: 'Kombin oluştur', onPress: start }}
           />
         }
       />

@@ -5,7 +5,7 @@ import { Text } from '../../../shared/ui/Text';
 import type { Clothing } from '../../wardrobe/model/types';
 import type { ChatDraft, DraftItem } from '../model/chat';
 import { DraftPicker } from './DraftPicker';
-import { confirmDraft, saveDraft } from '../services/chatApi';
+import { saveDraft } from '../services/chatApi';
 import { useServerAction } from '../../../shared/state/useServerAction';
 import { ChatDraftPanel } from './ChatDraftPanel';
 
@@ -13,15 +13,18 @@ type Props = {
   id: number;
   draft: ChatDraft;
   choices: Clothing[];
+  confirming: boolean;
+  onConfirm: () => void;
   onSaved: (draft: ChatDraft) => void;
   reload: () => void;
   open: boolean;
   close: () => void;
   onOpenSaved: (combineId: number) => void;
 };
-export function DraftEditor({ id, draft, choices, onSaved, reload, open, close, onOpenSaved }: Props) {
+export function DraftEditor({ id, draft, choices, confirming, onConfirm, onSaved, reload, open, close, onOpenSaved }: Props) {
   const [edit, setEdit] = useState<{ version: number; items: DraftItem[] } | null>(null);
-  const { busy, run } = useServerAction();
+  const { busy: editing, run } = useServerAction();
+  const busy = editing || confirming;
   // Düzenleme hangi sürümde başladıysa PUT onunla gider; başka cihazın değişikliği ezilmez.
   const items = edit?.items ?? draft.items;
   const stale = edit !== null && edit.version !== draft.version;
@@ -40,19 +43,6 @@ export function DraftEditor({ id, draft, choices, onSaved, reload, open, close, 
         onSaved(saved);
         setEdit(null);
       },
-    );
-  }
-  function confirm() {
-    void run(
-      async () => {
-        try {
-          return await confirmDraft(id, draft.version);
-        } catch (error) {
-          reload();
-          throw error;
-        }
-      },
-      ({ combineId }) => onSaved({ ...draft, savedCombineId: combineId }),
     );
   }
   return (
@@ -85,7 +75,7 @@ export function DraftEditor({ id, draft, choices, onSaved, reload, open, close, 
             }}
           />
         ) : (
-          <Button label="Kombini Kaydet" disabled={busy || !!edit || !items.length} onPress={confirm} />
+          <Button label="Kombini Kaydet" disabled={busy || !!edit || !items.length} onPress={onConfirm} />
         )}
       </View>
     </ChatDraftPanel>

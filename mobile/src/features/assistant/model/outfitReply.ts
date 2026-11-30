@@ -1,9 +1,15 @@
 import type { Clothing } from '../../wardrobe/model/types';
 import type { ChatMessage } from './chat';
 
-export type OutfitPiece = Pick<Clothing, 'id' | 'name' | 'image' | 'category'>;
+export type OutfitPiece = Pick<Clothing, 'id' | 'name' | 'image'> & { category?: Clothing['category'] };
 export type OutfitSuggestion = { title: string; pieces: OutfitPiece[]; sample: boolean; pieceCount?: number };
 export type ThreadMessage = ChatMessage & { outfit?: OutfitSuggestion; streaming?: boolean };
+export type ActiveOutfitActions = {
+  messageId: number;
+  saved: boolean;
+  disabled: boolean;
+  onSave: () => void;
+};
 
 type ReplyEvent =
   | { type: 'piece'; piece: OutfitPiece }

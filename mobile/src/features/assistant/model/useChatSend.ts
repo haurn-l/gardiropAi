@@ -7,7 +7,7 @@ import { sendTurn } from '../services/chatApi';
 import type { ChatMessage, ChatTurn, TurnRequest } from './chat';
 
 export function useChatSend(
-  id: number, version: number | undefined, onSaved: (turn: ChatTurn) => void, reload: () => void,
+  id: number, version: number | undefined, onSaved: (result: ChatTurn, content: string) => void, reload: () => void,
 ) {
   const key = `gardiropai:turn:${apiUrl}:${userId}:${id}`;
   const sending = useRef(false);
@@ -55,7 +55,7 @@ export function useChatSend(
       const response = await sendTurn(id, turn);
       await AsyncStorage.removeItem(key).catch(() => undefined);
       setQueued(null);
-      if (mounted.current) onSaved(response);
+      if (mounted.current) onSaved(response, turn.content);
       return true;
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Mesaj gönderilemedi.');
