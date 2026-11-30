@@ -1,13 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import type { OutfitRecord } from './outfit.types';
 import { formatOutfitDate, INVALID_OUTFIT_DATE_LABEL } from './outfitDate';
 import { selectOutfits } from './selectOutfits';
 
 function makeOutfit(
   id: string,
   createdAt: string,
-  rating: OutfitRecord['rating']
-): OutfitRecord {
+  rating: number | null
+) {
   return Object.freeze({
     id,
     name: `Kombin ${id}`,
@@ -28,7 +27,7 @@ describe('selectOutfits', () => {
   ]);
 
   it('boş dizide yeni boş dizi döndürür', () => {
-    const empty = Object.freeze([] as OutfitRecord[]);
+    const empty = Object.freeze([] as ReturnType<typeof makeOutfit>[]);
     const result = selectOutfits(empty, 'newest');
     expect(result).toEqual([]);
     expect(result).not.toBe(empty);

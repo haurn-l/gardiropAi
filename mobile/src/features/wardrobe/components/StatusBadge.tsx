@@ -1,52 +1,29 @@
-import { StyleSheet, View } from 'react-native';
-import { colors, radius, space } from '../../../shared/theme/tokens';
+import { View, StyleSheet } from 'react-native';
+import { colors } from '../../../shared/theme/tokens';
 import { Text } from '../../../shared/ui/Text';
-import type { ClothingStatus } from '../model/clothingCard.types';
-import { clothingStatusLabels } from '../model/clothingStatus';
+import { statuses, type ItemStatus } from '../model/types';
 
-type StatusBadgeProps = {
-  status: ClothingStatus;
-};
-
-const statusColors: Record<ClothingStatus, string> = {
-  TEMIZ: colors.success,
-  KIRLI: colors.danger,
-  KULLANIM_DISI: colors.muted,
-};
-
-export function StatusBadge({ status }: StatusBadgeProps) {
-  const color = statusColors[status];
-
+export function StatusBadge({ status }: { status: ItemStatus }) {
+  const color = status === 'TEMIZ' ? colors.success : status === 'KIRLI' ? '#9B6A3B' : colors.muted;
   return (
-    // Sabit yükseklik vermiyoruz sistem yazı boyutu büyüdüğünde rozet metinle birlikte doğal uzar.
-    <View style={[styles.badge, { borderColor: color }]}>
+    <View style={styles.badge}>
       <View style={[styles.dot, { backgroundColor: color }]} />
-      <Text variant="caption" style={[styles.label, { color }]}>
-        {clothingStatusLabels[status]}
+      <Text variant="caption" style={{ color, fontSize: 10 }}>
+        {statuses[status]}
       </Text>
     </View>
   );
 }
-
 const styles = StyleSheet.create({
   badge: {
-    alignSelf: 'flex-start',
     flexDirection: 'row',
+    gap: 5,
     alignItems: 'center',
-    gap: space.xs,
-    paddingHorizontal: space.sm,
-    paddingVertical: space.xs,
-    borderRadius: radius.sm,
-    borderWidth: 1,
-    backgroundColor: colors.background,
+    backgroundColor: '#FFFFFFED',
+    borderRadius: 20,
+    paddingHorizontal: 9,
+    paddingVertical: 4,
+    alignSelf: 'flex-start',
   },
-  dot: {
-    width: 8,
-    height: 8,
-    borderRadius: radius.full,
-  },
-  label: {
-    fontWeight: '600',
-    flexShrink: 1,
-  },
+  dot: { width: 5, height: 5, borderRadius: 3 },
 });

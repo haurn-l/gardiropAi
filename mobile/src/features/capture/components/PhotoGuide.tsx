@@ -1,8 +1,6 @@
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { colors, radius, space } from '../../../shared/theme/tokens';
 import { Button } from '../../../shared/ui/Button';
-import { Header } from '../../../shared/ui/Header';
 import { Icon, type IconName } from '../../../shared/ui/Icon';
 import { Text } from '../../../shared/ui/Text';
 
@@ -31,56 +29,52 @@ export function PhotoGuide({
   onCancel,
 }: PhotoGuideProps) {
   return (
-    <SafeAreaView style={styles.screen}>
-      <Header title="Fotoğraf rehberi" onBack={onCancel} />
-      <ScrollView contentContainerStyle={styles.content}>
-        <Text muted>
-          Kıyafetini daha net görmek için fotoğraf seçmeden önce şu noktalara dikkat et:
-        </Text>
+    <View style={styles.content}>
+      <Text muted>
+        Kıyafetini daha net görmek için fotoğraf seçmeden önce şu noktalara dikkat et:
+      </Text>
 
-        <View style={styles.list}>
-          {tips.map((tip) => (
-            <View key={tip.title} style={styles.tipCard}>
-              <View style={styles.iconBox} accessible={false}>
-                <Icon name={tip.icon} size={20} color={colors.accentInk} />
-              </View>
-              <View style={styles.tipText}>
-                <Text variant="label">{tip.title}</Text>
-                <Text variant="caption" muted>
-                  {tip.detail}
-                </Text>
-              </View>
+      <View style={styles.list}>
+        {tips.map((tip) => (
+          <View key={tip.title} style={styles.tipCard}>
+            <View style={styles.iconBox} accessible={false}>
+              <Icon name={tip.icon} size={20} color={colors.accentInk} />
             </View>
-          ))}
-        </View>
-
-        <Pressable
-          accessibilityRole="checkbox"
-          accessibilityLabel="Bir daha gösterme"
-          accessibilityState={{ checked: skipNextTime }}
-          onPress={() => onSkipChange(!skipNextTime)}
-          style={({ pressed }) => [styles.checkboxRow, pressed && styles.pressed]}
-        >
-          <View style={[styles.checkbox, skipNextTime && styles.checkboxChecked]}>
-            {skipNextTime ? <Icon name="check" size={16} color={colors.onPrimary} /> : null}
+            <View style={styles.tipText}>
+              <Text variant="label">{tip.title}</Text>
+              <Text variant="caption" muted>
+                {tip.detail}
+              </Text>
+            </View>
           </View>
-          <Text variant="label" style={styles.checkboxLabel}>
-            Bir daha gösterme
-          </Text>
-        </Pressable>
+        ))}
+      </View>
 
-        <View style={styles.actions}>
-          <Button label="Devam et" onPress={onContinue} />
-          <Button label="Vazgeç" variant="secondary" onPress={onCancel} />
+      <Pressable
+        accessibilityRole="checkbox"
+        accessibilityLabel="Bir daha gösterme"
+        accessibilityState={{ checked: skipNextTime }}
+        onPress={() => onSkipChange(!skipNextTime)}
+        style={({ pressed }) => [styles.checkboxRow, pressed && styles.pressed]}
+      >
+        <View style={[styles.checkbox, skipNextTime && styles.checkboxChecked]}>
+          {skipNextTime ? <Icon name="check" size={16} color={colors.onPrimary} /> : null}
         </View>
-      </ScrollView>
-    </SafeAreaView>
+        <Text variant="label" style={styles.checkboxLabel}>
+          Bir daha gösterme
+        </Text>
+      </Pressable>
+
+      <View style={styles.actions}>
+        <Button label="Kamerayı aç" icon="camera" onPress={onContinue} />
+        <Button label="Vazgeç" variant="secondary" onPress={onCancel} />
+      </View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.background },
-  content: { padding: space.lg, gap: space.lg, paddingBottom: space.xxl },
+  content: { gap: space.lg },
   list: { gap: space.sm },
   tipCard: {
     flexDirection: 'row',

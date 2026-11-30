@@ -1,7 +1,10 @@
-import type { OutfitRecord, OutfitSort } from './outfit.types';
+import type { Outfit } from './outfits';
 import { parseOutfitTimestamp } from './outfitDate';
 
-function compareId(a: OutfitRecord, b: OutfitRecord): number {
+export type OutfitSort = 'newest' | 'oldest' | 'rating';
+type SortableOutfit = Pick<Outfit, 'id' | 'createdAt'> & { rating: number | null };
+
+function compareId(a: SortableOutfit, b: SortableOutfit): number {
   if (a.id === b.id) {
     return 0;
   }
@@ -9,8 +12,8 @@ function compareId(a: OutfitRecord, b: OutfitRecord): number {
 }
 
 function compareDate(
-  a: OutfitRecord,
-  b: OutfitRecord,
+  a: SortableOutfit,
+  b: SortableOutfit,
   direction: 'newest' | 'oldest'
 ): number {
   const timeA = parseOutfitTimestamp(a.createdAt);
@@ -31,14 +34,14 @@ function compareDate(
   return direction === 'newest' ? timeB - timeA : timeA - timeB;
 }
 
-function compareByRating(a: OutfitRecord, b: OutfitRecord): number {
-  if (a.rating === null && b.rating === null) {
+function compareByRating(a: SortableOutfit, b: SortableOutfit): number {
+  if (!a.rating && !b.rating) {
     return compareDate(a, b, 'newest');
   }
-  if (a.rating === null) {
+  if (!a.rating) {
     return 1;
   }
-  if (b.rating === null) {
+  if (!b.rating) {
     return -1;
   }
   if (a.rating !== b.rating) {
@@ -51,10 +54,10 @@ function compareByRating(a: OutfitRecord, b: OutfitRecord): number {
  * Kombin listesini seçilen sıraya göre yeni bir dizi olarak döndürür.
  * Girdi dizisini değiştirmez; geçersiz tarihli ve puansız kayıtları ilgili sıranın sonuna taşır.
  */
-export function selectOutfits(
-  items: readonly OutfitRecord[],
+export function selectOutfits<T extends SortableOutfit>(
+  items: readonly T[],
   sort: OutfitSort
-): OutfitRecord[] {
+): T[] {
   const copy = [...items];
 
   copy.sort((a, b) => {

@@ -1,147 +1,105 @@
-import { useMemo, useState, type ReactElement } from 'react';
-import { ActivityIndicator, FlatList, StyleSheet, View } from 'react-native';
-import { colors, radius, space } from '../../../shared/theme/tokens';
-import { Button } from '../../../shared/ui/Button';
-import { ConfirmDialog } from '../../../shared/ui/ConfirmDialog';
+import { useMemo, useState } from 'react';
+import { FlatList, Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { useRouter } from 'expo-router';
 import { Text } from '../../../shared/ui/Text';
+import { Icon } from '../../../shared/ui/Icon';
+import { Feedback } from '../../../shared/ui/Feedback';
+import { useServerAction } from '../../../shared/state/useServerAction';
+import { useChatResource } from '../model/useChatResource';
+import { chatColors, chatWidth } from '../model/chatTheme';
+import { useChatHeading } from '../model/chatAssets';
+import { chatDemoEnabled } from '../model/demoChat';
+import { listChats, startChat } from '../services/chatApi';
 import { ConversationRow } from '../components/ConversationRow';
-import type { ConversationRecord } from '../model/chat.types';
-import { sortConversationsByUpdated } from '../model/chatHelpers';
+import { sortConversationsByCreated } from '../model/chatHelpers';
+import { AssistantMark } from '../components/AssistantMark';
 
-export type ConversationsScreenProps = {
-  conversations: readonly ConversationRecord[];
-  onOpen: (id: string) => void;
-  onCreate: () => void;
-  onDelete?: (id: string) => void;
-  loading?: boolean;
-  error?: string;
-  onRetry?: () => void;
-  busy?: boolean;
-  actionError?: string;
-  header?: ReactElement;
-};
+export function ConversationsScreen() {
+  const router = useRouter();
+  const { data, error, reload } = useChatResource(listChats);
+  const { busy, run } = useServerAction();
+  const heading = useChatHeading();
+  const [query, setQuery] = useState('');
+  const cleaned = query.trim().toLocaleLowerCase('tr-TR');
+  const ordered = useMemo(() => sortConversationsByCreated(data ?? []), [data]);
+  const visible = useMemo(
+    () => ordered.filter(({ title }) => title.toLocaleLowerCase('tr-TR').includes(cleaned)),
+    [ordered, cleaned],
+  );
 
-const ItemSeparator = () => <View style={styles.separator} />;
-
-/**
- * Sohbet geçmişini son güncelleme sırasına göre listeler; yükleniyor, hata ve boş durumları sunar.
- */
-export function ConversationsScreen({
-  conversations,
-  onOpen,
-  onCreate,
-  onDelete,
-  loading = false,
-  error,
-  onRetry,
-  busy = false,
-  actionError,
-  header,
-}: ConversationsScreenProps) {
-  const [deleteTargetId, setDeleteTargetId] = useState<string | null>(null);
-  const sorted = useMemo(() => sortConversationsByUpdated(conversations), [conversations]);
-  const hasData = !loading && !error && sorted.length > 0;
-  const deleteTarget = deleteTargetId
-    ? sorted.find((item) => item.id === deleteTargetId)
-    : undefined;
-
-  const listHeader =
-    header || hasData ? (
-      <View style={styles.headerBlock}>
-        {header}
-        {hasData ? (
-          <>
-            <Button label="Yeni sohbet başlat" icon="sparkle" disabled={busy} onPress={onCreate} />
-            <Text variant="caption" muted accessibilityLiveRegion="polite">
-              Toplam sohbet: {sorted.length}
-            </Text>
-          </>
-        ) : null}
-      </View>
-    ) : undefined;
-  let emptyContent: ReactElement;
-  if (loading) {
-    emptyContent = (
-      <View style={styles.stateCard} accessibilityLiveRegion="polite">
-        <ActivityIndicator size="large" color={colors.accentInk} />
-        <Text variant="label">Sohbetler yükleniyor...</Text>
-      </View>
-    );
-  } else if (error) {
-    emptyContent = (
-      <View style={[styles.stateCard, styles.errorCard]} accessibilityLiveRegion="polite">
-        <Text variant="heading" style={styles.errorTitle}>
-          Sohbetler yüklenemedi
-        </Text>
-        <Text muted style={styles.centered}>
-          {error}
-        </Text>
-        {onRetry ? <Button label="Tekrar dene" onPress={onRetry} /> : null}
-      </View>
-    );
-  } else {
-    emptyContent = (
-      <View style={styles.stateCard}>
-        <Text variant="heading">Henüz sohbet yok</Text>
-        <Text muted style={styles.centered}>
-          Gardırobundaki temiz parçalardan kombin önerisi almak için yeni bir sohbet başlat.
-        </Text>
-        <Button label="Yeni sohbet başlat" icon="sparkle" disabled={busy} onPress={onCreate} />
-      </View>
-    );
-  }
   return (
-    <>
+    <View style={styles.screen}>
       <FlatList
-        data={hasData ? sorted : []}
-        keyExtractor={(item) => item.id}
-        renderItem={({ item }) => (
-          <ConversationRow
-            conversation={item}
-            onOpen={onOpen}
-            onDelete={onDelete ? (id) => setDeleteTargetId(id) : undefined}
-          />
-        )}
-        ListHeaderComponent={listHeader}
-        ListEmptyComponent={emptyContent}
-        ItemSeparatorComponent={ItemSeparator}
         contentContainerStyle={styles.content}
-        showsVerticalScrollIndicator={false}
+        data={visible}
+        keyboardShouldPersistTaps="handled"
+        keyExtractor={(chat) => String(chat.id)}
+        ListHeaderComponent={
+          <View style={styles.header}>
+            <View style={styles.masthead}>
+              <Text accessibilityRole="header" style={[styles.title, heading]}>Sohbetler</Text>
+              <Pressable accessibilityRole="button" accessibilityLabel="Yeni sohbet başlat" disabled={busy}
+                accessibilityState={{ disabled: busy, busy }}
+                onPress={() => void run(startChat, (chat) => router.push(`/chat/${chat.id}`))}
+                style={({ pressed }) => [styles.newChat, (pressed || busy) && styles.dim]}>
+                <Icon name="plus" size={17} color="#FFFFFF" />
+                <Text variant="label" style={styles.newText}>{busy ? 'Açılıyor…' : 'Yeni sohbet'}</Text>
+              </Pressable>
+            </View>
+            {chatDemoEnabled && (
+              <Pressable accessibilityRole="button" onPress={() => router.push('/chat/demo')}
+                style={({ pressed }) => [styles.demo, pressed && styles.dim]}>
+                <AssistantMark size={20} />
+                <Text variant="strong" style={styles.demoText}>Demo sohbeti aç</Text>
+                <Icon name="arrow" size={16} color={chatColors.brand} />
+              </Pressable>
+            )}
+            {!!data?.length && (
+              <View style={styles.search}>
+                <Icon name="search" size={17} color={chatColors.secondary} />
+                <TextInput accessibilityLabel="Sohbetlerde ara" value={query} onChangeText={setQuery}
+                  placeholder="Sohbetlerde ara" placeholderTextColor={chatColors.secondary} style={styles.input} />
+              </View>
+            )}
+            {!!error && <Feedback title={error} action={{ label: 'Tekrar dene', onPress: reload }} />}
+          </View>
+        }
+        ListEmptyComponent={error ? undefined : (
+          <Feedback icon="chat" loading={!data}
+            title={!data ? 'Sohbetler yükleniyor' : cleaned ? 'Eşleşen sohbet yok' : 'Henüz sohbet yok'} />
+        )}
+        renderItem={({ item }) => (
+          <ConversationRow conversation={item} onOpen={(id) => router.push(`/chat/${id}`)} />
+        )}
       />
-      <ConfirmDialog
-        visible={Boolean(deleteTarget)}
-        title="Sohbet silinsin mi?"
-        message="Bu sohbet ve mesajları kaldırılır; onayladığın kombinler geçmişte kalır."
-        confirmLabel="Sil"
-        busy={busy}
-        error={actionError}
-        onConfirm={() => {
-          if (deleteTarget && onDelete) {
-            onDelete(deleteTarget.id);
-          }
-        }}
-        onCancel={() => setDeleteTargetId(null)}
-      />
-    </>
+    </View>
   );
 }
+
 const styles = StyleSheet.create({
-  content: { flexGrow: 1, padding: space.lg, paddingBottom: space.xxl },
-  headerBlock: { gap: space.md, marginBottom: space.md },
-  separator: { height: space.md },
-  stateCard: {
-    flex: 1,
-    minHeight: 220,
-    padding: space.xl,
-    borderRadius: radius.lg,
-    borderWidth: 1,
-    borderColor: colors.line,
-    backgroundColor: colors.surface,
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: space.md,
+  screen: { flex: 1, backgroundColor: chatColors.canvas },
+  content: {
+    width: '100%', maxWidth: chatWidth, alignSelf: 'center', paddingHorizontal: 18,
+    paddingVertical: 16, gap: 8, flexGrow: 1,
   },
-  errorCard: { borderColor: colors.danger, backgroundColor: colors.dangerSoft },
-  errorTitle: { color: colors.danger, textAlign: 'center' },
-  centered: { textAlign: 'center' },
+  header: { gap: 10, marginBottom: 5 },
+  masthead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
+  title: { color: chatColors.ink, fontSize: 34, lineHeight: 42, letterSpacing: -0.5, flexShrink: 1 },
+  newChat: {
+    flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
+    backgroundColor: chatColors.primary, borderRadius: 22, gap: 5,
+    paddingVertical: 8, paddingHorizontal: 11, minHeight: 44, flexShrink: 0,
+  },
+  newText: { color: '#FFFFFF' },
+  demo: {
+    flexDirection: 'row', alignItems: 'center', gap: 9, minHeight: 47,
+    borderRadius: 14, paddingHorizontal: 12, backgroundColor: chatColors.tint,
+  },
+  demoText: { color: chatColors.brand, flex: 1 },
+  search: {
+    flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderColor: chatColors.border,
+    borderRadius: 14, gap: 8, paddingHorizontal: 12, backgroundColor: chatColors.surface,
+  },
+  input: { flex: 1, minHeight: 46, color: chatColors.ink, fontSize: 15 },
+  dim: { opacity: 0.72 },
 });

@@ -1,57 +1,36 @@
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View, type StyleProp, type ViewStyle } from 'react-native';
 import { Image } from 'expo-image';
-import { colors, radius } from '../../../shared/theme/tokens';
 import { Icon } from '../../../shared/ui/Icon';
+import { colors } from '../../../shared/theme/tokens';
 
-type GarmentImageProps = {
-  imageUri?: string;
-};
-
-export function GarmentImage({ imageUri }: GarmentImageProps) {
+export function GarmentImage({
+  image,
+  label,
+  style,
+}: {
+  image: string;
+  label: string;
+  style?: StyleProp<ViewStyle>;
+}) {
+  const [failedUri, setFailedUri] = useState<string | null>(null);
   return (
-    <View style={styles.container}>
-      <GarmentImageContent key={imageUri ?? ''} imageUri={imageUri} />
+    <View style={[{ overflow: 'hidden', backgroundColor: colors.sand }, style]}>
+      {!image || failedUri === image ? (
+        <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
+          <Icon name="shirt" size={36} />
+        </View>
+      ) : (
+        <Image
+          accessibilityLabel={label}
+          source={{ uri: image }}
+          style={{ width: '100%', height: '100%' }}
+          contentFit="cover"
+          cachePolicy="memory-disk"
+          onError={() => setFailedUri(image)}
+          recyclingKey={image}
+        />
+      )}
     </View>
   );
 }
-
-function GarmentImageContent({ imageUri }: GarmentImageProps) {
-  // URI değişince key bu durumu sıfırlar; eski bir adrese dönüş de yeni yükleme denemesidir.
-  const [failed, setFailed] = useState(false);
-  if (!imageUri || failed) {
-    return (
-      <View style={styles.fallback} accessible={false}>
-        <Icon name="shirt" size={36} color={colors.muted} />
-      </View>
-    );
-  }
-  return (
-    <Image
-      source={{ uri: imageUri }}
-      contentFit="cover"
-      style={styles.image}
-      onError={() => setFailed(true)}
-      accessible={false}
-    />
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    width: '100%',
-    aspectRatio: 1,
-    borderRadius: radius.md,
-    overflow: 'hidden',
-    backgroundColor: colors.sand,
-  },
-  image: {
-    width: '100%',
-    height: '100%',
-  },
-  fallback: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});

@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { colors, radius, space } from '../../../shared/theme/tokens';
 import { Icon } from '../../../shared/ui/Icon';
@@ -7,7 +8,9 @@ import { clothingStatusLabels } from '../model/clothingStatus';
 import { GarmentImage } from './GarmentImage';
 import { StatusBadge } from './StatusBadge';
 
-export function ClothingCard({ item, onOpen, onToggleFavorite }: ClothingCardProps) {
+export const ClothingCard = memo(function ClothingCard({
+  item, onOpen, onToggleFavorite, favoriteBusy,
+}: ClothingCardProps) {
   const favoriteLabel = item.favorite
     ? `${item.name} favorilerden çıkar`
     : `${item.name} favorilere ekle`;
@@ -23,7 +26,7 @@ export function ClothingCard({ item, onOpen, onToggleFavorite }: ClothingCardPro
         onPress={() => onOpen(item.id)}
         style={({ pressed }) => [styles.body, pressed && styles.pressed]}
       >
-        <GarmentImage imageUri={item.imageUri} />
+        <GarmentImage image={item.imageUri ?? ''} label={item.name} style={styles.image} />
 
         <View style={styles.info}>
           {/* Kıyafet adını tek satıra zorlamıyoruz; dar ekranlarda kesilmeden alt satıra geçebilir. */}
@@ -38,7 +41,8 @@ export function ClothingCard({ item, onOpen, onToggleFavorite }: ClothingCardPro
       {/* Favori butonu gövdeden bağımsız kardeş bileşen olarak konumlandırıldı; basıldığında detay ekranını açmaz. */}
       <Pressable
         accessibilityRole="togglebutton"
-        accessibilityState={{ checked: item.favorite }}
+        disabled={favoriteBusy}
+        accessibilityState={{ checked: item.favorite, disabled: favoriteBusy }}
         accessibilityLabel={favoriteLabel}
         onPress={() => onToggleFavorite(item.id)}
         style={({ pressed }) => [
@@ -56,7 +60,7 @@ export function ClothingCard({ item, onOpen, onToggleFavorite }: ClothingCardPro
       </Pressable>
     </View>
   );
-}
+});
 
 const styles = StyleSheet.create({
   card: {
@@ -68,6 +72,7 @@ const styles = StyleSheet.create({
     borderColor: colors.line,
     padding: space.sm,
   },
+  image: { aspectRatio: 0.95, borderRadius: radius.sm },
   body: {
     gap: space.sm,
   },

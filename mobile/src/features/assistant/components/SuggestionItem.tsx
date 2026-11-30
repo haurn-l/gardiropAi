@@ -1,60 +1,43 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import { colors, radius, space } from '../../../shared/theme/tokens';
 import { Text } from '../../../shared/ui/Text';
-import type { OutfitItemSnapshot } from '../../outfits/model/outfit.types';
 import { GarmentImage } from '../../wardrobe/components/GarmentImage';
 import { StatusBadge } from '../../wardrobe/components/StatusBadge';
-import {
-  clothingCategoryLabels,
-  clothingSeasonLabels,
-} from '../../wardrobe/model/clothingOptions';
+import { categories, seasons, type Clothing } from '../../wardrobe/model/types';
 
-export type SuggestionItemProps = {
-  item: OutfitItemSnapshot;
+type Props = {
+  item?: Clothing;
+  name: string;
   pinned: boolean;
+  unavailable: boolean;
   disabled?: boolean;
-  onTogglePin: (itemId: string) => void;
+  onTogglePin: () => void;
 };
 
-/**
- * Kombin önerisindeki tek bir parçayı ve yeniden üretimde koruma (sabitleme) düğmesini gösterir.
- */
-export function SuggestionItem({
-  item,
-  pinned,
-  disabled = false,
-  onTogglePin,
-}: SuggestionItemProps) {
-  const meta = [
-    clothingCategoryLabels[item.category],
-    item.color,
-    clothingSeasonLabels[item.season],
-  ].join(' · ');
-
+/** Taslaktaki parçanın kilidini gösterir ve değişikliği üst ekrana iletir. */
+export function SuggestionItem({ item, name, pinned, unavailable, disabled = false, onTogglePin }: Props) {
+  const meta = item ? [categories[item.category], item.color, seasons[item.season]].join(' · ') : null;
   return (
     <View style={[styles.card, pinned && styles.cardPinned]}>
-      <View style={styles.thumb}>
-        <GarmentImage imageUri={item.imageUri} />
-      </View>
+      {item && <GarmentImage image={item.image} label={name} style={styles.thumb} />}
 
       <View style={styles.body}>
         <Text variant="label" style={styles.name}>
-          {item.name}
+          {name}
         </Text>
-        <Text variant="caption" muted style={styles.meta}>
-          {meta}
-        </Text>
-        <StatusBadge status={item.status} />
+        {!!meta && <Text variant="caption" muted style={styles.meta}>{meta}</Text>}
+        {item && <StatusBadge status={item.status} />}
+        {unavailable && <Text variant="caption" muted>Temiz listesinde yok</Text>}
       </View>
 
       <Pressable
         disabled={disabled}
         accessibilityRole="button"
         accessibilityLabel={
-          pinned ? `${item.name} sabitlemesini kaldır` : `${item.name} parçasını sabitle`
+          pinned ? `${name}: Kilidi aç` : `${name}: Kilitle`
         }
         accessibilityState={{ selected: pinned, disabled }}
-        onPress={() => onTogglePin(item.id)}
+        onPress={onTogglePin}
         style={({ pressed }) => [
           styles.pinButton,
           pinned && styles.pinButtonActive,
@@ -66,7 +49,7 @@ export function SuggestionItem({
           variant="caption"
           style={[styles.pinLabel, pinned && styles.pinLabelActive]}
         >
-          {pinned ? 'Sabitlendi' : 'Sabitle'}
+          {pinned ? 'Kilidi aç' : 'Kilitle'}
         </Text>
       </Pressable>
     </View>
@@ -88,7 +71,7 @@ const styles = StyleSheet.create({
     borderColor: colors.primary,
     backgroundColor: colors.accent,
   },
-  thumb: { width: 56, flexShrink: 0 },
+  thumb: { width: 50, height: 62, borderRadius: radius.sm, flexShrink: 0 },
   body: { flex: 1, minWidth: 0, gap: space.xs },
   name: { flexShrink: 1 },
   meta: { flexShrink: 1 },

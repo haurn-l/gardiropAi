@@ -1,147 +1,99 @@
-import { StyleSheet, View } from 'react-native';
-import { colors, radius, space } from '../../../shared/theme/tokens';
+import { useState } from 'react';
+import { View } from 'react-native';
 import { Button } from '../../../shared/ui/Button';
-import { Text } from '../../../shared/ui/Text';
-import type { ClothingDraft } from '../model/clothing.types';
-import {
-  clothingCategories,
-  clothingCategoryLabels,
-  clothingSeasonLabels,
-  clothingSeasons,
-} from '../model/clothingOptions';
+import { categories, seasons, type Category, type Season } from '../model/types';
+import { blankDraft, type ClothingDraft } from '../model/clothingDraft';
 import { validateClothingDraft } from '../model/validateClothingDraft';
 import { FormChoiceGroup, FormTextField } from './ClothingFormInputs';
 
-export type ClothingFormProps = {
-  value: ClothingDraft;
-  onChange: (next: ClothingDraft) => void;
-  onSubmit: (value: ClothingDraft) => void;
-  busy?: boolean;
-  error?: string;
-  submitLabel?: string;
-};
-
-const categoryOptions = clothingCategories.map((category) => ({
-  value: category,
-  label: clothingCategoryLabels[category],
-}));
-
-const seasonOptions = clothingSeasons.map((season) => ({
-  value: season,
-  label: clothingSeasonLabels[season],
-}));
-
+const categoryOptions = (Object.entries(categories) as [Category, string][])
+  .map(([value, label]) => ({ value, label }));
+const seasonOptions = (Object.entries(seasons) as [Season, string][])
+  .map(([value, label]) => ({ value, label }));
 const printOptions = [
   { value: false, label: 'Düz' },
   { value: true, label: 'Desenli' },
-] as const;
+];
 
-/**
- * Kıyafet düzenleme ve fotoğraf sonrası onay ekranlarında ortak kullanılan formdur.
- * Kaydı doğrudan değiştirmez; geçersiz veya meşgul durumda gönderimi engeller.
- */
 export function ClothingForm({
-  value,
-  onChange,
-  onSubmit,
-  busy = false,
-  error,
-  submitLabel = 'Kaydet',
-}: ClothingFormProps) {
-  const validation = validateClothingDraft(value);
-  const errors = validation.valid ? {} : validation.errors;
+  initial = blankDraft,
+  onSave,
+  busy,
+  hidden,
+  submitLabel = 'Gardırobuma kaydet',
+}: {
+  initial?: ClothingDraft;
+  onSave: (draft: ClothingDraft) => void;
+  busy?: boolean;
+  hidden?: boolean;
+  submitLabel?: string;
+}) {
+  const [draft, setDraft] = useState(initial);
+  const [submitted, setSubmitted] = useState(false);
+  const validation = validateClothingDraft(draft);
+  const errors = !submitted || validation.valid ? {} : validation.errors;
 
-  function patchDraft(patch: Partial<ClothingDraft>) {
-    onChange({ ...value, ...patch });
+  function update(patch: Partial<ClothingDraft>) {
+    setDraft((current) => ({ ...current, ...patch }));
   }
 
-  function handleSubmit() {
-    if (busy || !validation.valid) {
-      return;
-    }
-    onSubmit(validation.value);
+  function save() {
+    setSubmitted(true);
+    if (validation.valid && !busy) onSave(validation.value);
   }
 
+  if (hidden) return null;
   return (
-    <View style={styles.form}>
-      {error ? (
-        <View style={styles.errorBanner}>
-          <Text variant="caption" accessibilityLiveRegion="polite" style={styles.errorBannerText}>
-            {error}
-          </Text>
-        </View>
-      ) : null}
+    <View style={{ gap: 22 }}>
       <FormTextField
-        label="Kıyafet adı"
-        value={value.name}
-        onChangeText={(name) => patchDraft({ name })}
-        placeholder="Örn. Keten Gömlek"
+        label="Parçanın adı"
+        placeholder="Örn. Krem keten gömlek"
+        value={draft.name}
+        maxLength={60}
+        onChangeText={(name) => update({ name })}
         error={errors.name}
         disabled={busy}
       />
       <FormChoiceGroup
-        label="Kategori"
-        options={categoryOptions}
-        value={value.category}
-        onSelect={(category) => patchDraft({ category })}
-        disabled={busy}
-        error={errors.category}
+        label="Kategori" options={categoryOptions} value={draft.category}
+        onSelect={(category) => update({ category })} error={errors.category} disabled={busy}
       />
       <FormTextField
         label="Renk"
-        value={value.color}
-        onChangeText={(color) => patchDraft({ color })}
-        placeholder="Örn. Ekru"
+        placeholder="Örn. Krem"
+        value={draft.color}
+        maxLength={30}
+        onChangeText={(color) => update({ color })}
         error={errors.color}
         disabled={busy}
       />
       <FormTextField
         label="Alt tür (isteğe bağlı)"
-        value={value.subCategory}
-        onChangeText={(subCategory) => patchDraft({ subCategory })}
-        placeholder="Örn. Gömlek, Sneaker"
+        placeholder="Örn. Gömlek, tişört, pantolon"
+        value={draft.subCategory ?? ''}
+        maxLength={40}
+        onChangeText={(subCategory) => update({ subCategory })}
         error={errors.subCategory}
         disabled={busy}
       />
       <FormChoiceGroup
-        label="Mevsim"
-        options={seasonOptions}
-        value={value.season}
-        onSelect={(season) => patchDraft({ season })}
-        disabled={busy}
-        error={errors.season}
+        label="Mevsim" options={seasonOptions} value={draft.season}
+        onSelect={(season) => update({ season })} error={errors.season} disabled={busy}
       />
       <FormChoiceGroup
-        label="Desen"
-        options={printOptions}
-        value={value.hasPrint}
-        onSelect={(hasPrint) => patchDraft({ hasPrint })}
-        disabled={busy}
-        error={errors.hasPrint}
+        label="Desen" options={printOptions} value={draft.hasPrint ?? false}
+        onSelect={(hasPrint) => update({ hasPrint })} error={errors.hasPrint} disabled={busy}
       />
       <FormTextField
         label="Kullanım alanı (isteğe bağlı)"
-        value={value.usage}
-        onChangeText={(usage) => patchDraft({ usage })}
-        placeholder="Örn. Günlük, Ofis, Spor"
+        placeholder="Örn. Günlük, ofis, spor"
+        value={draft.usage ?? ''}
+        maxLength={50}
+        onChangeText={(usage) => update({ usage })}
         error={errors.usage}
         disabled={busy}
       />
-      <Button
-        label={submitLabel}
-        busy={busy}
-        disabled={busy || !validation.valid}
-        onPress={handleSubmit}
-      />
+      <Button label={submitLabel} icon="check" onPress={save} busy={busy} />
     </View>
   );
 }
-const styles = StyleSheet.create({
-  form: { gap: space.md },
-  errorBanner: {
-    padding: space.md,
-    borderRadius: radius.md,
-    backgroundColor: colors.dangerSoft,
-  },
-  errorBannerText: { color: colors.danger },
-});

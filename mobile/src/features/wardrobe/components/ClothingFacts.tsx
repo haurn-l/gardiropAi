@@ -1,11 +1,11 @@
 import { StyleSheet, View } from 'react-native';
 import { colors, radius, space } from '../../../shared/theme/tokens';
 import { Text } from '../../../shared/ui/Text';
-import type { ClothingRecord } from '../model/clothing.types';
-import { clothingCategoryLabels, clothingSeasonLabels } from '../model/clothingOptions';
+import type { ClothingDraft } from '../model/clothingDraft';
+import { categories, seasons } from '../model/types';
 
 export type ClothingFactsProps = {
-  item: ClothingRecord;
+  item: ClothingDraft;
 };
 
 /**
@@ -14,9 +14,9 @@ export type ClothingFactsProps = {
  */
 export function ClothingFacts({ item }: ClothingFactsProps) {
   const rows = [
-    { label: 'Kategori', value: clothingCategoryLabels[item.category] },
+    { label: 'Kategori', value: categories[item.category] },
     { label: 'Renk', value: item.color },
-    { label: 'Mevsim', value: clothingSeasonLabels[item.season] },
+    { label: 'Mevsim', value: seasons[item.season] },
     { label: 'Alt tür', value: item.subCategory || 'Belirtilmedi' },
     { label: 'Desen', value: item.hasPrint ? 'Desenli' : 'Düz' },
     { label: 'Kullanım alanı', value: item.usage || 'Belirtilmedi' },

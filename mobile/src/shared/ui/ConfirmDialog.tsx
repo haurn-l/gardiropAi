@@ -6,12 +6,10 @@ import { Text } from './Text';
 export type ConfirmDialogProps = {
   visible: boolean;
   title: string;
-  message: string;
-  confirmLabel: string;
+  description: string;
+  confirmLabel?: string;
   cancelLabel?: string;
-  confirmVariant?: 'danger' | 'primary';
   busy?: boolean;
-  error?: string;
   onConfirm: () => void;
   onCancel: () => void;
 };
@@ -23,12 +21,10 @@ export type ConfirmDialogProps = {
 export function ConfirmDialog({
   visible,
   title,
-  message,
-  confirmLabel,
+  description,
+  confirmLabel = 'Sil',
   cancelLabel = 'Vazgeç',
-  confirmVariant = 'danger',
   busy = false,
-  error,
   onConfirm,
   onCancel,
 }: ConfirmDialogProps) {
@@ -56,19 +52,7 @@ export function ConfirmDialog({
         <View style={styles.card} accessibilityViewIsModal>
           <ScrollView bounces={false} contentContainerStyle={styles.body}>
             <Text variant="heading">{title}</Text>
-            <Text muted>{message}</Text>
-
-            {error ? (
-              <View style={styles.errorBox}>
-                <Text
-                  variant="caption"
-                  accessibilityLiveRegion="polite"
-                  style={styles.errorText}
-                >
-                  {error}
-                </Text>
-              </View>
-            ) : null}
+            <Text muted>{description}</Text>
 
             <View style={styles.actions}>
               <Button
@@ -80,7 +64,7 @@ export function ConfirmDialog({
               />
               <Button
                 label={confirmLabel}
-                variant={confirmVariant}
+                variant="danger"
                 busy={busy}
                 disabled={busy}
                 onPress={onConfirm}
@@ -99,13 +83,15 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     padding: space.lg,
+    alignItems: 'center',
   },
   backdrop: {
-
     backgroundColor: colors.ink,
     opacity: 0.45,
   },
   card: {
+    width: '100%',
+    maxWidth: 420,
     maxHeight: '85%',
     borderRadius: radius.lg,
     borderWidth: 1,
@@ -116,14 +102,6 @@ const styles = StyleSheet.create({
   body: {
     padding: space.lg,
     gap: space.md,
-  },
-  errorBox: {
-    padding: space.md,
-    borderRadius: radius.sm,
-    backgroundColor: colors.dangerSoft,
-  },
-  errorText: {
-    color: colors.danger,
   },
   actions: {
     flexDirection: 'row',

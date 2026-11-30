@@ -3,14 +3,10 @@ import { colors, radius, space } from '../../../shared/theme/tokens';
 import { Text } from '../../../shared/ui/Text';
 import { GarmentImage } from '../../wardrobe/components/GarmentImage';
 import { StatusBadge } from '../../wardrobe/components/StatusBadge';
-import {
-  clothingCategoryLabels,
-  clothingSeasonLabels,
-} from '../../wardrobe/model/clothingOptions';
-import type { OutfitItemSnapshot } from '../model/outfit.types';
+import { categories, seasons, type Clothing } from '../../wardrobe/model/types';
 
 export type OutfitItemListProps = {
-  items: readonly OutfitItemSnapshot[];
+  items: readonly Clothing[];
 };
 
 /**
@@ -32,18 +28,18 @@ export function OutfitItemList({ items }: OutfitItemListProps) {
     <View style={styles.list}>
       {items.map((item, index) => {
         const metaParts = [
-          clothingCategoryLabels[item.category],
+          categories[item.category],
           item.color,
-          clothingSeasonLabels[item.season],
+          seasons[item.season],
         ];
         const extraParts = [item.subCategory, item.usage].filter(
-          (value) => value.trim().length > 0
+          (value) => value?.trim()
         );
 
         return (
           <View key={`${item.id}-${index}`} style={styles.card}>
             <View style={styles.thumb}>
-              <GarmentImage imageUri={item.imageUri} />
+              <GarmentImage image={item.image} label={item.name} style={styles.image} />
             </View>
             <View style={styles.details}>
               <Text variant="label" style={styles.name}>
@@ -84,6 +80,7 @@ const styles = StyleSheet.create({
     width: 64,
     flexShrink: 0,
   },
+  image: { width: 64, height: 80, borderRadius: radius.sm },
   details: {
     flex: 1,
     minWidth: 0,

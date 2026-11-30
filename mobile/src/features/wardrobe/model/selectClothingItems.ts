@@ -33,7 +33,11 @@ export function selectClothingItems(
       const matchesCategory = normalizeTurkish(item.categoryLabel).includes(trimmedQuery);
       const matchesColor = normalizeTurkish(item.colorLabel).includes(trimmedQuery);
 
-      if (!matchesName && !matchesCategory && !matchesColor) {
+      const matchesCombination = normalizeTurkish(
+        `${item.name} ${item.colorLabel} ${item.categoryLabel}`,
+      ).includes(trimmedQuery);
+
+      if (!matchesName && !matchesCategory && !matchesColor && !matchesCombination) {
         return false;
       }
     }

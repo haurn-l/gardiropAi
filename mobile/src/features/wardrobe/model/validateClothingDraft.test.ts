@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { ClothingCategory, ClothingDraft, ClothingSeason } from './clothing.types';
+import type { ClothingDraft } from './clothingDraft';
+import type { Category as ClothingCategory, Season as ClothingSeason } from './types';
 import { validateClothingDraft } from './validateClothingDraft';
 
 const baseDraft: ClothingDraft = Object.freeze({
