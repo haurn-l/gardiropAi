@@ -20,6 +20,7 @@ import java.util.Map;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
@@ -105,6 +106,40 @@ class ClothingCareApiTests {
 
         assertClothingStatus(first, "TEMIZ");
         assertClothingStatus(unavailable, "KULLANIM_DISI");
+    }
+
+    @Test
+    void deletingAClothingItemKeepsItsPlaceInSavedOutfits() throws Exception {
+        long userId = createUser();
+        long removed = addClothing(userId);
+        long kept = addClothing(userId);
+        long outfit = createCombine(userId, removed, kept);
+
+        mockMvc.perform(delete("/api/clothes/{id}", removed)).andExpect(status().isNoContent());
+        entityManager.flush();
+        entityManager.clear();
+
+        mockMvc.perform(get("/api/clothes/{id}", removed)).andExpect(status().isNotFound());
+        mockMvc.perform(get("/api/clothes/all/{id}", userId))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].id").value(kept));
+        byte[] history = mockMvc.perform(get("/api/v1/combines/user/{id}", userId))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].id").value(outfit))
+                .andExpect(jsonPath("$[0].clothingItems.length()").value(2))
+                .andReturn().getResponse().getContentAsByteArray();
+        JsonNode placeholder = jsonMapper.readTree(history).get(0).path("clothingItems").values().stream()
+                .filter(item -> item.path("id").asLong() == removed).findFirst().orElseThrow();
+        assertThat(placeholder.path("deleted").asBoolean()).isTrue();
+        assertThat(placeholder.path("name").asString()).isEqualTo("Silinmiş Kıyafet");
+        assertThat(jdbcTemplate.queryForObject(
+                "select image_url is null and back_image_url is null from clothes where id=?", Boolean.class, removed))
+                .isTrue();
+        mockMvc.perform(put("/api/v1/combines/{id}/worn", outfit)).andExpect(status().isOk());
+        assertClothingStatus(kept, "KIRLI");
+        mockMvc.perform(put("/api/clothes/{id}/status", removed).param("status", "TEMIZ"))
+                .andExpect(status().isNotFound());
     }
 
     @Test

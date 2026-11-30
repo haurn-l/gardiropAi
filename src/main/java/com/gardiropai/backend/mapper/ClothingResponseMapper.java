@@ -30,6 +30,7 @@ public class ClothingResponseMapper {
                 .hasPrint(item.getHasPrint())
                 .tags(readTags(item.getCustomTags()))
                 .favorite(item.isFavorite())
+                .deleted(item.isDeleted())
                 .userRating(item.getUserRating())
                 .build();
     }

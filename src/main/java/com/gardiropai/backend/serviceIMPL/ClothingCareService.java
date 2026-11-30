@@ -32,27 +32,34 @@ public class ClothingCareService {
     }
 
     public ClothingItem updateStatus(Long itemId, ItemStatus status) {
-        ClothingItem item = findItems(List.of(itemId)).getFirst();
+        ClothingItem item = activeItem(itemId);
         applyStatus(item, status, Instant.now().truncatedTo(ChronoUnit.MILLIS));
         return item;
     }
 
     public ClothingItem markWorn(Long itemId) {
-        return markWornItems(List.of(itemId)).getFirst();
+        ClothingItem item = activeItem(itemId);
+        applyWorn(List.of(item));
+        return item;
     }
 
     public List<ClothingItem> markWornItems(List<Long> itemIds) {
-        if (itemIds.isEmpty()) {
+        List<ClothingItem> items = itemIds.isEmpty() ? List.of() : findItems(itemIds).stream()
+                .filter(item -> !item.isDeleted()).toList();
+        if (items.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Kombinde giyilecek kıyafet bulunamadı.");
         }
-        List<ClothingItem> items = findItems(itemIds);
+        applyWorn(items);
+        return items;
+    }
+
+    private void applyWorn(List<ClothingItem> items) {
         if (items.stream().anyMatch(item -> item.getStatus() == ItemStatus.KULLANIM_DISI)) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Kullanım dışı kıyafet giyildi olarak işaretlenemez.");
         }
 
         Instant wornAt = Instant.now().truncatedTo(ChronoUnit.MILLIS);
         items.forEach(item -> applyStatus(item, ItemStatus.KIRLI, wornAt));
-        return items;
     }
 
     @Scheduled(fixedDelayString = "${gardirop.laundry.check-interval}",
@@ -69,6 +76,12 @@ public class ClothingCareService {
             throw new ClothingNotFoundException("Güncellenecek kıyafet bulunamadı.");
         }
         return items;
+    }
+
+    private ClothingItem activeItem(Long itemId) {
+        ClothingItem item = findItems(List.of(itemId)).getFirst();
+        if (item.isDeleted()) throw new ClothingNotFoundException("Güncellenecek kıyafet bulunamadı.");
+        return item;
     }
 
     private void applyStatus(ClothingItem item, ItemStatus status, Instant changedAt) {
