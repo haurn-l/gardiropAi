@@ -88,13 +88,14 @@ def editorial_plan(items, context, cards):
     sources = {c.id for c in cards}
     rows = []
 
-    def add(text, ids, card_ids=()):
+    def add(text, ids, card_ids=(), *, replacement=False):
         rows.append(
             dict(
                 text=text,
                 item_ids=ids,
                 card_ids=[i for i in card_ids if i in sources],
                 interpretation="EDITORIAL_PARAPHRASE_NOT_MEASURED_AESTHETIC_PROOF",
+                replacement=replacement,
             )
         )
 
@@ -105,7 +106,17 @@ def editorial_plan(items, context, cards):
         "relaxation": "günlük planın",
     }.get(context.goal.occasion, "bugünkü planın")
     upper, lower = by_role.get("upper"), by_role.get("lower")
-    if upper and lower:
+    replacement_role = context.last_changes.get("replacement_role")
+    edited_base = by_role.get(replacement_role) if replacement_role in {"upper", "lower"} else None
+    if edited_base:
+        changed_part = "üst parçayı" if edited_base.role == "upper" else "alt parçayı"
+        add(
+            f"{edited_base.title} ile {changed_part} yeniledim.",
+            [edited_base.id],
+            ["F01", "F07"],
+            replacement=True,
+        )
+    elif upper and lower:
         ending = (
             " fazla resmîye kaçmadan şık bir seçim."
             if context.goal.occasion in {"meeting", "dinner"} and "F05" in sources
@@ -127,7 +138,9 @@ def editorial_plan(items, context, cards):
         add(display_name(item).capitalize() + " kombinin başlangıç parçası.", [item.id], ["F01"])
     outer = by_role.get("outer")
     if outer:
-        if (
+        if replacement_role == "outer":
+            add(outer.title + " ile dış katmanı yeniledim.", [outer.id], ["F05"], replacement=True)
+        elif (
             label(outer.subtype) == "blazer"
             and upper
             and label(upper.subtype) in {"tshirt", "tee"}

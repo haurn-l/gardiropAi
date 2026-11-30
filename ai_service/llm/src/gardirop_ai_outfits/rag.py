@@ -2,18 +2,22 @@
 
 from collections import Counter
 
-from .capacity import accessory_capacity
+from .capacity import accessory_capacity, matches_edit_option
 from .combinations import item_reason, violations
 from .contracts import Context, Item, RagConfig
 from .embeddings import Catalog
 from .errors import CoreError
 from .intent import canonical_color
+from .knowledge import label
 from .styling_policy import requirements
 
 
 def eligible(item: Item, context: Context) -> str | None:
     if item.id in {*context.excluded_ids, *context.turn_excluded_ids}:
         return "EXCLUDED"
+    allowed_subtypes = context.turn_replacement_subtypes.get(item.role)
+    if allowed_subtypes and label(item.subtype) not in allowed_subtypes:
+        return "REPLACEMENT_SUBTYPE_MISMATCH"
     excluded_colors = {canonical_color(c) for c in context.goal.excluded_colors}
     if excluded_colors:
         if not item.colors:
@@ -44,7 +48,10 @@ def functional_prerequisites(items: list[Item]) -> bool:
 
 
 def validate_outfit(ids: list[str], context: Context, catalog: Catalog, config: RagConfig):
-    return _validate_items(ids, context, catalog.items_for(ids), config)
+    rows = set(ids)
+    if context.preserved_ids or context.turn_excluded_ids:
+        rows.update(context.current_ids)
+    return _validate_items(ids, context, catalog.items_for(rows), config)
 
 
 def _validate_items(ids, context, items, config):
@@ -53,6 +60,13 @@ def _validate_items(ids, context, items, config):
         raise CoreError("INVALID_CANDIDATE", "Missing/duplicate item")
     if not set(context.locked_ids + context.preserved_ids) <= set(ids):
         raise CoreError("CONSTRAINT_CONFLICT", "Fixed item lost")
+    if (
+        context.preserved_ids or context.turn_excluded_ids or context.turn_required_accessories
+    ) and any(
+        not matches_edit_option([i for i in ids if items[i].role == role], role, items, context)
+        for role in context.goal.required_roles + context.goal.optional_roles
+    ):
+        raise CoreError("CONSTRAINT_CONFLICT", "Requested outfit edit was not satisfied")
     if any(eligible(items[i], context) for i in ids):
         raise CoreError("CONSTRAINT_CONFLICT", "Ineligible item")
     preference_reasons = violations([items[i] for i in ids], context)

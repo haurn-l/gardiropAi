@@ -7,7 +7,7 @@ from .embeddings import Catalog, Queries, digest
 from .errors import CoreError
 from .graph import decorate_graph, expand_graph
 from .intent import TurkishIntentProvider, apply_intent
-from .knowledge import KnowledgeBase
+from .knowledge import KnowledgeBase, label
 from .prompts import PromptCompiler, explanation_view
 from .rag import retrieve, validate_outfit
 from .sessions import SessionStore
@@ -95,6 +95,7 @@ class OutfitHarness:
         diagnostics = {}
         status = "UPDATED"
         if action in {"CREATE_OUTFIT", "UPDATE_GOAL", "REPLACE_ITEM"}:
+            previous_edit = context.last_changes
             if action == "CREATE_OUTFIT" and context.revision != 0:
                 raise CoreError("ALREADY_STARTED", "Use UPDATE_GOAL on an existing session")
             if action == "CREATE_OUTFIT":
@@ -115,18 +116,27 @@ class OutfitHarness:
                 apply_intent(context, parsed, request.goal_patch, request.request_id)
             except ValueError as exc:
                 raise CoreError("INVALID_GOAL", str(exc)) from exc
+            current_items = catalog.items_for(context.current_ids)
             if parsed.change_role and action == "UPDATE_GOAL":
                 matches = [
                     i
                     for i in context.current_ids
-                    if catalog.items[i].role == parsed.change_role
+                    if i in current_items
+                    and current_items[i].role == parsed.change_role
+                    and (
+                        not parsed.change_subtypes
+                        or label(current_items[i].subtype) in parsed.change_subtypes
+                    )
                     and (
                         not parsed.change_accessory_type
-                        or catalog.items[i].accessory_type == parsed.change_accessory_type
+                        or current_items[i].accessory_type == parsed.change_accessory_type
                     )
                 ]
                 if len(matches) != 1:
-                    raise CoreError("AMBIGUOUS_REPLACEMENT", "Identify a current piece to replace")
+                    raise CoreError(
+                        "INTENT_CLARIFICATION_REQUIRED",
+                        "Mevcut kombinde hangi parçayı değiştireyim?",
+                    )
                 action = "REPLACE_ITEM"
                 request = request.model_copy(update={"item_id": matches[0]})
             if request.weather is not None:
@@ -152,6 +162,11 @@ class OutfitHarness:
                 raise CoreError("CONSTRAINT_CONFLICT", "Cannot exclude a locked item")
             context.excluded_ids = sorted(exclusions)
             context.preserved_ids, context.turn_excluded_ids = [], []
+            context.turn_required_accessories = list(parsed.add_accessories)
+            context.turn_replacement_subtypes = {}
+            previously_replaced = []
+            if action == "UPDATE_GOAL" and parsed.add_accessories:
+                context.preserved_ids = list(context.current_ids)
             if action == "REPLACE_ITEM":
                 if request.item_id not in context.current_ids:
                     raise CoreError("NOT_IN_CURRENT_OUTFIT", "Only a current item can be replaced")
@@ -159,6 +174,29 @@ class OutfitHarness:
                     raise CoreError("LOCKED_ITEM", "Unlock before replacing")
                 context.preserved_ids = [i for i in context.current_ids if i != request.item_id]
                 context.turn_excluded_ids = [request.item_id]
+                target = current_items.get(request.item_id)
+                if target:
+                    replacement_slot = [target.role, target.accessory_type]
+                    if previous_edit.get("replacement_slot") == replacement_slot:
+                        previously_replaced = previous_edit.get("replaced_item_ids", [])
+                    context.last_changes.update(
+                        replacement_role=target.role,
+                        replacement_slot=replacement_slot,
+                        replaced_item_ids=list(dict.fromkeys([*previously_replaced, target.id]))[
+                            -12:
+                        ],
+                    )
+                if parsed.change_subtypes and target and target.role == parsed.change_role:
+                    context.turn_replacement_subtypes = {target.role: parsed.change_subtypes}
+                kind = parsed.change_accessory_type
+                if (
+                    kind
+                    and target
+                    and target.accessory_type == kind
+                    and kind not in context.turn_required_accessories
+                ):
+                    context.turn_required_accessories.append(kind)
+            context.last_changes["requested_accessories"] = list(parsed.add_accessories)
             context.wardrobe_revision = catalog.revision
             context.catalog_fingerprint = catalog.fingerprint
             context.knowledge_version = self.knowledge.version
@@ -178,6 +216,10 @@ class OutfitHarness:
                 self.config,
                 self.knowledge.rule_engine,
             )
+            if previously_replaced:
+                rejected = set(previously_replaced)
+                fresh = [c for c in candidates if rejected.isdisjoint(c.item_ids)]
+                candidates = fresh or candidates
             if candidates:
                 # Cards must apply to an actual complete candidate, not merely to unrelated
                 # items spread over the entire wardrobe. Preserve the approved full text.
@@ -261,6 +303,8 @@ class OutfitHarness:
             context.current_ids = list(selected.item_ids)
             session.selected = selected.model_copy(deep=True)
             context.preserved_ids, context.turn_excluded_ids = [], []
+            context.turn_required_accessories = []
+            context.turn_replacement_subtypes = {}
             context.revision += 1
             session.pending = []
             status = "READY"

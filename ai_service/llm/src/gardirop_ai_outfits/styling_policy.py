@@ -79,6 +79,10 @@ def reserve_pool(role, ranked, fixed, items, context, maximum):
     reserved = list(fixed)
     families = []
     if role == "accessory":
+        families.extend(
+            lambda i, kind=kind: i.accessory_type == kind
+            for kind in context.turn_required_accessories
+        )
         if any(i.role == "lower" and label(i.subtype) in TROUSERS for i in items.values()):
             families.append(lambda i: i.accessory_type == "belt")
         if polished(context):

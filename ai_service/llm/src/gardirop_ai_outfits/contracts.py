@@ -5,6 +5,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 Role = Literal["upper", "lower", "outer", "shoes", "accessory"]
+AccessoryType = Literal["watch", "belt", "hat"]
 Action = Literal[
     "CREATE_OUTFIT",
     "UPDATE_GOAL",
@@ -184,6 +185,8 @@ class Context(Contract):
     excluded_ids: list[str] = Field(default_factory=list)
     preserved_ids: list[str] = Field(default_factory=list)
     turn_excluded_ids: list[str] = Field(default_factory=list)
+    turn_required_accessories: list[AccessoryType] = Field(default_factory=list)
+    turn_replacement_subtypes: dict[Role, list[str]] = Field(default_factory=dict)
     current_ids: list[str] = Field(default_factory=list)
     active_card_ids: list[str] = Field(default_factory=list)
     wardrobe_revision: str | None = None
@@ -207,7 +210,9 @@ class ParsedIntent(Contract):
     source: str
     evidence: dict[str, str] = Field(default_factory=dict)
     change_role: Role | None = None
-    change_accessory_type: Literal["watch", "belt", "hat"] | None = None
+    change_accessory_type: AccessoryType | None = None
+    change_subtypes: list[str] = Field(default_factory=list)
+    add_accessories: list[AccessoryType] = Field(default_factory=list)
     supersede_occasion: bool = False
     unresolved: list[str] = Field(default_factory=list)
     clarification_required: bool = False

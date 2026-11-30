@@ -355,7 +355,7 @@ class ChatRuntime:
             except CoreError as exc:
                 if exc.code != "INTENT_CLARIFICATION_REQUIRED":
                     raise
-                return self._response(
+                response = self._response(
                     body,
                     session_id,
                     0 if created else before.context.revision,
@@ -365,12 +365,21 @@ class ChatRuntime:
                     {exc.code: exc.message},
                     t,
                 )
+                response["question"] = exc.message
+                return response
             rag_ms = (time.perf_counter() - t) * 1000
             if result.status in {"NO_OUTFIT", "SEARCH_LIMIT_REACHED"}:
+                revision = result.context.revision
+                if before is not None and (
+                    result.context.turn_excluded_ids or result.context.turn_required_accessories
+                ):
+                    with self.harness.store.lock:
+                        self.harness.store._sessions[session_id] = before
+                    revision = before.context.revision
                 return self._response(
                     body,
                     session_id,
-                    result.context.revision,
+                    revision,
                     "NO_FEASIBLE_OUTFIT"
                     if result.status == "NO_OUTFIT"
                     else "SEARCH_LIMIT_REACHED",

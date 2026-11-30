@@ -4,7 +4,7 @@ from collections import Counter
 
 import networkx as nx
 
-from .capacity import accessory_capacity, accessory_choices
+from .capacity import accessory_capacity, accessory_choices, matches_edit_option
 from .combinations import violations
 from .contracts import Candidate, Context, RagConfig
 from .embeddings import Catalog, Queries, digest
@@ -118,10 +118,9 @@ def retrieve(
             options = [role_fixed] if role_fixed else [[i] for i in pools[role]]
             if role in context.goal.optional_roles and not role_fixed:
                 options = [[]] + options
-        # A replacement preserves the count/roles of the previous outfit, including absent optional slots.
-        if context.preserved_ids or context.turn_excluded_ids:
-            previous_count = sum(items[i].role == role for i in context.current_ids if i in items)
-            options = [option for option in options if len(option) == previous_count]
+        options = [
+            option for option in options if matches_edit_option(option, role, items, context)
+        ]
         expanded = []
         for row in beam:
             for option in options:

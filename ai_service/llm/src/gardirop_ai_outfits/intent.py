@@ -8,7 +8,7 @@ import re
 
 from .contracts import GoalPatch, ParsedIntent
 from .errors import CoreError
-from .knowledge import normalize
+from .knowledge import SHIRTS, normalize
 
 COLOR_ALIASES = {
     "siyah": "black",
@@ -46,14 +46,53 @@ def canonical_color(value):
     return COLOR_ALIASES.get(key, key)
 
 
+# Pair the target with its verb so a watch mentioned in a second command
+# does not become a second replacement target.
+REPLACE_VERB = (
+    r"(?:degistir(?:ip|erek|elim|ir misin(?:iz)?|ebilir misin(?:iz)?)?"
+    r"|yenile(?:yip|yerek|yelim|r misin(?:iz)?)?)"
+)
+SUGGEST_VERB = r"oner(?:elim|ir misin(?:iz)?|ebilir misin(?:iz)?)?"
+JACKET_SUBTYPES = (
+    "ceket",
+    "kotceket",
+    "dericeket",
+    "jacket",
+    "denimjacket",
+    "leatherjacket",
+    "blazer",
+)
+ADD_VERB = r"ekle(?:yelim|r misin|yebilir misin)?"
+REPLACEMENT_TARGETS = (
+    ("shoes", r"ayakkabi\w*", ()),
+    ("lower", r"(?:pantolon\w*|pantalon\w*|alt parca\w*)", ()),
+    ("upper", r"gomle\w*", SHIRTS),
+    ("upper", r"(?:ust parca\w*|tisort\w*|kazak\w*)", ()),
+    ("outer", r"(?:ceket\w*|blazer\w*)", JACKET_SUBTYPES),
+    ("outer", r"(?:dis katman\w*|mont\w*|kaban\w*|palto\w*)", ()),
+)
+ACCESSORY_TARGETS = {"watch": r"saat\w*", "belt": r"kemer\w*", "hat": r"(?:sapka\w*|kasket\w*)"}
+
+
+def edit_pattern(target, verb):
+    return rf"\b{target} (?:lutfen )?{verb}\b"
+
+
+def replacement_pattern(target):
+    direct = edit_pattern(target, REPLACE_VERB)
+    alternative = (
+        rf"\b(?:{target} yerine )?(?:baska|farkli) (?:bir )?{target} "
+        rf"(?:lutfen )?{SUGGEST_VERB}\b"
+    )
+    return rf"(?:{direct}|{alternative})"
+
+
 class TurkishIntentProvider:
-    revision = "tr-explicit-grammar-v1"
+    revision = "tr-explicit-grammar-v4"
 
     def parse(self, message, context):
         text = normalize(message)
         data, evidence, recognized = {}, {}, False
-        change_role = None
-        change_accessory_type = None
         cancellation = r"\b\w+\s+(iptal|yok|olmayacak)\b"
         cancelled = bool(
             re.search(r"\b(iptal|plan degisti|bunun yerine)\b", text)
@@ -80,7 +119,7 @@ class TurkishIntentProvider:
                 "sport",
             ),
             (
-                r"\b(evde|dinlenmek|dinlenmeye|rahat bir gun|rahat bir kombin)\b",
+                r"\b(evde|dinlenmek|dinlenmeye|rahat bir gun)\b",
                 "relaxation",
                 "casual",
                 "relaxed",
@@ -94,6 +133,9 @@ class TurkishIntentProvider:
                 matched_events.append(occasion)
                 data.update(occasion=occasion, dress_code=dress, activity_mode=mode)
                 recognized = True
+        if not matched_events and re.search(r"\brahat bir kombin\b", text):
+            data.update(occasion="relaxation", dress_code="casual", activity_mode="relaxed")
+            recognized = True
         if cancelled and not data.get("occasion"):
             data.update(occasion=None, dress_code=None, activity_mode=None)
             recognized = True
@@ -148,30 +190,25 @@ class TurkishIntentProvider:
         if re.search(r"\brenk (yasagi|kisitlamasi) (yok|kalksin)\b", text):
             data["excluded_colors"] = []
             recognized = True
-        if re.search(r"\b(degistir|degistirelim|yenile)\b", text):
-            roles = {
-                "shoes": r"\bayakkabi\w*\b",
-                "lower": r"\b(pantolon\w*|alt parca\w*)\b",
-                "upper": r"\b(ust parca\w*|gomle\w*|tisort\w*|kazak\w*)\b",
-                "outer": r"\b(ceket\w*|dis katman\w*|mont\w*|kaban\w*)\b",
-            }
-            found = [role for role, pattern in roles.items() if re.search(pattern, text)]
-            if len(found) == 1 and "sadece" in text.split():
-                change_role = found[0]
-                recognized = True
-            accessory_types = {
-                "watch": r"\bsaat\w*\b",
-                "belt": r"\bkemer\w*\b",
-                "hat": r"\bsapka\w*\b",
-            }
-            accessory_matches = [
-                kind for kind, pattern in accessory_types.items() if re.search(pattern, text)
-            ]
-            if len(accessory_matches) == 1 and not found and "sadece" in text.split():
-                change_role = "accessory"
-                change_accessory_type = accessory_matches[0]
-                roles["accessory"] = accessory_types[change_accessory_type]
-                recognized = True
+        replacements = [
+            (role, None, sorted(subtypes), pattern)
+            for role, target, subtypes in REPLACEMENT_TARGETS
+            if re.search(pattern := replacement_pattern(target), text)
+        ]
+        replacements += [
+            ("accessory", kind, [], pattern)
+            for kind, target in ACCESSORY_TARGETS.items()
+            if re.search(pattern := replacement_pattern(target), text)
+        ]
+        change_role, change_accessory_type, change_subtypes, replace_pattern = (
+            replacements[0] if len(replacements) == 1 else (None, None, [], None)
+        )
+        additions = {
+            kind: pattern
+            for kind, target in ACCESSORY_TARGETS.items()
+            if re.search(pattern := edit_pattern(target, ADD_VERB), text)
+        }
+        recognized |= bool(replace_pattern or additions)
         # Keep unsupported residual detail even inside a partly understood clause.
         clauses = [x.strip() for x in re.split(r"[.;!?\n]+", message) if x.strip()]
         unresolved = []
@@ -189,12 +226,10 @@ class TurkishIntentProvider:
             r"(istemiyorum|olmasin|kullanma|haric|yok|kullanabilirsin|olabilir|serbest)\b"
             for color in COLOR_ALIASES
         ]
-        if change_role:
-            covered_patterns += [
-                r"\bsadece\b",
-                roles[change_role],
-                r"\b(degistir|degistirelim|yenile)\b",
-            ]
+        if replace_pattern:
+            covered_patterns += [replace_pattern, r"\bsadece\b"]
+        if additions:
+            covered_patterns += [*additions.values(), r"\bkombine\b"]
         stopwords = {
             "bugun",
             "var",
@@ -237,6 +272,8 @@ class TurkishIntentProvider:
             evidence=evidence,
             change_role=change_role,
             change_accessory_type=change_accessory_type,
+            change_subtypes=change_subtypes,
+            add_accessories=list(additions),
             supersede_occasion=cancelled,
             unresolved=unresolved,
             clarification_required=len(set(matched_events)) > 1 and not cancelled,
