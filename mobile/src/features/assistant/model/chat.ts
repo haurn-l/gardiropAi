@@ -3,6 +3,14 @@ export type ChatMessage = { id: number; senderRole: string; content: string; cre
 export type DraftItem = { clothingItemId: number; locked: boolean };
 export type ChatDraft = { version: number; items: DraftItem[]; savedCombineId: number | null };
 export type ChatDetail = ChatSummary & { messages: ChatMessage[]; draft: ChatDraft };
+export type TurnRequest = { requestId: string; version: number; content: string };
+export type ChatWeather = { city: string; temperatureC: number; condition: string; source: string };
+export type ChatTurn = {
+  status: 'OUTFIT' | 'NEEDS_CLARIFICATION' | 'NO_FEASIBLE_OUTFIT' | 'SEARCH_LIMIT_REACHED';
+  narrationStatus: string | null;
+  weather: ChatWeather | null;
+  chat: ChatDetail;
+};
 export type ChatStatus = 'sending' | 'thinking';
 export const thinkingCycleMs = 3000;
 

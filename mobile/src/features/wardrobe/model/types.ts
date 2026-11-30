@@ -6,6 +6,8 @@ export type Clothing = {
   id: string;
   name: string;
   image: string;
+  backImage?: string;
+  deleted?: boolean;
   category: Category;
   color: string;
   season: Season;

@@ -9,13 +9,24 @@ import { ClothingFacts } from '../../wardrobe/components/ClothingFacts';
 import { receivedClothing } from '../../../shared/state/collection';
 import { toClothing } from '../../wardrobe/services/clothingApi';
 import { clearCapture, getCapture } from '../model/captureDraft';
+import { VisionReview } from '../components/VisionReview';
 import { discardCapture, uploadCapture } from '../services/upload';
 
 export function ReviewClothingScreen() {
   const capture = getCapture();
-  const { busy, run } = useServerAction();
   if (!capture) return <Redirect href="/add" />;
-  if (!capture.image) return <Redirect href="/capture" />;
+  if (capture.vision) {
+    return capture.vision.backSubmitted
+      ? <VisionReview vision={capture.vision} details={capture.details} />
+      : <Redirect href="/capture" />;
+  }
+  return <SinglePhotoReview />;
+}
+
+function SinglePhotoReview() {
+  const capture = getCapture();
+  const { busy, run } = useServerAction();
+  if (!capture?.image) return <Redirect href="/capture" />;
   const { details, image } = capture;
   const retake = () => {
     if (!busy) void run(discardCapture, () => router.back());

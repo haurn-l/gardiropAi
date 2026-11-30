@@ -1,16 +1,19 @@
 import { useEffect, useState } from 'react';
+import { Alert } from 'react-native';
 import { router } from 'expo-router';
 import { goBack } from '../../../shared/navigation/goBack';
 import { Page } from '../../../shared/ui/Page';
 import { Header } from '../../../shared/ui/Header';
+import { Chips } from '../../../shared/ui/Chips';
 import { Text } from '../../../shared/ui/Text';
 import { ClothingForm } from '../../wardrobe/components/ClothingForm';
-import { discardCapture } from '../services/upload';
+import { discardActiveCapture } from '../services/captureCleanup';
 import { rememberPhotoGuide, skipsPhotoGuide } from '../model/guidePreference';
-import { clearCapture, startCapture } from '../model/captureDraft';
+import { clearCapture, startCapture, type CaptureMode } from '../model/captureDraft';
 import { PhotoGuide } from '../components/PhotoGuide';
 
 export function AddClothingScreen() {
+  const [mode, setMode] = useState<CaptureMode>('vision');
   const [skipGuide, setSkipGuide] = useState(false);
   useEffect(() => {
     void skipsPhotoGuide()
@@ -21,7 +24,7 @@ export function AddClothingScreen() {
   const [skipNextTime, setSkipNextTime] = useState(false);
   useEffect(
     () => () => {
-      void discardCapture().catch(() => undefined);
+      void discardActiveCapture().catch(() => undefined);
       clearCapture();
     },
     [],
@@ -45,12 +48,26 @@ export function AddClothingScreen() {
           }}
         />
       )}
+      {!guide && (
+        <Chips<CaptureMode>
+          value={mode}
+          onChange={setMode}
+          options={[
+            { value: 'vision', label: 'Ön ve arka · AI analizi' },
+            { value: 'single', label: 'Tek fotoğraf' },
+          ]}
+        />
+      )}
       <ClothingForm
         hidden={guide}
         submitLabel="Fotoğrafa geç"
         onSave={(details) => {
-          void discardCapture().catch(() => undefined);
-          startCapture(details);
+          if (mode === 'vision' && details.category === 'EKIPMAN') {
+            Alert.alert('Ekipman ekle', 'Ekipman için Tek fotoğraf seçeneğini kullan.');
+            return;
+          }
+          void discardActiveCapture().catch(() => undefined);
+          startCapture(details, mode);
           if (skipGuide) router.push('/capture');
           else {
             setSkipNextTime(false);

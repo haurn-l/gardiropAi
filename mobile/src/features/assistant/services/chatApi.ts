@@ -1,6 +1,6 @@
 import { api } from '../../../shared/api/server';
 import { fetchClothes } from '../../wardrobe/services/clothingApi';
-import type { ChatDetail, ChatDraft, ChatMessage, ChatSummary, DraftItem } from '../model/chat';
+import type { ChatDetail, ChatDraft, ChatSummary, ChatTurn, DraftItem, TurnRequest } from '../model/chat';
 
 const base = '/api/v1/chats';
 export const listChats = () => api<ChatSummary[]>(`${base}/all`);
@@ -11,10 +11,9 @@ export async function loadChat(id: number) {
   return { chat, choices };
 }
 
-export function sendMessage(id: number, content: string) {
-  return api<ChatMessage>(`${base}/${id}/messages`, {
-    method: 'POST',
-    body: JSON.stringify({ content }),
+export function sendTurn(id: number, turn: TurnRequest) {
+  return api<ChatTurn>(`${base}/${id}/turns`, {
+    method: 'POST', body: JSON.stringify(turn), timeoutMs: 65000,
   });
 }
 

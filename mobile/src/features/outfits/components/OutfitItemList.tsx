@@ -46,14 +46,14 @@ export function OutfitItemList({ items }: OutfitItemListProps) {
                 {item.name}
               </Text>
               <Text variant="caption" muted style={styles.meta}>
-                {metaParts.join(' · ')}
+                {item.deleted ? 'Gardıroptan kaldırıldı' : metaParts.join(' · ')}
               </Text>
-              {extraParts.length > 0 ? (
+              {!item.deleted && extraParts.length > 0 ? (
                 <Text variant="caption" muted style={styles.meta}>
                   {extraParts.join(' · ')}
                 </Text>
               ) : null}
-              <StatusBadge status={item.status} />
+              {!item.deleted && <StatusBadge status={item.status} />}
             </View>
           </View>
         );

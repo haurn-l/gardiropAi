@@ -1,11 +1,12 @@
 import { useRef, useState } from 'react';
 import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Text } from '../../../shared/ui/Text';
 import { Feedback } from '../../../shared/ui/Feedback';
 import { validateChatPrompt } from '../model/chatHelpers';
 import { chatColors, chatWidth } from '../model/chatTheme';
 import { useReducedMotion } from '../model/useReducedMotion';
-import type { ChatStatus } from '../model/chat';
+import type { ChatStatus, ChatWeather } from '../model/chat';
 import type { ThreadMessage } from '../model/outfitReply';
 import { ChatComposer } from './ChatComposer';
 import { ChatThread } from './ChatThread';
@@ -19,6 +20,9 @@ type Props = {
   readError?: string;
   sendError?: string;
   status?: ChatStatus;
+  weather?: ChatWeather | null;
+  sendBlocked?: boolean;
+  onRetrySend?: () => void;
   voteStorageKey?: string;
   draftCount?: number;
   onDraft?: () => void;
@@ -29,7 +33,7 @@ type Props = {
 
 export function ChatSurface({
   title, messages, ready = true, readError, sendError, status, draftCount, voteStorageKey,
-  onBack, onReload, onDraft, onSend,
+  weather, sendBlocked, onRetrySend, onBack, onReload, onDraft, onSend,
 }: Props) {
   const [text, setText] = useState('');
   const [sendCount, setSendCount] = useState(0);
@@ -42,7 +46,7 @@ export function ChatSurface({
 
   async function send(value: string, fromComposer = true) {
     const prompt = validateChatPrompt(value);
-    if (!prompt.ok || !ready || pending || submitting.current) return;
+    if (!prompt.ok || !ready || pending || sendBlocked || submitting.current) return;
     const message = prompt.text;
     submitting.current = true;
     if (fromComposer) setText('');
@@ -60,6 +64,12 @@ export function ChatSurface({
       <View style={styles.toolbar}>
         <ChatToolbar title={title} onBack={onBack} draftCount={draftCount} onDraft={onDraft} />
       </View>
+      {weather && (
+        <Text variant="caption" muted style={styles.weather}>
+          {weather.source === 'DEMO' ? 'Demo hava durumu' : 'Hava durumu'}
+          {` · ${weather.city} · ${weather.temperatureC}°C`}
+        </Text>
+      )}
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         keyboardVerticalOffset={keyboardVerticalOffset}
@@ -80,7 +90,7 @@ export function ChatSurface({
           ))}
         </View>
         <ChatComposer text={text} changeText={setText} onSend={() => void send(text)}
-          pending={pending} disabled={!ready} error={sendError} />
+          pending={pending} disabled={!ready || sendBlocked} error={sendError} onRetry={onRetrySend} />
       </KeyboardAvoidingView>
     </SafeAreaView>
   );
@@ -89,6 +99,7 @@ export function ChatSurface({
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: chatColors.canvas },
   toolbar: { borderBottomWidth: StyleSheet.hairlineWidth, borderColor: chatColors.border },
+  weather: { paddingVertical: 6, paddingHorizontal: 18, backgroundColor: chatColors.surface, textAlign: 'center' },
   body: { width: '100%', maxWidth: chatWidth, alignSelf: 'center', flex: 1 },
   main: { flex: 1 },
   empty: { flexGrow: 1, justifyContent: 'center', paddingHorizontal: 16 },

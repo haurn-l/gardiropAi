@@ -12,11 +12,28 @@ export function normalizeApiUrl(raw: string) {
   return url.origin;
 }
 
-export async function requestJson<T>(base: string, path: string, init: RequestInit = {}): Promise<T> {
+export type ApiRequest = RequestInit & { timeoutMs?: number };
+
+export class ApiError extends Error {
+  constructor(public readonly status: number | null, message: string) {
+    super(message);
+  }
+}
+
+export function canRetryRequest(error: unknown) {
+  return error instanceof ApiError && (error.status === null || error.status >= 500);
+}
+
+export async function requestJson<T>(base: string, path: string, options: ApiRequest = {}): Promise<T> {
+  const url = normalizeApiUrl(base) + path;
+  const { timeoutMs = options.body instanceof FormData ? 45000 : 10000, signal, ...init } = options;
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), init.body instanceof FormData ? 45000 : 10000);
+  const cancel = () => controller.abort();
+  signal?.addEventListener('abort', cancel, { once: true });
+  if (signal?.aborted) cancel();
+  const timeout = setTimeout(cancel, timeoutMs);
   try {
-    const response = await fetch(normalizeApiUrl(base) + path, {
+    const response = await fetch(url, {
       ...init,
       signal: controller.signal,
       headers: {
@@ -27,18 +44,21 @@ export async function requestJson<T>(base: string, path: string, init: RequestIn
     });
     if (!response.ok) {
       const error = await response.json().catch(() => null);
-      throw new Error(error?.message ?? `Sunucu işlemi tamamlayamadı (HTTP ${response.status}).`);
+      throw new ApiError(response.status, error?.message ?? `Sunucu işlemi tamamlayamadı (HTTP ${response.status}).`);
     }
     return response.status === 204 ? (undefined as T) : ((await response.json()) as T);
   } catch (error) {
-    if (controller.signal.aborted) throw new Error('Sunucu zamanında yanıt vermedi.');
+    if (signal?.aborted) throw error;
+    if (controller.signal.aborted) throw new ApiError(null, 'Sunucu zamanında yanıt vermedi.');
     if (
       error instanceof TypeError ||
+      error instanceof SyntaxError ||
       (error instanceof Error && error.message.startsWith('fetch failed:'))
     )
-      throw new Error('Sunucuya ulaşılamadı. Wi-Fi bağlantısını kontrol et.');
+      throw new ApiError(null, 'Sunucudan geçerli yanıt alınamadı. Bağlantıyı kontrol et.');
     throw error;
   } finally {
     clearTimeout(timeout);
+    signal?.removeEventListener('abort', cancel);
   }
 }

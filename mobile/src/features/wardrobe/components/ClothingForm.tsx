@@ -20,12 +20,14 @@ export function ClothingForm({
   onSave,
   busy,
   hidden,
+  lockCategory,
   submitLabel = 'Gardırobuma kaydet',
 }: {
   initial?: ClothingDraft;
   onSave: (draft: ClothingDraft) => void;
   busy?: boolean;
   hidden?: boolean;
+  lockCategory?: boolean;
   submitLabel?: string;
 }) {
   const [draft, setDraft] = useState(initial);
@@ -56,7 +58,7 @@ export function ClothingForm({
       />
       <FormChoiceGroup
         label="Kategori" options={categoryOptions} value={draft.category}
-        onSelect={(category) => update({ category })} error={errors.category} disabled={busy}
+        onSelect={(category) => update({ category })} error={errors.category} disabled={busy || lockCategory}
       />
       <FormTextField
         label="Renk"

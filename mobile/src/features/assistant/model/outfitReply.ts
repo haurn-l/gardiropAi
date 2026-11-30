@@ -14,8 +14,8 @@ type ReplyStep = { after: number; event: ReplyEvent };
 const pieceDelayMs = 380;
 const textDelayMs = 54;
 
-export function createReplySteps(outfit: OutfitSuggestion, text: string): ReplyStep[] {
-  const pieces: ReplyStep[] = outfit.pieces.map((piece, index) => ({
+export function createReplySteps(outfit: OutfitSuggestion | undefined, text: string): ReplyStep[] {
+  const pieces: ReplyStep[] = (outfit?.pieces ?? []).map((piece, index) => ({
     after: index === 0 ? 0 : pieceDelayMs,
     event: { type: 'piece', piece },
   }));

@@ -55,7 +55,7 @@ export function OutfitDetailScreen() {
       <Button
         label="Bu kombini giydim"
         icon="check"
-        disabled={busy || !outfit.items.length}
+        disabled={busy || !outfit.items.some((item) => !item.deleted)}
         onPress={() => void run(() => wearOutfit(id))}
       />
       <Text muted variant="caption">

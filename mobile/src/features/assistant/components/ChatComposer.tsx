@@ -13,15 +13,25 @@ type Props = {
   pending?: boolean;
   disabled?: boolean;
   error?: string;
+  onRetry?: () => void;
 };
 
-export function ChatComposer({ text, changeText, onSend, pending, disabled, error }: Props) {
+export function ChatComposer({ text, changeText, onSend, pending, disabled, error, onRetry }: Props) {
   const [focused, setFocused] = useState(false);
   const blocked = !!pending || !!disabled || !text.trim();
 
   return (
     <View style={styles.area}>
-      {!!error && <Text accessibilityRole="alert" style={styles.error}>{error}</Text>}
+      {(!!error || onRetry) && (
+        <View style={styles.error}>
+          {!!error && <Text accessibilityRole="alert" style={styles.errorText}>{error}</Text>}
+          {onRetry && (
+            <Pressable accessibilityRole="button" onPress={onRetry} style={styles.retry}>
+              <Text variant="label" style={styles.errorText}>Tekrar dene</Text>
+            </Pressable>
+          )}
+        </View>
+      )}
       <View style={[styles.composer, focused && styles.focused]}>
         <TextInput
           accessibilityLabel="Mesaj"
@@ -77,7 +87,8 @@ const styles = StyleSheet.create({
   pressed: { opacity: 0.85, transform: [{ scale: 0.94 }] },
   busyDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: chatColors.brand },
   error: {
-    fontSize: 13, lineHeight: 19, color: chatColors.brand,
     paddingHorizontal: 11, paddingVertical: 7, backgroundColor: chatColors.tint, borderRadius: 12,
   },
+  errorText: { fontSize: 13, lineHeight: 19, color: chatColors.brand },
+  retry: { minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' },
 });

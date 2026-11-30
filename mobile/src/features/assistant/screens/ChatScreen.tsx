@@ -3,8 +3,9 @@ import { Keyboard } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { ChatSurface } from '../components/ChatSurface';
 import { DraftEditor } from '../components/DraftEditor';
-import type { ChatMessage } from '../model/chat';
+import { useStore } from '../../../shared/state/store';
 import { useChatResource } from '../model/useChatResource';
+import { useModelReply } from '../model/useModelReply';
 import { useChatSend } from '../model/useChatSend';
 import { loadChat } from '../services/chatApi';
 
@@ -18,16 +19,15 @@ function Conversation({ id }: { id: number }) {
   const read = useCallback(() => loadChat(id), [id]);
   const { data, error, update, reload } = useChatResource(read);
   const [draftOpen, setDraftOpen] = useState(false);
-  const { send, pending, error: sendError } = useChatSend(id, append);
-  const messages = data?.chat.messages ?? [];
-
-  function append(message: ChatMessage) {
-    update((current) => {
-      const { chat } = current;
-      if (chat.messages.some((entry) => entry.id === message.id)) return current;
-      return { ...current, chat: { ...chat, messages: [...chat.messages, message] } };
-    });
-  }
+  const wardrobe = useStore('clothes');
+  const { replies, weather, receive } = useModelReply();
+  const { send, pending, working, ready, error: sendError, retry, retryAvailable } = useChatSend(
+    id, data?.chat.draft.version, (turn) => {
+      receive(turn, [...wardrobe, ...(data?.choices ?? [])]);
+      update((current) => ({ ...current, chat: turn.chat }));
+    }, reload,
+  );
+  const messages = (data?.chat.messages ?? []).map((message) => replies[message.id] ?? message);
 
   function openDraft() {
     Keyboard.dismiss();
@@ -43,9 +43,12 @@ function Conversation({ id }: { id: number }) {
         readError={error}
         sendError={sendError}
         voteStorageKey={`gardiropai:chat:${id}:outfit-votes`}
-        status={pending ? 'sending' : undefined}
+        status={working ? 'thinking' : undefined}
+        weather={weather}
+        sendBlocked={!ready || !!pending}
+        onRetrySend={retryAvailable ? retry : undefined}
         draftCount={data?.chat.draft.items.length}
-        onDraft={data ? openDraft : undefined}
+        onDraft={data && !pending ? openDraft : undefined}
         onReload={reload}
         onBack={() => router.dismissTo('/conversations')}
         onSend={send}
