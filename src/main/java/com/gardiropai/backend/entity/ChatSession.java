@@ -47,6 +47,12 @@ public class ChatSession {
 
     private Long savedCombineId;
 
+    private String modelSessionId;
+
+    private Integer modelRevision;
+
+    private String modelTitleSource;
+
     // Bu oturuma ait mesajların listesi (ChatMessage sınıfını yazınca hata gidecektir)
     @ToString.Exclude
     @EqualsAndHashCode.Exclude

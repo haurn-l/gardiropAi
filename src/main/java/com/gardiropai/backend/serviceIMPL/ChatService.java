@@ -71,9 +71,13 @@ public class ChatService {
 
     @Transactional
     public ChatResponses.Message addUserMessage(Long id, String content) {
+        return appendMessage(findSession(id), SenderType.USER, content);
+    }
+
+    ChatResponses.Message appendMessage(ChatSession session, SenderType sender, String content) {
         ChatMessage message = messages.save(ChatMessage.builder()
-                .chatSession(findSession(id))
-                .senderRole(SenderType.USER)
+                .chatSession(session)
+                .senderRole(sender)
                 .content(content.strip())
                 .build());
         return toMessage(message);
@@ -85,17 +89,26 @@ public class ChatService {
         List<ChatDraftItem> items = request.items().stream()
                 .map(item -> new ChatDraftItem(item.clothingItemId(), item.locked()))
                 .toList();
+        if (updateDraft(session, items)) {
+            session.setModelSessionId(null);
+            session.setModelRevision(null);
+        }
+        return toDraft(session);
+    }
+
+    boolean updateDraft(ChatSession session, List<ChatDraftItem> items) {
         List<Long> itemIds = items.stream().map(ChatDraftItem::clothingItemId).toList();
         if (new HashSet<>(itemIds).size() != itemIds.size()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Bir kıyafet taslakta yalnızca bir kez yer alabilir.");
         }
-        if (!items.equals(draftItems(session))) {
-            validateAvailableItems(session.getUser().getId(), itemIds, clothes.findAllById(itemIds));
-            session.setDraftItems(items);
-            session.setDraftVersion(session.getDraftVersion() + 1);
-            session.setSavedCombineId(null);
+        if (items.equals(draftItems(session))) return false;
+        if (!itemIds.isEmpty()) {
+            validateAvailableItems(session.getUser().getId(), itemIds, clothes.findForStatusUpdate(itemIds));
         }
-        return toDraft(session);
+        session.setDraftItems(items);
+        session.setDraftVersion(session.getDraftVersion() + 1);
+        session.setSavedCombineId(null);
+        return true;
     }
 
     @Transactional
@@ -124,8 +137,12 @@ public class ChatService {
         return sessions.findByIdAndUserId(id, demoUserId(id)).orElseThrow(() -> notFound(id));
     }
 
+    ChatSession lockSession(Long id) {
+        return sessions.findForDraftUpdate(id, demoUserId(id)).orElseThrow(() -> notFound(id));
+    }
+
     private ChatSession lockDraft(Long id, long version) {
-        ChatSession session = sessions.findForDraftUpdate(id, demoUserId(id)).orElseThrow(() -> notFound(id));
+        ChatSession session = lockSession(id);
         if (session.getDraftVersion() != version) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Kombin taslağı değişti. Güncel sohbeti yeniden yükleyin.");
         }
@@ -151,7 +168,7 @@ public class ChatService {
 
     private static ChatResponses.Detail toDetail(ChatSession session, List<ChatResponses.Message> history) {
         return new ChatResponses.Detail(
-                session.getId(), session.getTitle(), session.getCreatedAt(), history, toDraft(session));
+                session.getId(), session.getTitle(), session.getCreatedAt(), history, toDraft(session), session.getModelTitleSource());
     }
 
     private static ChatResponses.Message toMessage(ChatMessage message) {

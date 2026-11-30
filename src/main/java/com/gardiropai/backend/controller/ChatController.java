@@ -3,6 +3,7 @@ package com.gardiropai.backend.controller;
 import com.gardiropai.backend.dto.request.ChatRequests;
 import com.gardiropai.backend.dto.response.ChatResponses;
 import com.gardiropai.backend.serviceIMPL.ChatService;
+import com.gardiropai.backend.serviceIMPL.OutfitChatService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -15,6 +16,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ChatController {
     private final ChatService chats;
+    private final OutfitChatService outfitChat;
 
     @PostMapping("/start")
     @ResponseStatus(HttpStatus.CREATED)
@@ -37,6 +39,11 @@ public class ChatController {
     public ChatResponses.Message sendMessage(@PathVariable Long id,
                                              @Valid @RequestBody ChatRequests.SendMessage request) {
         return chats.addUserMessage(id, request.content());
+    }
+
+    @PostMapping("/{id}/turns")
+    public ChatResponses.Turn modelTurn(@PathVariable Long id, @Valid @RequestBody ChatRequests.Turn request) {
+        return outfitChat.turn(id, request);
     }
 
     @PutMapping("/{id}/draft")

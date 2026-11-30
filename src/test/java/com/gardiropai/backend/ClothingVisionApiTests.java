@@ -167,6 +167,19 @@ class ClothingVisionApiTests {
         return id;
     }
 
+    @Test
+    void acceptsTheTwoAdditionalCategoriesSupportedByTheVisionService() throws Exception {
+        for (String category : List.of("AYAKKABI", "AKSESUAR")) {
+            mvc.perform(multipart(API + "/start").file(photo()).param("draftId", UUID.randomUUID().toString())
+                            .param("category", category))
+                    .andExpect(status().isAccepted());
+            assertThat(MODEL.received.getLast().body()).contains(category);
+        }
+        mvc.perform(multipart(API + "/start").file(photo()).param("draftId", UUID.randomUUID().toString())
+                        .param("category", "EKIPMAN"))
+                .andExpect(status().isBadRequest());
+    }
+
     private void submitBack(String draft, UUID captureId) throws Exception {
         mvc.perform(multipart(HttpMethod.PUT, draft + "/views/BACK").file(photo())
                         .param("revision", "2").param("captureId", captureId.toString()))
