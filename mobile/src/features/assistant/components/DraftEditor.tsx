@@ -56,7 +56,7 @@ export function DraftEditor({ id, draft, choices, onSaved, reload, open, close, 
     );
   }
   return (
-    <ChatDraftPanel open={open} close={close}>
+    <ChatDraftPanel open={open} close={() => { if (!busy) close(); }}>
       <View style={{ gap: 12 }}>
         <DraftPicker
           choices={choices}

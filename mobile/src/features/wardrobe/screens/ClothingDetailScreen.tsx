@@ -16,6 +16,7 @@ import { Header } from '../../../shared/ui/Header';
 import { Text } from '../../../shared/ui/Text';
 import { Button } from '../../../shared/ui/Button';
 import { Feedback } from '../../../shared/ui/Feedback';
+import { Chips } from '../../../shared/ui/Chips';
 import { Rating } from '../../../shared/ui/Rating';
 import { ConfirmDialog } from '../../../shared/ui/ConfirmDialog';
 import { GarmentImage } from '../components/GarmentImage';
@@ -26,6 +27,7 @@ import { categories } from '../model/types';
 export function ClothingDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const item = useStore('clothes').find((item) => item.id === id);
+  const [photo, setPhoto] = useState<'front' | 'back'>('front');
   const [deleting, setDeleting] = useState(false);
   const { run, busy } = useServerAction();
   const wide = useWindowDimensions().width > 760;
@@ -48,11 +50,19 @@ export function ClothingDetailScreen() {
         }}
       />
       <View style={{ flexDirection: wide ? 'row' : 'column', gap: 32 }}>
-        <GarmentImage
-          image={item.image}
-          label={item.name}
-          style={{ height: wide ? 500 : 340, flex: wide ? 1 : undefined, borderRadius: 24 }}
-        />
+        <View style={{ flex: wide ? 1 : undefined, gap: 12 }}>
+          <GarmentImage
+            image={photo === 'back' && item.backImage ? item.backImage : item.image}
+            label={item.name}
+            style={{ height: wide ? 500 : 340, borderRadius: 24 }}
+          />
+          {item.backImage && (
+            <Chips value={photo} onChange={setPhoto} options={[
+              { value: 'front', label: 'Ön fotoğraf' },
+              { value: 'back', label: 'Arka fotoğraf' },
+            ]} />
+          )}
+        </View>
         <View style={{ flex: 1, gap: 22 }}>
           <Text variant="label" muted>
             {categories[item.category].toLocaleUpperCase('tr-TR')}

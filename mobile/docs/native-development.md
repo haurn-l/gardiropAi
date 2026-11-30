@@ -38,3 +38,27 @@ CI iki platformun JavaScript paketlerini üretir; Xcode/Gradle derlemesi veya
 simülatör kabulü yaptığı anlamına gelmez. Ekranlar gerçek native derlemede açılmalı;
 Android sistem geri tuşu, iOS geri hareketi, güvenli alanlar, klavye, izin reddi
 ve farklı ekran boyları kontrol edilmelidir.
+
+## ASUS sunucusuyla mobil kabul
+
+Geliştirme makinesinin ASUS’a ağ üzerinden erişebildiğini doğrulayın. Demo
+gardırobunun adresini ve profil/kombin uçlarında kullanılan kullanıcı kimliğini
+Git’in yok saydığı `mobile/.env.local` dosyasına yazın.
+
+```dotenv
+EXPO_PUBLIC_API_URL=http://ASUS_IP:8080
+EXPO_PUBLIC_USER_ID=DEMO_USER_ID
+EXPO_PUBLIC_CHAT_DEMO=0
+```
+
+Sunum telefonunun hotspot’unda ASUS farklı bir IP alırsa o IP ile yeniden
+derleyin. Android config plugin’i yerel HTTP iznini derleme sırasında bu adrese
+verir. Model servislerinin API anahtarları Spring Boot tarafında kalır.
+Kombin denemesi için demo gardırobunda model analizinden geçmiş temiz parçalar bulunmalı.
+
+1. Kıyafet eklemeden **Ön ve arka · AI analizi** seçin. Ön fotoğrafı çekin,
+   ardından arka fotoğrafı yükleyin. İki sonuç görseli açılınca bir etiketi değiştirip kaydedin.
+2. Sohbetten bir kombin isteyin. Yanıtı, varsa **Demo hava durumu** etiketini
+   ve taslağı kontrol edip **Kombini Kaydet** ile geçmişte açın.
+3. Bu kombine ait bir test kıyafetini gardıroptan silin. Kombin detayında yuvası
+   **Silinmiş Kıyafet** olarak kalmalı. Son kontrolü sunum telefonunda tekrarlayın.

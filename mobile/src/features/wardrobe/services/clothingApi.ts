@@ -7,6 +7,8 @@ export type ClothingResponse = {
   name: string | null;
   color: string | null;
   imageUrl: string | null;
+  backImageUrl?: string | null;
+  deleted?: boolean;
   category: Clothing['category'];
   season: Clothing['season'];
   status: Clothing['status'];
@@ -29,8 +31,10 @@ export function toClothing(row: ClothingResponse, origin = apiUrl): Clothing {
   const tags = row.tags ?? [];
   return {
     id: String(row.id),
-    name: row.name || row.subCategory || categories[row.category],
-    image: row.imageUrl ? new URL(row.imageUrl, origin).href : '',
+    name: row.deleted ? 'Silinmiş Kıyafet' : row.name || row.subCategory || categories[row.category],
+    image: !row.deleted && row.imageUrl ? new URL(row.imageUrl, origin).href : '',
+    ...(row.backImageUrl && !row.deleted ? { backImage: new URL(row.backImageUrl, origin).href } : {}),
+    ...(row.deleted ? { deleted: true } : {}),
     color: row.color ?? '',
     category: row.category,
     season: row.season,
@@ -44,9 +48,9 @@ export function toClothing(row: ClothingResponse, origin = apiUrl): Clothing {
   };
 }
 
-export function detailsBody(draft: ClothingDraft, tags: string[] = []) {
+export function clothingDetails(draft: ClothingDraft, tags: string[] = []) {
   const { name, category, color, subCategory, season, hasPrint, usage } = draft;
-  return JSON.stringify({
+  return {
     name,
     category,
     color,
@@ -54,7 +58,11 @@ export function detailsBody(draft: ClothingDraft, tags: string[] = []) {
     season,
     hasPrint: !!hasPrint,
     tags: [...new Set([usage?.trim(), ...tags.slice(1)].filter((tag): tag is string => !!tag))],
-  });
+  };
+}
+
+export function detailsBody(draft: ClothingDraft, tags?: string[]) {
+  return JSON.stringify(clothingDetails(draft, tags));
 }
 
 export async function fetchClothes(status?: Clothing['status']) {
